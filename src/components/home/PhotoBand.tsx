@@ -13,14 +13,16 @@ export default function PhotoBand() {
     <section className="theme-dark relative isolate overflow-hidden border-t">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {/* Dark workspace with code on screen (Unsplash, free licence). */}
-        <Image
-          src="/images/software.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={70}
-          className="object-cover object-[60%_center]"
-        />
+        <div data-parallax="-8" className="absolute inset-x-0 -inset-y-[12%]">
+          <Image
+            src="/images/software.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            quality={70}
+            className="object-cover object-[60%_center]"
+          />
+        </div>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,11,0.92)_0%,rgba(10,10,11,0.7)_50%,rgba(11,20,80,0.45)_100%)] max-md:bg-[rgba(10,10,11,0.62)]" />
       </div>
 
@@ -30,13 +32,13 @@ export default function PhotoBand() {
           Not sure where to start?
         </p>
         <h2
-          data-reveal
+          data-split
           className="font-display mt-8 max-w-[16ch] text-[36px] uppercase leading-[0.98] text-balance sm:text-6xl lg:text-[72px]"
         >
           One call. Four services. <em>A clear next step.</em>
         </h2>
         <div data-reveal className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
-          <Link href={AUDIT_CTA.href} className={buttonVariants({ variant: "audit", size: "lg", className: "w-full sm:w-auto" })}>
+          <Link data-magnetic href={AUDIT_CTA.href} className={buttonVariants({ variant: "audit", size: "lg", className: "w-full sm:w-auto" })}>
             {AUDIT_CTA.label}
             <ArrowRight aria-hidden="true" />
           </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
@@ -31,6 +31,23 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Links can pre-select a need (?need=Marketing) and record where the
+  // visitor came from (?from=home-services-tax), sent along as "source".
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const params = new URLSearchParams(window.location.search);
+    const need = params.get("need");
+    if (need) {
+      const box = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="need"]')).find((b) => b.value === need);
+      if (box) box.checked = true;
+    }
+    const from = params.get("from");
+    const source = form.querySelector<HTMLInputElement>('input[name="source"]');
+    if (from && source) source.value = from.slice(0, 80);
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,12 +73,14 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
 
   return (
     <form
+      ref={formRef}
       action={FORM_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
       className="border bg-card p-6 sm:p-8"
     >
       <input type="hidden" name="_subject" value="Free 30-minute call request — aethyl.com" />
+      <input type="hidden" name="source" defaultValue="" />
 
       <div className="mb-6">
         <h2 className="font-display text-2xl uppercase">Book your free <em>call</em></h2>

@@ -32,7 +32,7 @@ export default function Hero() {
         className="pointer-events-none absolute -right-24 bottom-0 h-[46%] w-[78%] bg-blue [clip-path:polygon(38%_100%,100%_8%,100%_100%)] sm:w-[62%] lg:h-[62%] lg:w-[48%]"
       />
 
-      <div className="container-page relative pt-14 sm:pt-20">
+      <div data-hero-out className="container-page relative pt-14 sm:pt-20">
         <div className="rise label flex flex-wrap items-center justify-between gap-3 border-b pb-5">
           <span className="flex items-center gap-3">
             <span className="mark !size-2" aria-hidden="true" />
@@ -42,8 +42,8 @@ export default function Hero() {
         </div>
 
         <h1
-          className="rise font-display mt-12 max-w-[15ch] text-[40px] uppercase leading-[0.95] text-balance sm:mt-16 sm:text-[64px] lg:text-[88px]"
-          style={{ animationDelay: "120ms" }}
+          data-split="load"
+          className="font-display mt-12 max-w-[15ch] text-[40px] uppercase leading-[0.95] text-balance sm:mt-16 sm:text-[64px] lg:text-[88px]"
         >
           Every service a growing business needs.{" "}
           <span className="inline-flex items-baseline gap-[0.18em] text-white">
@@ -65,14 +65,23 @@ export default function Hero() {
             contact instead of four separate firms.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-            <Link href={AUDIT_CTA.href} className={buttonVariants({ variant: "audit", size: "lg" })}>
+            <Link data-magnetic href={AUDIT_CTA.href} className={buttonVariants({ variant: "audit", size: "lg" })}>
               {AUDIT_CTA.label}
               <ArrowRight aria-hidden="true" />
             </Link>
-            <Link href="#services" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <Link data-magnetic href="#services" className={buttonVariants({ variant: "outline", size: "lg" })}>
               Our services
             </Link>
           </div>
+          <button
+            type="button"
+            data-open-finder
+            className="group inline-flex items-center gap-2 self-start text-left text-[14px] text-muted-foreground transition-colors hover:text-foreground md:col-span-2"
+          >
+            <span className="mark !size-1.5" aria-hidden="true" />
+            <span className="link-draw">Not sure what you need? Find your service in 20 seconds</span>
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
 

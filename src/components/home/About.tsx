@@ -26,7 +26,7 @@ export default function About() {
           About
         </SectionLabel>
 
-        <h2 data-reveal className="font-display max-w-5xl text-[30px] uppercase leading-[1.02] text-balance sm:text-5xl lg:text-[60px]">
+        <h2 data-scrub-text className="font-display max-w-5xl text-[30px] uppercase leading-[1.02] text-balance sm:text-5xl lg:text-[60px]">
           A business services company for growing businesses.{" "}
           <em>Software, marketing, accounting and tax, with one partner to call.</em>
         </h2>

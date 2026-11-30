@@ -12,19 +12,21 @@ export default function AuditCTA() {
       {/* Background photo: a video call (Unsplash, free licence), toned into
           the brand blue so it reads as texture behind the type. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Image
-          src="/images/video-call.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={65}
-          className="object-cover object-[65%_center] opacity-50 mix-blend-multiply grayscale"
-        />
+        <div data-parallax="-8" className="absolute inset-x-0 -inset-y-[12%] mix-blend-multiply">
+          <Image
+            src="/images/video-call.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            quality={65}
+            className="object-cover object-[65%_center] opacity-50 grayscale"
+          />
+        </div>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#1b34c0_0%,rgba(27,52,192,0.88)_45%,rgba(27,52,192,0.55)_100%)] max-lg:bg-[rgba(27,52,192,0.68)]" />
       </div>
       <div className="container-page">
         <SectionLabel className="mb-10">Free 30-minute call</SectionLabel>
-        <h2 data-reveal className="font-display max-w-[14ch] text-[44px] uppercase leading-[0.95] text-balance sm:text-7xl lg:text-[104px]">
+        <h2 data-split className="font-display max-w-[14ch] text-[44px] uppercase leading-[0.95] text-balance sm:text-7xl lg:text-[104px]">
           Tell us what your business needs.
         </h2>
 
@@ -36,6 +38,7 @@ export default function AuditCTA() {
               obligation.
             </p>
             <Link
+              data-magnetic
               href={AUDIT_CTA.href}
               className={buttonVariants({ size: "lg", className: "mt-8 w-full sm:w-auto sm:self-start" })}
             >

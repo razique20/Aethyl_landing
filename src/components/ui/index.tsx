@@ -102,7 +102,7 @@ export function SectionHeading({
           {label}
         </SectionLabel>
       )}
-      <Tag className="font-display text-[34px] uppercase leading-[0.98] text-balance sm:text-5xl lg:text-6xl">
+      <Tag data-split className="font-display text-[34px] uppercase leading-[0.98] text-balance sm:text-5xl lg:text-6xl">
         {title}
       </Tag>
       {description && (

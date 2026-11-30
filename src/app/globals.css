@@ -252,6 +252,130 @@ body {
     }
   }
 
+  /* ---- GSAP motion layer (see components/Motion.tsx) ---- */
+  .marquee.is-gsap {
+    animation: none;
+  }
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* room for descenders and the rotate-in without clipping */
+    padding-block: 0.06em;
+    margin-block: -0.06em;
+  }
+  .split-word > span {
+    display: inline-block;
+    will-change: transform;
+  }
+  .scrub-word {
+    display: inline;
+  }
+  .scrub-word > span {
+    display: inline;
+  }
+  /* Split text waits for GSAP, but shows by itself if GSAP never arrives. */
+  html.js [data-split]:not([data-split-ready]) {
+    opacity: 0;
+    animation: split-fallback 0s 2.5s forwards;
+  }
+  @keyframes split-fallback {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Pinned horizontal tour: GSAP moves the track, so drop the native rail */
+  /* !important: beats the overflow-x-auto / snap-x utilities on the rail */
+  [data-hscroll-track].is-pinned {
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+  /* Pinned steps: the ones not reached yet wait dimmed */
+  [data-steps].is-pinned > li {
+    transition: opacity 0.5s var(--ease-out-expo);
+  }
+  [data-steps].is-pinned > li:not(.is-active) {
+    opacity: 0.28;
+  }
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 61;
+    height: 2px;
+    background: #d4ff3f;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  /* Service finder dialog */
+  .finder::backdrop {
+    background: rgba(10, 10, 11, 0.72);
+    backdrop-filter: blur(6px);
+  }
+  .finder[open] {
+    animation: finder-in 0.6s var(--ease-out-expo);
+  }
+  .finder[open]::backdrop {
+    animation: finder-fade 0.4s ease;
+  }
+  @keyframes finder-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @keyframes finder-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Cursor spotlight on tilt cards */
+  [data-tilt] {
+    position: relative;
+    will-change: transform;
+  }
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 255, 63, 0.1), transparent 60%);
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+
+  /* Process steps light up as they cross mid-screen */
+  [data-steps] > li .step-num {
+    transition: color 0.5s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+  }
+
+  /* Lime square that trails the mouse */
+  .cursor-mark {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 70;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    pointer-events: none;
+    opacity: 0;
+    background: #d4ff3f;
+    mix-blend-mode: difference;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .cursor-mark[data-hover="true"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 0.5px #d4ff3f;
+  }
+
+
   /* Hero load-in, no JS required */
   .rise {
     animation: rise 1.1s var(--ease-out-expo) both;
@@ -323,8 +447,17 @@ body {
   .eq span {
     animation: none !important;
   }
-  html.js [data-reveal]:not([data-shown]) {
+  html.js [data-reveal]:not([data-shown]),
+  html.js [data-split]:not([data-split-ready]) {
     opacity: 1;
     transform: none;
+  }
+  .cursor-mark,
+  .scroll-progress {
+    display: none;
+  }
+  .finder[open],
+  .finder[open]::backdrop {
+    animation: none;
   }
 }

@@ -37,6 +37,7 @@ export default function Pillars({
 
         <ol
           id="pillars-rail"
+          data-rail-focus
           className="-mx-4 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] sm:mt-16 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-px lg:overflow-visible lg:border lg:bg-border lg:p-0 [&::-webkit-scrollbar]:hidden"
         >
           {pillars.map((p, i) => {
@@ -47,6 +48,7 @@ export default function Pillars({
                 id={p.id}
                 data-reveal
                 data-reveal-delay={i * 80}
+                data-tilt
                 className={cn(
                   "flex w-[86%] shrink-0 snap-start scroll-mt-28 flex-col border p-6 sm:w-[60%] sm:p-8 lg:w-auto lg:border-0 lg:p-10",
                   featured ? "theme-blue cut-tr border-transparent" : "bg-card"

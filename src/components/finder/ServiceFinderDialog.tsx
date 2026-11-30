@@ -1,0 +1,444 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calculator,
+  Check,
+  Globe,
+  LayoutDashboard,
+  Megaphone,
+  MessageCircleQuestion,
+  ReceiptText,
+  Smartphone,
+  Users,
+  Workflow,
+  X,
+} from "lucide-react";
+import { buttonVariants, cn } from "@/components/ui";
+import { haptic } from "@/lib/haptics";
+import { CONTACT } from "@/lib/site";
+
+export interface FinderOption {
+  id: string;
+  label: string;
+  name: string;
+  icon: string;
+  need: string;
+  href: string;
+  summary: string;
+  highlights: string[];
+  partnerNote?: string;
+}
+
+const icons: Record<string, typeof Globe> = {
+  dashboard: LayoutDashboard,
+  crm: Users,
+  mobile: Smartphone,
+  automation: Workflow,
+  marketing: Megaphone,
+  accounting: Calculator,
+  tax: ReceiptText,
+  website: Globe,
+  unsure: MessageCircleQuestion,
+};
+
+const teamSizes = ["Just me", "2–10 people", "11–50 people", "50+ people"];
+
+const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
+const STORAGE_KEY = "aethyl-finder";
+/** Seconds before the finder opens for a first-time visitor. */
+const OPEN_DELAY = 6000;
+/** Pages where it never opens by itself. */
+const QUIET_PATHS = ["/contact", "/thank-you", "/careers"];
+
+const field =
+  "flex h-11 w-full border border-input bg-transparent px-3 text-[15px] placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+/**
+ * "What are you looking for?" — a three-step service finder.
+ *
+ * Opens once for first-time visitors (a few seconds in, or after a little
+ * scrolling), and any time from an element with [data-open-finder]. Step 1
+ * picks a service, step 2 the team size, step 3 shows how we help with a
+ * two-field enquiry form and a link to the full service page (which carries
+ * the choice through to its own contact form). Dismissing remembers the
+ * visitor, so it never nags.
+ */
+export default function ServiceFinderDialog({ options }: { options: FinderOption[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const [choice, setChoice] = useState<FinderOption | null>(null);
+  const [team, setTeam] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const remember = (value: "seen" | "done") => {
+    try {
+      if (localStorage.getItem(STORAGE_KEY) !== "done") localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      /* private mode: ignore */
+    }
+  };
+
+  const show = useCallback(() => {
+    const d = dialogRef.current;
+    if (!d || d.open) return;
+    d.showModal();
+    document.documentElement.style.overflow = "hidden";
+    setOpen(true);
+  }, []);
+
+  const close = useCallback(() => {
+    dialogRef.current?.close();
+  }, []);
+
+  // First visit: open after a delay or once the visitor starts scrolling.
+  useEffect(() => {
+    if (QUIET_PATHS.some((p) => pathname.startsWith(p))) return;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return;
+    }
+    if (stored) return;
+
+    let fired = false;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
+      cleanup();
+      show();
+    };
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.6) fire();
+    };
+    const timer = window.setTimeout(fire, OPEN_DELAY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+    return cleanup;
+  }, [pathname, show]);
+
+  // Any [data-open-finder] element opens it, and can pre-pick a service.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const trigger = (e.target as Element | null)?.closest?.<HTMLElement>("[data-open-finder]");
+      if (!trigger) return;
+      e.preventDefault();
+      const preset = options.find((o) => o.id === trigger.dataset.openFinder);
+      setChoice(preset ?? null);
+      setStep(preset ? 1 : 0);
+      show();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [options, show]);
+
+  // Native close (Esc, close button, backdrop) all end up here.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const onClose = () => {
+      document.documentElement.style.overflow = "";
+      setOpen(false);
+      remember("seen");
+    };
+    const onBackdrop = (e: MouseEvent) => {
+      if (e.target === d) d.close();
+    };
+    d.addEventListener("close", onClose);
+    d.addEventListener("click", onBackdrop);
+    return () => {
+      d.removeEventListener("close", onClose);
+      d.removeEventListener("click", onBackdrop);
+    };
+  }, []);
+
+  // Entrance and step transitions.
+  useEffect(() => {
+    if (!open || !bodyRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    import("gsap").then(({ gsap }) => {
+      if (cancelled || !bodyRef.current) return;
+      gsap.fromTo(
+        bodyRef.current.querySelectorAll("[data-finder-anim]"),
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "expo.out", stagger: 0.035, overwrite: true }
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, step]);
+
+  const pick = (o: FinderOption) => {
+    haptic();
+    setChoice(o);
+    setStep(1);
+  };
+
+  const pickTeam = (t: string | null) => {
+    haptic();
+    setTeam(t);
+    setStep(2);
+  };
+
+  const pageHref = choice
+    ? `${choice.href}${choice.href.includes("#") ? "" : `?from=finder&need=${encodeURIComponent(choice.need)}`}`
+    : "/services";
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!choice) return;
+    setSubmitting(true);
+    setError(null);
+    const data = new FormData(e.currentTarget);
+    data.set("needs", choice.need);
+    if (team) data.set("team", team);
+    data.set("source", `finder-${choice.id}`);
+    data.set("page", pathname);
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error("Request failed");
+      try {
+        localStorage.setItem(STORAGE_KEY, "done");
+      } catch {
+        /* ignore */
+      }
+      close();
+      router.push("/thank-you");
+    } catch {
+      setError(`Something went wrong. Please try again, or email ${CONTACT.email}.`);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const Icon = choice ? icons[choice.icon] ?? Globe : Globe;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="finder-title"
+      className="finder theme-dark m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto border-t-4 border-t-blue p-0 text-foreground sm:m-auto sm:max-h-[88vh] sm:max-w-[780px] sm:border"
+    >
+      <div ref={bodyRef} className="relative p-5 pb-7 sm:p-9">
+        {/* Header: progress + close */}
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            {step > 0 ? (
+              <button
+                type="button"
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                className="inline-flex size-9 items-center justify-center border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                aria-label="Back"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <span className="mark !size-2.5" aria-hidden="true" />
+            )}
+            <p className="label">
+              Step {step + 1} of 3
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={close}
+            className="inline-flex size-9 items-center justify-center border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            aria-label="Close"
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-1" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className={cn("h-[3px] transition-colors duration-500", i <= step ? "bg-mark" : "bg-border")}
+            />
+          ))}
+        </div>
+
+        {/* Step 1: what do you need? */}
+        {step === 0 && (
+          <div>
+            <h2 id="finder-title" data-finder-anim className="font-display mt-7 text-[28px] uppercase leading-[1] sm:text-[40px]">
+              What can we help <em>you with?</em>
+            </h2>
+            <p data-finder-anim className="mt-3 text-[15px] text-muted-foreground">
+              Pick one and we&apos;ll show you how it works with us. Takes 20 seconds.
+            </p>
+            <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+              {options.map((o) => {
+                const OIcon = icons[o.icon] ?? Globe;
+                const selected = choice?.id === o.id;
+                return (
+                  <li key={o.id} data-finder-anim className={cn(o.id === "unsure" && "col-span-2 sm:col-span-1")}>
+                    <button
+                      type="button"
+                      onClick={() => pick(o)}
+                      aria-pressed={selected}
+                      className={cn(
+                        "group flex h-full min-h-[104px] w-full flex-col justify-between gap-4 border p-3.5 text-left transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lime active:scale-[0.98] sm:min-h-[120px] sm:p-4",
+                        selected ? "border-lime bg-lime text-ink" : "bg-card",
+                        o.id === "unsure" && !selected && "border-dashed"
+                      )}
+                    >
+                      <OIcon
+                        className={cn(
+                          "size-5 transition-colors",
+                          selected ? "text-ink" : "text-muted-foreground group-hover:text-lime"
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="text-[14px] font-medium leading-snug sm:text-[15px]">{o.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        {/* Step 2: team size */}
+        {step === 1 && choice && (
+          <div>
+            <p data-finder-anim className="mt-7 inline-flex items-center gap-2 border border-input px-2.5 py-1 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
+              <Icon className="size-3.5" aria-hidden="true" />
+              {choice.label}
+            </p>
+            <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[28px] uppercase leading-[1] sm:text-[40px]">
+              How big is <em>your team?</em>
+            </h2>
+            <p data-finder-anim className="mt-3 text-[15px] text-muted-foreground">
+              So we can suggest something that fits your size and budget.
+            </p>
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3">
+              {teamSizes.map((t) => (
+                <li key={t} data-finder-anim>
+                  <button
+                    type="button"
+                    onClick={() => pickTeam(t)}
+                    aria-pressed={team === t}
+                    className={cn(
+                      "flex h-14 w-full items-center justify-between border px-4 text-left text-[15px] font-medium transition-[background-color,border-color] duration-300 hover:border-lime active:scale-[0.99]",
+                      team === t ? "border-lime bg-lime text-ink" : "bg-card"
+                    )}
+                  >
+                    {t}
+                    <ArrowRight className="size-4 opacity-60" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              data-finder-anim
+              type="button"
+              onClick={() => pickTeam(null)}
+              className="mt-4 text-[14px] text-muted-foreground underline decoration-1 underline-offset-4 hover:text-foreground"
+            >
+              Skip this
+            </button>
+          </div>
+        )}
+
+        {/* Step 3: how we help + quick enquiry */}
+        {step === 2 && choice && (
+          <div className="mt-7 grid gap-8 sm:grid-cols-[1fr_1fr] sm:gap-10">
+            <div>
+              <p data-finder-anim className="flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="inline-flex items-center gap-2 border border-input px-2.5 py-1">
+                  <Icon className="size-3.5" aria-hidden="true" />
+                  {choice.label}
+                </span>
+                {team && <span className="border border-input px-2.5 py-1 text-subtle">{team}</span>}
+              </p>
+              <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[26px] uppercase leading-[1] sm:text-[34px]">
+                Good news. <em>We can help.</em>
+              </h2>
+              <p data-finder-anim className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                {choice.summary}
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {choice.highlights.map((h) => (
+                  <li key={h} data-finder-anim className="flex gap-3 text-[14px]">
+                    <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              {choice.partnerNote && (
+                <p data-finder-anim className="mt-4 flex items-center gap-2 text-[13px] text-muted-foreground">
+                  <span className="mark !size-1.5" aria-hidden="true" />
+                  {choice.partnerNote}
+                </p>
+              )}
+              <Link
+                data-finder-anim
+                href={pageHref}
+                onClick={close}
+                className="group mt-6 inline-flex items-center gap-2 text-[15px] font-medium"
+              >
+                <span className="link-draw">
+                  {choice.id === "unsure" ? "Browse all services" : `See the full ${choice.name.toLowerCase()} page`}
+                </span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <form onSubmit={submit} data-finder-anim className="border bg-card p-5 sm:p-6">
+              <input type="hidden" name="_subject" value="Service finder enquiry — aethyl.com" />
+              <p className="font-display text-xl uppercase leading-tight">
+                Get your free <em>30-minute call</em>
+              </p>
+              <p className="mt-1.5 text-[13px] text-muted-foreground">We reply within one working day.</p>
+              <label htmlFor="finder-name" className="mt-5 mb-1.5 block text-sm font-medium">
+                Name
+              </label>
+              <input id="finder-name" name="name" required autoComplete="name" className={field} />
+              <label htmlFor="finder-email" className="mt-4 mb-1.5 block text-sm font-medium">
+                Work email
+              </label>
+              <input
+                id="finder-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@company.com"
+                className={field}
+              />
+              {error && (
+                <p role="alert" className="mt-4 border border-foreground/40 px-3 py-2 text-[13px]">
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={submitting}
+                className={buttonVariants({ variant: "audit", size: "lg", className: "mt-5 w-full" })}
+              >
+                {submitting ? "Sending…" : "Book my free call"}
+                {!submitting && <ArrowRight aria-hidden="true" />}
+              </button>
+              <p className="mt-3 text-center text-[12px] text-subtle">No cost, no obligation, no spam.</p>
+            </form>
+          </div>
+        )}
+      </div>
+    </dialog>
+  );
+}

@@ -26,7 +26,7 @@ export default function Marquee() {
 
   return (
     <section aria-label="What we do" className="overflow-hidden border-y py-7 sm:py-9">
-      <div className="marquee marquee-slow">
+      <div data-marquee className="marquee marquee-slow">
         {row(false)}
         {row(true)}
       </div>

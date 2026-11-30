@@ -5,6 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SoundToggle from "@/components/SoundToggle";
 import RevealObserver from "@/components/RevealObserver";
+import Motion from "@/components/Motion";
+import CursorMark from "@/components/CursorMark";
+import ServiceFinder from "@/components/finder/ServiceFinder";
 import MobileCTA from "@/components/MobileCTA";
 import JsonLd from "@/components/JsonLd";
 import { AREA_SERVED, COMPANY_DESCRIPTION, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -98,12 +101,16 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <div data-scroll-progress className="scroll-progress" aria-hidden="true" />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
         <SoundToggle className="fixed bottom-4 left-4 z-50 bg-background/85 backdrop-blur-md sm:bottom-6 sm:left-6" />
         <MobileCTA />
         <RevealObserver />
+        <Motion />
+        <CursorMark />
+        <ServiceFinder />
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
       </body>
     </html>

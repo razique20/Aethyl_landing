@@ -20,7 +20,13 @@ export default function MobileCTA() {
     const onScroll = () => {
       const y = window.scrollY;
       const fromBottom = document.documentElement.scrollHeight - (y + window.innerHeight);
-      setShow(y > window.innerHeight * 0.8 && fromBottom > 1100);
+      // Step aside while a pinned section (e.g. the services tour, which has
+      // its own call buttons) fills the screen.
+      const pinned = Array.from(document.querySelectorAll<HTMLElement>("[data-hscroll]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 1 && r.bottom >= window.innerHeight - 1;
+      });
+      setShow(y > window.innerHeight * 0.8 && fromBottom > 1100 && !pinned);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

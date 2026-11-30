@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Pillars from "@/components/Pillars";
+import ServicesShowcase from "@/components/ServicesShowcase";
 import About from "@/components/home/About";
 import Process from "@/components/Process";
 import Marquee from "@/components/home/Marquee";
@@ -97,7 +97,7 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <Pillars />
+      <ServicesShowcase />
       <About />
       <Process />
       <PhotoBand />
