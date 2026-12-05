@@ -10,6 +10,7 @@ const columns = [
     links: [
       ...pillars.map((p) => ({ label: p.href ? `${p.name} services` : p.name, href: p.href ?? `/services#${p.id}` })),
       { label: "All services", href: "/services" },
+      { label: "Free website audit", href: "https://audit.aethyl.com/?utm_source=aethyl.com&utm_medium=referral&utm_campaign=footer" },
     ],
   },
   {
