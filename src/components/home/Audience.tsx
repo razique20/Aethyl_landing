@@ -54,6 +54,18 @@ export default function Audience() {
             <List items={technical} />
           </div>
         </div>
+        <div className="mt-5 flex flex-col gap-3 rounded-[28px] bg-[var(--color-brand,#1b34c0)] p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#d4ff3f]">UAE and Qatar</p>
+            <h3 className="font-display mt-2 text-2xl font-bold sm:text-3xl">Special assistance for clients in the UAE and Qatar</h3>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/80">
+              One point of contact who works in your time zone, with calls and support planned around your week.
+            </p>
+          </div>
+          <a href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#d4ff3f] px-6 py-3 text-sm font-semibold text-[#0a0a0b]">
+            Talk to us
+          </a>
+        </div>
       </div>
     </section>
   );
