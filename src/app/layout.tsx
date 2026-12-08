@@ -1,23 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SoundToggle from "@/components/SoundToggle";
 import RevealObserver from "@/components/RevealObserver";
 import Motion from "@/components/Motion";
-import CursorMark from "@/components/CursorMark";
 import ServiceFinder from "@/components/finder/ServiceFinder";
 import MobileCTA from "@/components/MobileCTA";
 import JsonLd from "@/components/JsonLd";
 import { AREA_SERVED, COMPANY_DESCRIPTION, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500"] });
-const archivoBlack = Archivo_Black({ variable: "--font-archivo-black", subsets: ["latin"], weight: "400" });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 // Defaults only. Every page sets its own title, description and canonical
@@ -87,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${archivoBlack.variable}`}
+      className={`${montserrat.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -109,7 +107,6 @@ export default function RootLayout({
         <MobileCTA />
         <RevealObserver />
         <Motion />
-        <CursorMark />
         <ServiceFinder />
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
       </body>

@@ -40,11 +40,11 @@ export default function Process({ index = "03" }: { index?: string }) {
                 data-reveal-delay={i * 80}
                 className="flex w-[80%] shrink-0 snap-start flex-col justify-between gap-10 border bg-card p-6 sm:w-[55%] lg:grid lg:w-auto lg:grid-cols-[120px_1fr] lg:gap-4 lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-9"
               >
-                <span className="step-num font-display text-5xl leading-none text-subtle [.is-active_&]:translate-x-1.5 [.is-active_&]:text-mark">
+                <span className="step-num font-display text-5xl font-bold leading-none text-subtle [.is-active_&]:translate-x-1.5 [.is-active_&]:text-mark">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl uppercase leading-tight sm:text-3xl">{step.title}</h3>
+                  <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{step.title}</h3>
                   <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">{step.text}</p>
                 </div>
               </li>

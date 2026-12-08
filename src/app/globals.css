@@ -8,22 +8,22 @@
  * display type, Inter for text. Hard edges: every radius is 0.
  */
 @theme {
-  --color-background: #0a0a0b;
-  --color-soft: #111113;
-  --color-foreground: #ffffff;
-  --color-card: #121214;
-  --color-popover: #121214;
-  --color-muted: #18181b;
-  --color-muted-foreground: #8a8f98;
-  --color-subtle: #6e737c;
-  --color-accent: #1b1b1f;
-  --color-border: #232327;
-  --color-input: #38383e;
-  --color-ring: #d4ff3f;
+  --color-background: #ffffff;
+  --color-soft: #f7f6f2;
+  --color-foreground: #0a0a0b;
+  --color-card: #ffffff;
+  --color-popover: #ffffff;
+  --color-muted: #f1f0eb;
+  --color-muted-foreground: #4f535b;
+  --color-subtle: #6b6f77;
+  --color-accent: #f1f0eb;
+  --color-border: #e5e3dc;
+  --color-input: #c9c6bb;
+  --color-ring: #1b34c0;
   --color-primary: #1b34c0;
   --color-primary-foreground: #ffffff;
-  /* Signature mark colour: lime on dark, blue where lime would vanish. */
-  --color-mark: #d4ff3f;
+  /* Signature mark colour: blue on light, lime on dark bands. */
+  --color-mark: #1b34c0;
 
   /* Fixed brand colours, never re-pointed by a theme band. */
   --color-ink: #0a0a0b;
@@ -33,13 +33,13 @@
   --color-paper: #f4f1ea;
   --color-grey: #8a8f98;
 
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -112,15 +112,15 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-archivo-black);
+  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-montserrat);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
   background-color: var(--color-background);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -159,9 +159,9 @@ body {
   /* Display type: Archivo Black. Big titles add \`uppercase\`. An <em> inside
      is set upright in the secondary colour, never italic. */
   .font-display {
-    font-family: var(--font-display), "Arial Black", Impact, sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
   .font-display.uppercase {
     letter-spacing: -0.01em;
@@ -193,7 +193,7 @@ body {
     }
   }
 
-  /* Small editorial label, e.g. "(02) Services" */
+  /* Small label, e.g. "(02) Services" */
   .label {
     font-size: 12px;
     line-height: 1;
@@ -422,8 +422,8 @@ body {
   .prose-article h2 {
     margin-top: 2.75rem;
     margin-bottom: 0.75rem;
-    font-family: var(--font-display), "Arial Black", sans-serif;
-    font-weight: 400;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
     font-size: 1.625rem;
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -460,4 +460,58 @@ body {
   .finder[open]::backdrop {
     animation: none;
   }
+}
+
+
+/* StatusNeo-style layout: headings are sentence case, never all caps. Unlayered
+   so it beats the \`uppercase\` utility on .font-display elements. */
+.font-display.uppercase,
+.font-display .uppercase {
+  text-transform: none;
+}
+.label {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Highlighted words in headings: a lime marker underline, like the reference. */
+.hl {
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.2em;
+}
+.theme-dark .hl {
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+}
+
+/* Abstract hero orb: blue and lime light, drifting slowly. */
+.orb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 28%, #ffffff 0%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 65% 70%, #1b34c0 0%, rgba(27, 52, 192, 0) 62%),
+    radial-gradient(circle at 40% 60%, #d4ff3f 0%, rgba(212, 255, 63, 0) 55%),
+    radial-gradient(circle at 50% 50%, #2741d4 0%, #0b1450 100%);
+  box-shadow: 0 40px 120px -30px rgba(27, 52, 192, 0.55);
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 14% 18% 22% 10%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%);
+  filter: blur(6px);
+}
+@keyframes orb-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); border-radius: 48% 52% 55% 45% / 50% 46% 54% 50%; }
+  to { transform: translate3d(0, -14px, 0) scale(1.03); border-radius: 55% 45% 46% 54% / 46% 55% 45% 54%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
 }

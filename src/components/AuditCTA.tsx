@@ -8,7 +8,7 @@ import { CallCard } from "./visuals/BrandScenes";
 /** Closing call to action: a royal blue block with a diagonal top edge. */
 export default function AuditCTA() {
   return (
-    <section className="theme-blue slant-top relative isolate overflow-hidden pb-24 pt-32 sm:pb-36 sm:pt-48">
+    <section className="px-3 pb-3 pt-8 sm:px-5 sm:pb-5"><div className="theme-blue relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[32px] py-20 sm:rounded-[44px] sm:py-28">
       {/* Background photo: a video call (Unsplash, free licence), toned into
           the brand blue so it reads as texture behind the type. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -26,7 +26,7 @@ export default function AuditCTA() {
       </div>
       <div className="container-page">
         <SectionLabel className="mb-10">Free 30-minute call</SectionLabel>
-        <h2 data-split className="font-display max-w-[14ch] text-[44px] uppercase leading-[0.95] text-balance sm:text-7xl lg:text-[104px]">
+        <h2 data-split className="font-display max-w-[16ch] text-[40px] font-bold leading-[1.02] text-balance sm:text-6xl lg:text-[80px]">
           Tell us what your business needs.
         </h2>
 
@@ -58,6 +58,6 @@ export default function AuditCTA() {
           </div>
         </div>
       </div>
-    </section>
+    </div></section>
   );
 }

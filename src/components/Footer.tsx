@@ -44,7 +44,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden border-t">
+    <footer className="theme-dark overflow-hidden">
       <div className="container-page pt-16 sm:pt-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr_0.8fr]">
           <div>

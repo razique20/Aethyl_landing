@@ -12,7 +12,7 @@ function ChartVisual() {
       <div className="col-span-2 rounded-lg border bg-card p-3">
         <div className="flex items-baseline justify-between">
           <span className="text-[11px] text-subtle">Revenue</span>
-          <span className="text-[11px] text-lime">+18%</span>
+          <span className="text-[11px] text-mark">+18%</span>
         </div>
         <div className="mt-1 text-[15px] font-semibold">$486,200</div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="mt-2 h-20 w-full">
@@ -148,7 +148,7 @@ function CalendarVisual() {
     <div className="flex h-full flex-col gap-2">
       <div className="flex items-center justify-between text-[11px] text-subtle">
         <span>Content plan · this week</span>
-        <span className="text-lime">Scheduled</span>
+        <span className="text-mark">Scheduled</span>
       </div>
       <div className="grid flex-1 grid-cols-5 gap-2">
         {days.map((x, i) => (
@@ -217,7 +217,7 @@ function DeadlinesVisual() {
               <span className={cn("size-2 shrink-0", x.done ? "bg-input" : "bg-lime")} />
               {x.t}
             </span>
-            <span className={x.done ? "text-subtle" : "text-lime"}>{x.s}</span>
+            <span className={x.done ? "text-subtle" : "text-mark"}>{x.s}</span>
           </li>
         ))}
       </ul>

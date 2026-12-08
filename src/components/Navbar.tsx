@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import Logo, { LogoMark } from "./Logo";
+import Logo from "./Logo";
 import { buttonVariants, cn } from "./ui";
 import { pillars } from "@/data/services";
 import { AUDIT_CTA, CONTACT } from "@/lib/site";
@@ -29,7 +29,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   // Home opens on the hero, so the bar starts transparent and fills in on scroll.
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = false;
 
   // Close the mobile menu on navigation (state reset during render).
   const [lastPath, setLastPath] = useState(pathname);
@@ -67,8 +67,6 @@ export default function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-[background-color,border-color,color] duration-500",
-        // Phones: no bar at all, just floating square buttons.
-        "max-md:border-b-0 max-md:!bg-transparent max-md:backdrop-blur-none",
         overHero
           ? "theme-dark border-b border-transparent !bg-transparent"
           : scrolled || open
@@ -82,14 +80,7 @@ export default function Navbar() {
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-lime md:hidden"
       />
       <div className="container-page relative z-10 flex h-[72px] items-center gap-8">
-        <Logo className="max-md:hidden" />
-        <Link
-          href="/"
-          aria-label="Aethyl Global — home"
-          className="relative flex size-12 items-center justify-center transition-transform active:scale-90 md:hidden"
-        >
-          <LogoMark className="size-10" />
-        </Link>
+        <Logo />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-7">

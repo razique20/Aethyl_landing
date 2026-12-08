@@ -11,7 +11,7 @@ type ButtonVariant = "default" | "audit" | "outline" | "ghost" | "link";
 type ButtonSize = "sm" | "default" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,border-color,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5 active:scale-[0.97] [-webkit-tap-highlight-color:transparent]";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-[background-color,color,border-color,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5 active:scale-[0.97] [-webkit-tap-highlight-color:transparent]";
 
 const variants: Record<ButtonVariant, string> = {
   // Primary: royal blue (ink inside a blue block).
@@ -47,7 +47,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center border border-border px-2.5 py-1 text-xs text-muted-foreground",
+        "inline-flex items-center rounded-md border border-border px-2.5 py-1 text-xs text-muted-foreground",
         className
       )}
     >

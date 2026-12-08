@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import ServicesShowcase from "@/components/ServicesShowcase";
-import About from "@/components/home/About";
+import ServiceLoop from "@/components/home/ServiceLoop";
+import OnePartner from "@/components/home/OnePartner";
 import Process from "@/components/Process";
 import Marquee from "@/components/home/Marquee";
-import PhotoBand from "@/components/home/PhotoBand";
 import BlogTeaser from "@/components/BlogTeaser";
 import FAQList, { faqJsonLd } from "@/components/FAQList";
 import AuditCTA from "@/components/AuditCTA";
@@ -97,11 +96,10 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <ServicesShowcase />
-      <About />
+      <ServiceLoop />
+      <OnePartner />
       <Process />
-      <PhotoBand />
-      <section id="faq" className="border-t py-24 sm:py-32">
+      <section id="faq" className="py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading

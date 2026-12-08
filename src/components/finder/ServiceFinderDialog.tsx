@@ -300,7 +300,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                       <OIcon
                         className={cn(
                           "size-5 transition-colors",
-                          selected ? "text-ink" : "text-muted-foreground group-hover:text-lime"
+                          selected ? "text-ink" : "text-muted-foreground group-hover:text-mark"
                         )}
                         aria-hidden="true"
                       />
@@ -375,7 +375,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
               <ul className="mt-5 space-y-2.5">
                 {choice.highlights.map((h) => (
                   <li key={h} data-finder-anim className="flex gap-3 text-[14px]">
-                    <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-mark" aria-hidden="true" />
                     {h}
                   </li>
                 ))}

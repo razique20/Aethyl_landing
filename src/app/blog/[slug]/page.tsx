@@ -159,7 +159,7 @@ function withLinks(text: string) {
     const i = m.index ?? 0;
     if (i > last) parts.push(text.slice(last, i));
     parts.push(
-      <Link key={i} href={m[2]} className="text-foreground underline underline-offset-4 hover:text-lime">
+      <Link key={i} href={m[2]} className="text-foreground underline underline-offset-4 hover:text-mark">
         {m[1]}
       </Link>
     );
