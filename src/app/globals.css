@@ -487,30 +487,37 @@ body {
   background-image: linear-gradient(var(--color-lime), var(--color-lime));
 }
 
-/* Abstract hero orb: blue and lime light, drifting slowly. */
+/* Hero globe: a rotating Earth texture on a lit sphere, with a blue atmosphere. */
 .orb {
   position: relative;
   aspect-ratio: 1 / 1;
   border-radius: 9999px;
-  background:
-    radial-gradient(circle at 30% 28%, #ffffff 0%, rgba(255, 255, 255, 0) 38%),
-    radial-gradient(circle at 65% 70%, #1b34c0 0%, rgba(27, 52, 192, 0) 62%),
-    radial-gradient(circle at 40% 60%, #d4ff3f 0%, rgba(212, 255, 63, 0) 55%),
-    radial-gradient(circle at 50% 50%, #2741d4 0%, #0b1450 100%);
-  box-shadow: 0 40px 120px -30px rgba(27, 52, 192, 0.55);
-  animation: orb-drift 14s ease-in-out infinite alternate;
+  background-color: #0b1450;
+  background-image: url("/images/earth.jpg");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  animation: globe-spin 90s linear infinite;
+  box-shadow:
+    inset -60px -40px 90px 10px rgba(4, 8, 40, 0.92),
+    inset 18px 14px 50px rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(27, 52, 192, 0.25),
+    0 0 70px 6px rgba(27, 52, 192, 0.45),
+    0 50px 120px -30px rgba(27, 52, 192, 0.55);
 }
 .orb::after {
   content: "";
   position: absolute;
-  inset: 14% 18% 22% 10%;
+  inset: 0;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%);
-  filter: blur(6px);
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 50% 50%, rgba(27, 52, 192, 0) 58%, rgba(60, 90, 255, 0.55) 100%);
+  mix-blend-mode: normal;
+  pointer-events: none;
 }
-@keyframes orb-drift {
-  from { transform: translate3d(0, 0, 0) scale(1); border-radius: 48% 52% 55% 45% / 50% 46% 54% 50%; }
-  to { transform: translate3d(0, -14px, 0) scale(1.03); border-radius: 55% 45% 46% 54% / 46% 55% 45% 54%; }
+@keyframes globe-spin {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orb { animation: none; }

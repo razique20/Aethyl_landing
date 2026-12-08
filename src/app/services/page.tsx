@@ -5,9 +5,9 @@ import Process from "@/components/Process";
 import AuditCTA from "@/components/AuditCTA";
 
 export const metadata: Metadata = {
-  title: "Services — Software, Marketing, Accounting & Tax",
+  title: "Software, Digital Marketing, Accounting & UAE Tax Services",
   description:
-    "Software (dashboards, CRM, web, mobile apps, AI automation), marketing, accounting and UAE tax support for growing businesses, with one point of contact. Book a free 30-minute call.",
+    "Business services for Dubai and UAE companies: software (dashboards, CRM, web and mobile app development, AI automation), digital marketing, accounting, bookkeeping, and UAE corporate tax and VAT support, with one point of contact. Book a free 30-minute call.",
   alternates: { canonical: "/services" },
   openGraph: {
     url: "/services",

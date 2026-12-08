@@ -7,7 +7,7 @@ export const TAGLINE = "Every service a growing business needs. One partner.";
 
 /** One-sentence company description, reused in metadata and structured data. */
 export const COMPANY_DESCRIPTION =
-  "Aethyl Global is a business services company helping growing businesses with software, marketing, accounting and tax, serving clients across the Middle East, India, Europe and the Americas.";
+  "Aethyl Global is a business services company helping growing businesses with software development, digital marketing, accounting, bookkeeping and UAE corporate tax and VAT, serving clients in Dubai, the UAE and across the Middle East, India, Europe and the Americas.";
 
 export const AREA_SERVED = ["Middle East", "India", "Europe", "North America", "South America"];
 

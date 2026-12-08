@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import ServiceLoop from "@/components/home/ServiceLoop";
+import Audience from "@/components/home/Audience";
 import OnePartner from "@/components/home/OnePartner";
 import Process from "@/components/Process";
 import Marquee from "@/components/home/Marquee";
@@ -12,9 +13,9 @@ import JsonLd from "@/components/JsonLd";
 import { pillars, services } from "@/data/services";
 import { AREA_SERVED, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const TITLE = "Software, Marketing, Accounting & Tax for Growing Businesses | Aethyl Global";
+const TITLE = "Software, Digital Marketing, Accounting & UAE Tax for Growing Businesses | Aethyl Global";
 const DESCRIPTION =
-  "Every service a growing business needs. One partner. Aethyl Global brings software, marketing, accounting and tax together for businesses across the Middle East, India, Europe and the Americas.";
+  "Every service a growing business needs. One partner. Aethyl Global brings software development, digital marketing, accounting and UAE corporate tax and VAT support together for businesses in Dubai, the UAE and across the Middle East, India, Europe and the Americas.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -98,13 +99,14 @@ export default function Home() {
       <Marquee />
       <ServiceLoop />
       <OnePartner />
+      <Audience />
       <Process />
       <section id="faq" className="py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
               label="FAQ"
-              index="04"
+              index="05"
               title={
                 <>
                   Questions, <em>answered.</em>
@@ -124,7 +126,7 @@ export default function Home() {
           <FAQList faqs={faqs} />
         </div>
       </section>
-      <BlogTeaser index="05" />
+      <BlogTeaser index="06" />
       <AuditCTA />
       <JsonLd data={[businessJsonLd, faqJsonLd(faqs)]} />
     </>

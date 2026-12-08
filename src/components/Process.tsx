@@ -2,7 +2,7 @@ import { SectionHeading } from "./ui";
 import { processSteps } from "@/data/services";
 import RailProgress from "./RailProgress";
 
-export default function Process({ index = "03" }: { index?: string }) {
+export default function Process({ index = "04" }: { index?: string }) {
   return (
     <section id="process" data-pin-steps className="border-t py-24 sm:py-32 lg:py-24">
       <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
@@ -38,8 +38,14 @@ export default function Process({ index = "03" }: { index?: string }) {
                 key={step.title}
                 data-reveal
                 data-reveal-delay={i * 80}
-                className="flex w-[80%] shrink-0 snap-start flex-col justify-between gap-10 border bg-card p-6 sm:w-[55%] lg:grid lg:w-auto lg:grid-cols-[120px_1fr] lg:gap-4 lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-9"
+                className="relative flex w-[80%] shrink-0 snap-start flex-col justify-between gap-10 border bg-card p-6 sm:w-[55%] lg:grid lg:w-auto lg:grid-cols-[120px_1fr] lg:gap-4 lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-9"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[41px] top-9 hidden h-5 w-5 items-center justify-center rounded-full border-2 border-mark bg-background text-[10px] font-bold text-mark lg:flex xl:-left-[49px]"
+                >
+                  &#10003;
+                </span>
                 <span className="step-num font-display text-5xl font-bold leading-none text-subtle [.is-active_&]:translate-x-1.5 [.is-active_&]:text-mark">
                   {String(i + 1).padStart(2, "0")}
                 </span>
