@@ -9,7 +9,7 @@ export default function Hero() {
     <section className="relative overflow-hidden">
       <div className="container-page grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pb-24 lg:pt-20">
         <div>
-          <p className="rise label">The business services partner</p>
+          <p className="rise label">Global digital studio and business partner</p>
           <h1 className="rise mt-5 max-w-[16ch] text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[56px] lg:text-[64px]" style={{ animationDelay: "80ms" }}>
             Every service a growing business needs. <span className="hl">One partner.</span>
           </h1>

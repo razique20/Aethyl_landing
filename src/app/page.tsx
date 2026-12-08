@@ -13,9 +13,9 @@ import JsonLd from "@/components/JsonLd";
 import { pillars, services } from "@/data/services";
 import { AREA_SERVED, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const TITLE = "Software, Digital Marketing, Accounting & UAE Tax for Growing Businesses | Aethyl Global";
+const TITLE = "Global Digital Studio: Web, App & Software Development, Design and Marketing | Aethyl Global";
 const DESCRIPTION =
-  "Every service a growing business needs. One partner. Aethyl Global brings software development, digital marketing, accounting and UAE corporate tax and VAT support together for businesses in Dubai, the UAE and across the Middle East, India, Europe and the Americas.";
+  "Every service a growing business needs. One partner. Aethyl Global is a global digital studio: web and app development, custom software, design, branding and digital marketing, plus accounting and tax with trusted partners, for businesses across the Middle East, India, Europe and the Americas.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

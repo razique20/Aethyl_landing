@@ -40,9 +40,9 @@ export const services: Service[] = [
     icon: "dashboard",
     pillar: "software",
     name: "Custom dashboards",
-    metaTitle: "Custom Dashboard Development for UAE & Dubai Businesses",
+    metaTitle: "Custom Dashboard & Data Visualization Development | Global Digital Studio",
     metaDescription:
-      "Custom business dashboard development for businesses in Dubai, the UAE and beyond. Replace Excel reports with live sales, inventory, warehouse and operations dashboards connected to the systems you already use.",
+      "Custom business dashboard development from a global digital studio. Replace Excel reports with live sales, inventory, warehouse and operations dashboards connected to the systems you already use.",
     h1: "Custom dashboard development",
     summary:
       "Live sales, inventory, warehouse and operations dashboards that replace the spreadsheets your team updates by hand.",
@@ -100,9 +100,9 @@ export const services: Service[] = [
     icon: "crm",
     pillar: "software",
     name: "CRM development",
-    metaTitle: "Custom CRM Development for Dubai & UAE Businesses",
+    metaTitle: "Custom CRM Software Development | Global Digital Studio",
     metaDescription:
-      "Custom CRM software development for growing businesses in Dubai and the UAE. A CRM built around your sales process — leads, follow-ups, WhatsApp and email, quotes and reporting — that your team will actually use.",
+      "Custom CRM software development for growing businesses worldwide, from a global digital studio. A CRM built around your sales process — leads, follow-ups, WhatsApp and email, quotes and reporting — that your team will actually use.",
     h1: "Custom CRM development",
     summary:
       "A CRM shaped around how your team sells — leads, follow-ups, quotes and reporting without paying for features you never use.",
@@ -160,9 +160,9 @@ export const services: Service[] = [
     icon: "mobile",
     pillar: "software",
     name: "Mobile apps",
-    metaTitle: "Mobile App Development in Dubai & UAE: iOS & Android",
+    metaTitle: "iOS & Android App Development | Global Digital Studio",
     metaDescription:
-      "Mobile app development for iOS and Android, for businesses in Dubai and across the UAE. Cross-platform apps built with React Native or Flutter, from first sketch to App Store and Google Play launch, backend and admin panel included.",
+      "Mobile app development for iOS and Android, from a global digital studio working with clients worldwide. Cross-platform apps built with React Native or Flutter, from first sketch to App Store and Google Play launch, backend and admin panel included.",
     h1: "Mobile app development",
     summary:
       "iOS and Android apps for your customers or your team, built cross-platform so you launch on both stores from one codebase.",
@@ -220,9 +220,9 @@ export const services: Service[] = [
     icon: "automation",
     pillar: "software",
     name: "Automation",
-    metaTitle: "Business Process Automation & AI Agents for UAE Companies",
+    metaTitle: "Business Automation & AI Agents | Global Digital Studio",
     metaDescription:
-      "Business process automation and AI automation for growing businesses in Dubai and the UAE. Automate data entry, reporting, scheduling and customer routing with workflows and AI agents that work inside the tools you already use.",
+      "Business process automation and AI automation for growing businesses worldwide. Automate data entry, reporting, scheduling and customer routing with workflows and AI agents that work inside the tools you already use.",
     h1: "Business process automation",
     summary:
       "Workflows and AI agents that take over data entry, reporting, scheduling and routing — so your team spends time on work that needs a person.",
@@ -284,9 +284,9 @@ export const pillarServices: Service[] = [
     icon: "marketing",
     pillar: "marketing",
     name: "Marketing",
-    metaTitle: "Digital Marketing Services for Dubai & UAE Businesses",
+    metaTitle: "Digital Marketing, Branding & Social Media | Global Digital Studio",
     metaDescription:
-      "Digital marketing for Dubai and UAE businesses: social media management, content and design, brand development and lead generation, from one business services partner.",
+      "Digital marketing, branding and web design for businesses worldwide: social media management, content and design, brand development and lead generation, from one business services partner.",
     h1: "Marketing services for growing businesses",
     summary:
       "Social media, content, brand and lead generation, planned around what you sell and who you sell to.",
@@ -346,9 +346,9 @@ export const pillarServices: Service[] = [
     icon: "accounting",
     pillar: "accounting",
     name: "Accounting",
-    metaTitle: "Accounting & Bookkeeping for Small Business in Dubai & UAE",
+    metaTitle: "Accounting & Bookkeeping for Small Business | Global Business Services",
     metaDescription:
-      "Bookkeeping, monthly financial reporting and payroll support for small businesses in Dubai and the UAE, delivered with trusted accounting partners. One point of contact.",
+      "Bookkeeping, monthly financial reporting and payroll support for small businesses worldwide, delivered with trusted accounting partners. One point of contact.",
     h1: "Accounting services for small business",
     summary:
       "Bookkeeping, monthly reports and payroll support, delivered with trusted partners and coordinated by us.",
@@ -405,7 +405,7 @@ export const pillarServices: Service[] = [
     name: "Tax",
     metaTitle: "UAE Corporate Tax & VAT Registration and Filing Services",
     metaDescription:
-      "UAE corporate tax and VAT registration, filing and compliance support for Dubai and UAE businesses, delivered with trusted tax partners and coordinated by one point of contact.",
+      "UAE corporate tax and VAT registration, filing and compliance support for businesses in the UAE, delivered with trusted tax partners and coordinated by one point of contact.",
     h1: "UAE corporate tax and VAT services",
     summary:
       "Corporate tax and VAT registration, filing and compliance support, delivered with trusted tax partners.",
