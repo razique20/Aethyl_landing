@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui";
+import { SectionLabel, buttonVariants } from "@/components/ui";
 import { AUDIT_CTA } from "@/lib/site";
 
 const principles = [
@@ -17,7 +17,7 @@ export default function OnePartner() {
         <div className="theme-dark rounded-3xl border border-white/10 bg-soft p-8 sm:p-12 lg:p-16">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <div>
-              <p className="label">About Aethyl Global</p>
+              <SectionLabel index="02">About Aethyl Global</SectionLabel>
               <h2 className="mt-4 text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-balance sm:text-5xl">
                 A business services company for <span className="hl text-white">growing businesses</span>.
               </h2>
@@ -29,11 +29,11 @@ export default function OnePartner() {
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>
-            <ol className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <ol className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:self-center">
               {principles.map((p, i) => (
                 <li key={p.title} className={i === 0 ? "rounded-2xl bg-lime p-6 text-ink" : "rounded-2xl bg-white/[0.06] p-6"}>
                   <span className={i === 0 ? "text-[13px] tabular-nums text-ink/60" : "text-[13px] tabular-nums text-subtle"}>0{i + 1}</span>
-                  <h3 className="mt-6 text-lg font-semibold leading-snug">{p.title}</h3>
+                  <h3 className="mt-6 text-lg lg:mt-3 font-semibold leading-snug">{p.title}</h3>
                   <p className={i === 0 ? "mt-3 text-[15px] leading-relaxed text-ink/75" : "mt-3 text-[15px] leading-relaxed text-muted-foreground"}>{p.text}</p>
                 </li>
               ))}

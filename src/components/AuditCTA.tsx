@@ -5,10 +5,10 @@ import { SectionLabel, buttonVariants } from "./ui";
 import { AUDIT_CTA, CONTACT } from "@/lib/site";
 import { CallCard } from "./visuals/BrandScenes";
 
-/** Closing call to action: a royal blue block with a diagonal top edge. */
+/** Closing call to action: a rounded royal blue block. */
 export default function AuditCTA() {
   return (
-    <section className="px-3 pb-3 pt-8 sm:px-5 sm:pb-5"><div className="theme-blue relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[32px] py-20 sm:rounded-[44px] sm:py-28">
+    <section data-cta-zone className="px-3 pb-3 pt-8 sm:px-5 sm:pb-5"><div className="theme-blue relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[32px] py-20 sm:rounded-[44px] sm:py-28">
       {/* Background photo: a video call (Unsplash, free licence), toned into
           the brand blue so it reads as texture behind the type. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">

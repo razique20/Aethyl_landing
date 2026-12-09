@@ -19,14 +19,18 @@ export default function MobileCTA() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const fromBottom = document.documentElement.scrollHeight - (y + window.innerHeight);
       // Step aside while a pinned section (e.g. the services tour, which has
       // its own call buttons) fills the screen.
       const pinned = Array.from(document.querySelectorAll<HTMLElement>("[data-hscroll]")).some((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= 1 && r.bottom >= window.innerHeight - 1;
       });
-      setShow(y > window.innerHeight * 0.8 && fromBottom > 1100 && !pinned);
+      // Also step aside once the closing call block or the footer is on screen.
+      const nearEnd = Array.from(document.querySelectorAll<HTMLElement>("[data-cta-zone]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      setShow(y > window.innerHeight * 0.8 && !nearEnd && !pinned);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
