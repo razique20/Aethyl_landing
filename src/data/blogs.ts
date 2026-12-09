@@ -1,3 +1,5 @@
+import { growthBlogs } from "./blogs-growth";
+
 export interface ContentBlock {
   type: "paragraph" | "heading";
   text: string;
@@ -17,7 +19,7 @@ export interface Blog {
   content: ContentBlock[];
 }
 
-export const blogs: Blog[] = [
+const baseBlogs: Blog[] = [
   {
     slug: "outsourced-accounting-and-tax-for-small-business",
     tag: "Accounting & Tax",
@@ -266,6 +268,8 @@ export const blogs: Blog[] = [
     ],
   },
 ];
+
+export const blogs: Blog[] = [...growthBlogs, ...baseBlogs];
 
 export function getBlogBySlug(slug: string): Blog | undefined {
   return blogs.find((b) => b.slug === slug);

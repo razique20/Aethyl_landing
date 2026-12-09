@@ -93,7 +93,7 @@ export const services: Service[] = [
         a: "Yes. Dashboards are built as responsive web apps, so they work on desktop, tablet and phone without installing anything.",
       },
     ],
-    relatedPosts: ["custom-crm-development", "saas-launch-playbook"],
+    relatedPosts: ["signs-your-business-has-outgrown-excel", "ai-automation-for-small-business"],
   },
   {
     slug: "crm-development",
@@ -153,7 +153,7 @@ export const services: Service[] = [
         a: "We can integrate email and messaging channels that provide an API, so conversations and leads are logged against the right contact.",
       },
     ],
-    relatedPosts: ["custom-crm-development", "saas-launch-playbook"],
+    relatedPosts: ["whatsapp-crm-integration-for-sales-teams", "custom-crm-development"],
   },
   {
     slug: "mobile-app-development",
@@ -269,7 +269,7 @@ export const services: Service[] = [
         a: "Agents only get access to the systems and actions you approve, every action is logged, and sensitive steps can require a person to approve before anything happens.",
       },
     ],
-    relatedPosts: ["cicd-pipelines-for-startups", "custom-crm-development"],
+    relatedPosts: ["ai-automation-for-small-business", "whatsapp-crm-integration-for-sales-teams"],
   },
 ];
 
@@ -339,7 +339,7 @@ export const pillarServices: Service[] = [
         a: "Start with the free 30-minute call. We look at your channels, your brand and how enquiries reach you, then recommend the one or two things to fix first, with a rough budget.",
       },
     ],
-    relatedPosts: ["custom-websites-vs-templates", "custom-crm-development"],
+    relatedPosts: ["website-not-generating-leads", "b2b-social-media-marketing-gcc"],
   },
   {
     slug: "accounting",
@@ -396,7 +396,7 @@ export const pillarServices: Service[] = [
         a: "Usually bank statements or bank feed access, sales and purchase invoices, receipts and any payroll changes. We agree a simple checklist so you know exactly what to send.",
       },
     ],
-    relatedPosts: ["outsourced-accounting-and-tax-for-small-business"],
+    relatedPosts: ["outsourced-accounting-and-tax-for-small-business", "uae-corporate-tax-small-business-guide"],
   },
   {
     slug: "tax",
@@ -457,7 +457,7 @@ export const pillarServices: Service[] = [
         a: "Yes. Alongside registration, we coordinate regular VAT return preparation and filing with our tax partners, based on your up-to-date records.",
       },
     ],
-    relatedPosts: ["outsourced-accounting-and-tax-for-small-business"],
+    relatedPosts: ["uae-corporate-tax-small-business-guide", "outsourced-accounting-and-tax-for-small-business"],
   },
 ];
 

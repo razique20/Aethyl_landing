@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><radialGradient id="g" cx="15%" cy="90%" r="80%"><stop offset="0" stop-color="#1b34c0"/><stop offset="1" stop-color="#0a0a0b"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g transform="translate(110 100)">
+    <rect width="560" height="430" rx="16" fill="#ffffff"/>
+    <rect width="560" height="44" rx="16" fill="#f2f2f4"/><rect y="28" width="560" height="16" fill="#f2f2f4"/>
+    <circle cx="28" cy="22" r="6" fill="#c9cad1"/><circle cx="50" cy="22" r="6" fill="#c9cad1"/><circle cx="72" cy="22" r="6" fill="#d4ff3f"/>
+    <rect x="40" y="90" width="380" height="26" rx="4" fill="#0a0a0b"/>
+    <rect x="40" y="128" width="300" height="26" rx="4" fill="#0a0a0b"/>
+    <rect x="40" y="160" width="200" height="10" fill="#d4ff3f"/>
+    <rect x="40" y="196" width="440" height="10" rx="5" fill="#e6e6ea"/><rect x="40" y="216" width="360" height="10" rx="5" fill="#e6e6ea"/>
+    <rect x="40" y="260" width="230" height="52" rx="6" fill="#1b34c0"/>
+    <text x="62" y="293" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#fff">Book a free call</text>
+    <path d="M250 300 l18 46 7 -18 18 -7 z" fill="#0a0a0b" stroke="#fff" stroke-width="2"/>
+    <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#4b4f57"><text x="40" y="370">Name</text><text x="220" y="370">Email</text></g>
+    <rect x="40" y="380" width="160" height="30" rx="4" fill="none" stroke="#c9cad1"/><rect x="220" y="380" width="200" height="30" rx="4" fill="none" stroke="#c9cad1"/>
+  </g>
+  <g transform="translate(730 130)" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+    <text x="0" y="0" font-size="16" fill="#8a8f98" letter-spacing="2">ENQUIRIES / WEEK</text>
+    <rect x="0" y="230" width="60" height="60" rx="6" fill="#2a2a30"/>
+    <rect x="80" y="200" width="60" height="90" rx="6" fill="#2a2a30"/>
+    <rect x="160" y="150" width="60" height="140" rx="6" fill="#1b34c0"/>
+    <rect x="240" y="80" width="60" height="210" rx="6" fill="#1b34c0"/>
+    <rect x="320" y="30" width="60" height="260" rx="6" fill="#d4ff3f"/>
+    <text x="0" y="345" font-size="44" font-weight="700" fill="#fff" letter-spacing="-1">10 fixes</text>
+    <text x="0" y="380" font-size="20" fill="#c9cad1">from visitor to lead</text>
+  </g>
+</svg>

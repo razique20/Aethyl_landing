@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><radialGradient id="g" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="#1b34c0"/><stop offset="1" stop-color="#0a0a0b"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect x="110" y="110" width="470" height="410" rx="18" fill="#ffffff"/>
+  <text x="145" y="170" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#4b4f57">Corporate tax · UAE</text>
+  <text x="145" y="270" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="110" font-weight="700" fill="#0a0a0b" letter-spacing="-4">9%</text>
+  <rect x="145" y="282" width="190" height="14" fill="#d4ff3f"/>
+  <text x="145" y="340" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#4b4f57">on taxable income above</text>
+  <text x="145" y="372" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0a0a0b">AED 375,000</text>
+  <rect x="145" y="410" width="400" height="1" fill="#e6e6ea"/>
+  <text x="145" y="455" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#4b4f57">0% up to the threshold</text>
+  <text x="145" y="488" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#4b4f57">Small Business Relief: ≤ AED 3M revenue</text>
+  <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#ffffff">
+    <rect x="650" y="150" width="440" height="330" rx="18" fill="#121214" stroke="#2a2a30"/>
+    <text x="685" y="200" font-size="16" fill="#8a8f98" letter-spacing="2">YOUR CHECKLIST</text>
+    <rect x="685" y="232" width="24" height="24" rx="4" fill="#d4ff3f"/><text x="725" y="252">Register with the FTA</text>
+    <rect x="685" y="290" width="24" height="24" rx="4" fill="#d4ff3f"/><text x="725" y="310">Keep monthly books</text>
+    <rect x="685" y="348" width="24" height="24" rx="4" fill="none" stroke="#8a8f98" stroke-width="2"/><text x="725" y="368">Check relief and VAT</text>
+    <rect x="685" y="406" width="24" height="24" rx="4" fill="none" stroke="#8a8f98" stroke-width="2"/><text x="725" y="426">File within 9 months</text>
+  </g>
+</svg>
