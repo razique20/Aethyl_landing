@@ -9,6 +9,7 @@ import Motion from "@/components/Motion";
 import ServiceFinder from "@/components/finder/ServiceFinder";
 import MobileCTA from "@/components/MobileCTA";
 import SideRails from "@/components/SideRails";
+import EmailWidget from "@/components/EmailWidget";
 import JsonLd from "@/components/JsonLd";
 import { AREA_SERVED, COMPANY_DESCRIPTION, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -107,6 +108,7 @@ export default function RootLayout({
         <SoundToggle className="fixed bottom-4 left-4 z-50 bg-background/85 backdrop-blur-md sm:bottom-6 sm:left-6" />
         <MobileCTA />
         <SideRails />
+        <EmailWidget />
         <RevealObserver />
         <Motion />
         <ServiceFinder />
