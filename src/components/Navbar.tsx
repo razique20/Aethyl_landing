@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 import { buttonVariants, cn } from "./ui";
 import { pillars } from "@/data/services";
-import { AUDIT_CTA, CONTACT } from "@/lib/site";
+import { AUDIT_CTA, EMAILS } from "@/lib/site";
 import { haptic } from "@/lib/haptics";
 
 const links = [
@@ -213,12 +213,11 @@ export default function Navbar() {
             )}
             style={{ transitionDelay: open ? "450ms" : "0ms" }}
           >
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="mb-5 block text-center text-sm text-muted-foreground"
-            >
-              {CONTACT.email}
-            </a>
+            <p className="mb-5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center text-sm text-muted-foreground">
+              {EMAILS.map((e) => (
+                <a key={e} href={`mailto:${e}`} className="hover:text-foreground">{e}</a>
+              ))}
+            </p>
             <Link
               href={AUDIT_CTA.href}
               onClick={() => setOpen(false)}

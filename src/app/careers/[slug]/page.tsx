@@ -45,6 +45,7 @@ export default async function RolePage({ params }: Props) {
 
   const channels = [
     { icon: Mail, label: "Email your CV", value: CONTACT.email, href: apply, external: false },
+    { icon: Mail, label: "Or", value: CONTACT.email2, href: apply, external: false },
   ];
 
   const breadcrumbJsonLd = {

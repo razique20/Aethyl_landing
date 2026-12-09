@@ -4,7 +4,7 @@ import ContactPanel from "@/components/ContactPanel";
 export const metadata: Metadata = {
   title: "Book a Free 30-Minute Call — Contact Us",
   description:
-    "Book a free 30-minute call with Aethyl Global about software, marketing, accounting or tax for your business. Email aethylglobal@gmail.com or send the form.",
+    "Book a free 30-minute call with Aethyl Global about software, marketing, accounting or tax for your business. Email info@aethyl.com or send the form.",
   alternates: { canonical: "/contact" },
   openGraph: {
     url: "/contact",

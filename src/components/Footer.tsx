@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { pillars } from "@/data/services";
 import { blogs } from "@/data/blogs";
-import { CONTACT, TAGLINE } from "@/lib/site";
+import { CONTACT, TAGLINE, EMAILS } from "@/lib/site";
 
 const columns = [
   {
@@ -52,12 +52,15 @@ export default function Footer() {
             <p className="font-display mt-6 max-w-sm text-[26px] uppercase leading-[1.05]">
               {TAGLINE}
             </p>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="link-draw mt-6 inline-block break-all text-[15px] text-foreground"
-            >
-              {CONTACT.email}
-            </a>
+            <ul className="mt-6 space-y-1.5">
+              {EMAILS.map((e) => (
+                <li key={e}>
+                  <a href={`mailto:${e}`} className="link-draw inline-block break-all text-[15px] text-foreground">
+                    {e}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {columns.map((col) => (

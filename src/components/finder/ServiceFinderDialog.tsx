@@ -220,7 +220,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
       close();
       router.push("/thank-you");
     } catch {
-      setError(`Something went wrong. Please try again, or email ${CONTACT.email}.`);
+      setError(`Something went wrong. Please try again, or email ${CONTACT.email} or ${CONTACT.email2}.`);
     } finally {
       setSubmitting(false);
     }

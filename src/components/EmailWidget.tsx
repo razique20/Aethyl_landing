@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Check, Mail, X } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
-import { CONTACT } from "@/lib/site";
+import { EMAILS, mailtoTeam } from "@/lib/site";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
@@ -76,7 +76,7 @@ export default function EmailWidget() {
     }
   }
 
-  const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Enquiry from aethyl.com")}&body=${encodeURIComponent(message || presets[0].text)}`;
+  const mailto = mailtoTeam("Enquiry from aethyl.com", message || presets[0].text);
 
   return (
     <>
@@ -188,7 +188,11 @@ export default function EmailWidget() {
             <p className="mt-3 text-center text-[12px] text-muted-foreground">
               Prefer your own email app?{" "}
               <a href={mailto} className="font-medium text-foreground underline underline-offset-2">
-                {CONTACT.email}
+                {EMAILS[0]}
+              </a>{" "}
+              or{" "}
+              <a href={`mailto:${EMAILS[1]}`} className="font-medium text-foreground underline underline-offset-2">
+                {EMAILS[1]}
               </a>
             </p>
           </form>

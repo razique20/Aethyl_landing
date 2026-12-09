@@ -8,10 +8,11 @@ import Marquee from "@/components/home/Marquee";
 import BlogTeaser from "@/components/BlogTeaser";
 import FAQList, { faqJsonLd } from "@/components/FAQList";
 import AuditCTA from "@/components/AuditCTA";
+import EnquiryForm from "@/components/home/EnquiryForm";
 import { SectionHeading } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { pillars, services } from "@/data/services";
-import { AREA_SERVED, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AREA_SERVED, CONTACT, SAME_AS, SITE_NAME, SITE_URL, mailtoTeam } from "@/lib/site";
 
 const TITLE = "Global Digital Studio: Web, App & Software Development, Design and Marketing | Aethyl Global";
 const DESCRIPTION =
@@ -115,7 +116,7 @@ export default function Home() {
               description={
                 <>
                   Something else on your mind?{" "}
-                  <a href={`mailto:${CONTACT.email}`} className="link-draw text-foreground">
+                  <a href={mailtoTeam("Question from aethyl.com")} className="link-draw text-foreground">
                     Email us
                   </a>
                   .
@@ -127,6 +128,7 @@ export default function Home() {
         </div>
       </section>
       <BlogTeaser index="06" />
+      <EnquiryForm />
       <AuditCTA />
       <JsonLd data={[businessJsonLd, faqJsonLd(faqs)]} />
     </>

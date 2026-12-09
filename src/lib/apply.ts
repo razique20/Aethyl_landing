@@ -1,4 +1,4 @@
-import { CONTACT } from "./site";
+import { mailtoTeam } from "./site";
 
 /** mailto link for a job application, with the role in the subject and a short template. */
 export function applyHref(roleTitle?: string) {
@@ -15,5 +15,5 @@ export function applyHref(roleTitle?: string) {
     "A little about me:",
     "",
   ].join("\n");
-  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return mailtoTeam(subject, body);
 }

@@ -51,6 +51,10 @@ export default function AuditCTA({ from = "closing-cta" }: { from?: string }) {
           Prefer email?{" "}
           <a href={`mailto:${CONTACT.email}`} className="font-semibold text-foreground underline-offset-4 hover:underline">
             {CONTACT.email}
+          </a>{" "}
+          or{" "}
+          <a href={`mailto:${CONTACT.email2}`} className="font-semibold text-foreground underline-offset-4 hover:underline">
+            {CONTACT.email2}
           </a>
         </p>
       </div>

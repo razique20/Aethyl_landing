@@ -66,7 +66,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
       if (!res.ok) throw new Error("Request failed");
       router.push("/thank-you");
     } catch {
-      setError(`Something went wrong. Please try again, or email ${CONTACT.email}.`);
+      setError(`Something went wrong. Please try again, or email ${CONTACT.email} or ${CONTACT.email2}.`);
       setSubmitting(false);
     }
   }

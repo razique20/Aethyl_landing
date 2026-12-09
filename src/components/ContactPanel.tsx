@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
 import ContactForm from "./ContactForm";
 import { SectionLabel } from "./ui";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, EMAILS } from "@/lib/site";
 
 const callCovers = [
   "How your business runs today, and where it gets stuck",
@@ -44,13 +44,16 @@ export default function ContactPanel({
           </ol>
 
           <h3 className="label mt-12">Prefer email?</h3>
-          <a
-            href={`mailto:${CONTACT.email}`}
-            className="mt-5 flex items-center gap-3 border-y py-4 text-sm transition-colors hover:text-foreground"
-          >
-            <Mail className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="min-w-0 truncate font-medium">{CONTACT.email}</span>
-          </a>
+          <ul className="mt-5 divide-y border-y">
+            {EMAILS.map((e) => (
+              <li key={e}>
+                <a href={`mailto:${e}`} className="flex items-center gap-3 py-4 text-sm transition-colors hover:text-foreground">
+                  <Mail className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <span className="min-w-0 truncate font-medium">{e}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="mt-4 text-[13px] text-subtle">
             Remote team · Clients across {CONTACT.regions}
           </p>
