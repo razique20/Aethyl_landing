@@ -549,6 +549,11 @@ body {
   from { background-position: 0 0; }
   to { background-position: -200% 0; }
 }
+/* HeroGlobe drives the spin from JS so its region pins stay in step. */
+.orb.orb-js {
+  animation: none;
+  background-size: 200% 100%;
+}
 @media (prefers-reduced-motion: reduce) {
   .orb { animation: none; }
 }

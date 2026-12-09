@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui";
 import { pillars } from "@/data/services";
 import { AUDIT_CTA } from "@/lib/site";
+import HeroGlobe from "./HeroGlobe";
 
 export default function Hero() {
   return (
@@ -38,8 +39,8 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="rise relative mx-auto w-full max-w-[460px] lg:max-w-none" style={{ animationDelay: "200ms" }} aria-hidden="true">
-          <div className="orb mx-auto w-[88%]" />
+        <div className="rise relative mx-auto w-full max-w-[460px] lg:max-w-none" style={{ animationDelay: "200ms" }}>
+          <HeroGlobe />
         </div>
       </div>
 
