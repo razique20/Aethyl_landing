@@ -20,13 +20,13 @@ const principles = [
 
 export default function About() {
   return (
-    <section id="about" className="theme-light py-24 sm:py-32">
+    <section id="about" className="theme-light py-16 sm:py-32">
       <div className="container-page">
         <SectionLabel index="02" className="mb-10">
           About
         </SectionLabel>
 
-        <h2 data-scrub-text className="font-display max-w-5xl text-[30px] uppercase leading-[1.02] text-balance sm:text-5xl lg:text-[60px]">
+        <h2 data-scrub-text className="font-display max-w-5xl text-[26px] uppercase leading-[1.02] text-balance sm:text-5xl lg:text-[60px]">
           A business services company for growing businesses.{" "}
           <em>Software, marketing, accounting and tax, with one partner to call.</em>
         </h2>
@@ -54,7 +54,7 @@ export default function About() {
             {principles.map((p, i) => (
               <li key={p.title} data-reveal data-reveal-delay={i * 100} className="border-t-4 border-foreground pt-5">
                 <span className="text-[13px] tabular-nums text-subtle">0{i + 1}</span>
-                <h3 className="mt-4 text-lg font-medium leading-snug">{p.title}</h3>
+                <h3 className="mt-4 text-[16px] sm:text-lg font-medium leading-snug">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
               </li>
             ))}

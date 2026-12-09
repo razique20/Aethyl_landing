@@ -72,7 +72,7 @@ export default async function RolePage({ params }: Props) {
 
           <SectionLabel className="rise mt-10">Careers — {role.team}</SectionLabel>
           <h1
-            className="rise font-display mt-4 text-[38px] leading-[1.1] text-balance sm:text-[52px] lg:text-[58px]"
+            className="rise font-display mt-4 text-[28px] leading-[1.1] text-balance sm:text-[52px] lg:text-[58px]"
             style={{ animationDelay: "100ms" }}
           >
             {role.title}
@@ -101,7 +101,7 @@ export default async function RolePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="satin-light py-16 sm:py-24">
+      <section className="satin-light py-12 sm:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div className="space-y-14">
             {[
@@ -165,7 +165,7 @@ export default async function RolePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="border-t py-16 sm:py-24">
+      <section className="border-t py-12 sm:py-24">
         <div className="container-page">
           <h2 className="font-display mb-8 text-[26px] sm:text-[32px]">Other open <em>roles</em></h2>
           <ul className="grid gap-3 sm:grid-cols-2">

@@ -21,11 +21,11 @@ export default function ContactPanel({
 }) {
   const Heading = headingAs;
   return (
-    <section id="contact" className="satin-light scroll-mt-16 py-20 sm:py-28">
+    <section id="contact" className="satin-light scroll-mt-16 py-14 sm:py-28">
       <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <SectionLabel className="mb-4">Contact</SectionLabel>
-          <Heading className="font-display text-[34px] leading-[1.12] text-balance sm:text-[48px]">
+          <Heading className="font-display text-[28px] leading-[1.12] text-balance sm:text-[48px]">
             {heading}
           </Heading>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">

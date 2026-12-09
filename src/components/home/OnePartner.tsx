@@ -12,14 +12,14 @@ const principles = [
 /** Ink satin band with a glass panel of principles, after the reference's "promise" band. */
 export default function OnePartner() {
   return (
-    <section id="about" className="theme-dark satin-dark py-20 sm:py-28">
+    <section id="about" className="theme-dark satin-dark py-14 sm:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <div>
           <SectionLabel>About Aethyl Global</SectionLabel>
-          <h2 data-split className="font-display mt-4 text-[34px] leading-[1.1] text-balance sm:text-[46px]">
+          <h2 data-split className="font-display mt-4 text-[28px] leading-[1.1] text-balance sm:text-[46px]">
             A business services company for <em>growing businesses.</em>
           </h2>
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-lg text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground">
             Clients across the Middle East, India, Europe and the Americas. Our team works remotely, so location is never a limit.
           </p>
           <Link href={`${AUDIT_CTA.href}?from=home-about`} className={buttonVariants({ variant: "audit", size: "lg", className: "mt-9" })}>
@@ -37,7 +37,7 @@ export default function OnePartner() {
               <li key={p.title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
                 <span className="mt-1 text-lime" aria-hidden="true">›</span>
                 <div>
-                  <h3 className="text-[17px] font-semibold leading-snug">
+                  <h3 className="text-[15.5px] sm:text-[17px] font-semibold leading-snug">
                     {i === 0 ? <span className="hl">{p.title}</span> : p.title}
                   </h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>

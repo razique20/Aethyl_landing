@@ -9,6 +9,7 @@ import BlogTeaser from "@/components/BlogTeaser";
 import FAQList, { faqJsonLd } from "@/components/FAQList";
 import AuditCTA from "@/components/AuditCTA";
 import EnquiryForm from "@/components/home/EnquiryForm";
+import BrandFilm from "@/components/home/BrandFilm";
 import { SectionHeading } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { pillars, services } from "@/data/services";
@@ -98,11 +99,12 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
+      <BrandFilm />
       <ServiceLoop />
       <OnePartner />
       <Audience />
       <Process />
-      <section id="faq" className="py-24 sm:py-32">
+      <section id="faq" className="py-16 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading

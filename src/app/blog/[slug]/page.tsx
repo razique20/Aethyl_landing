@@ -94,7 +94,7 @@ export default async function BlogPost({ params }: Props) {
 
         <header className="mb-10">
           <Badge>{blog.tag}</Badge>
-          <h1 className="font-display mt-5 text-[34px] leading-[1.12] text-balance sm:text-[48px]">
+          <h1 className="font-display mt-5 text-[28px] leading-[1.12] text-balance sm:text-[48px]">
             {blog.title}
           </h1>
           <p className="mt-5 text-sm text-subtle">

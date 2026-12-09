@@ -33,7 +33,7 @@ function List({ items }: { items: string[] }) {
 /** Two readers, one page: outcomes for business owners, depth for technical teams. */
 export default function Audience() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-28">
       <div className="container-page">
         <SectionHeading
           label="Who it's for"

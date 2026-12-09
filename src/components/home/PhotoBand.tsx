@@ -26,14 +26,14 @@ export default function PhotoBand() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,11,0.92)_0%,rgba(10,10,11,0.7)_50%,rgba(11,20,80,0.45)_100%)] max-md:bg-[rgba(10,10,11,0.62)]" />
       </div>
 
-      <div className="container-page py-24 sm:py-32 lg:py-40">
+      <div className="container-page py-16 sm:py-32 lg:py-40">
         <p data-reveal className="label flex items-center gap-3">
           <span className="mark !size-2" aria-hidden="true" />
           Not sure where to start?
         </p>
         <h2
           data-split
-          className="font-display mt-8 max-w-[16ch] text-[36px] uppercase leading-[0.98] text-balance sm:text-6xl lg:text-[72px]"
+          className="font-display mt-8 max-w-[16ch] text-[26px] uppercase leading-[0.98] text-balance sm:text-6xl lg:text-[72px]"
         >
           One call. Four services. <em>A clear next step.</em>
         </h2>

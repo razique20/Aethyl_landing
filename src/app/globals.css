@@ -524,6 +524,7 @@ body {
   border-radius: 9999px;
   background-color: #0b1450;
   background-image: url("/images/earth.jpg");
+  background-image: image-set(url("/images/earth.webp") type("image/webp"), url("/images/earth.jpg") type("image/jpeg"));
   background-size: auto 100%;
   background-repeat: repeat-x;
   animation: globe-spin 90s linear infinite;

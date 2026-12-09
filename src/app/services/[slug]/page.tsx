@@ -140,13 +140,13 @@ export default async function ServicePage({ params }: Props) {
       />
 
       {/* Problem + good fit */}
-      <section className="satin-light py-20 sm:py-28">
+      <section className="satin-light py-14 sm:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="font-display text-[28px] sm:text-[36px]">The <em>approach</em></h2>
             <div className="mt-6 space-y-4">
               {service.intro.slice(1).map((p) => (
-                <p key={p} className="text-[17px] leading-relaxed text-muted-foreground">{p}</p>
+                <p key={p} className="text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground">{p}</p>
               ))}
             </div>
             {service.stack && (
@@ -172,7 +172,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Deliverables */}
-      <section id="deliverables" className="py-24 sm:py-32">
+      <section id="deliverables" className="py-16 sm:py-32">
         <div className="container-page">
           <SectionHeading label="Deliverables" index="01" title={isSoftware ? <>What we <em>build</em></> : <>What you <em>get</em></>} description={service.summary} />
           <ul className="mt-14 grid gap-3 md:grid-cols-2">
@@ -189,7 +189,7 @@ export default async function ServicePage({ params }: Props) {
 
       <Process index="02" />
 
-      <section className="border-t py-24 sm:py-32">
+      <section className="border-t py-16 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <SectionHeading label="FAQ" index="03" title={<>{`${service.name},`} <em>answered</em></>} />
           <FAQList faqs={service.faqs} />
@@ -209,7 +209,7 @@ export default async function ServicePage({ params }: Props) {
                   href={`/services/${s.slug}`}
                   className="group flex items-center justify-between rounded-lg border border-border bg-white px-5 py-5 transition-colors hover:border-foreground"
                 >
-                  <span className="text-[17px] font-semibold">{s.name}</span>
+                  <span className="text-[15.5px] sm:text-[17px] font-semibold">{s.name}</span>
                   <ArrowUpRight className="size-4 text-subtle group-hover:text-foreground" aria-hidden="true" />
                 </Link>
               </li>

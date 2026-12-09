@@ -58,14 +58,14 @@ export default function EnquiryForm() {
   }
 
   return (
-    <section id="enquire" className="satin-light scroll-mt-16 py-20 sm:py-28">
+    <section id="enquire" className="satin-light scroll-mt-16 py-14 sm:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <SectionLabel>Start a project</SectionLabel>
-          <h2 data-split className="font-display mt-4 text-[32px] leading-[1.12] text-balance sm:text-[44px]">
+          <h2 data-split className="font-display mt-4 text-[28px] leading-[1.12] text-balance sm:text-[44px]">
             Tell us what you need. <em>We&apos;ll reply in a day.</em>
           </h2>
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-md text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground">
             Share a few details and the right person on our team will get back to you with next steps, a rough scope and a time for a free 30-minute call.
           </p>
           <ul className="mt-8 space-y-3 text-[15px]">

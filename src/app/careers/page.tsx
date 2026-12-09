@@ -41,9 +41,9 @@ export default function CareersPage() {
         }
       />
 
-      <section id="roles" className="satin-light scroll-mt-20 py-20 sm:py-28">
+      <section id="roles" className="satin-light scroll-mt-20 py-14 sm:py-28">
         <div className="container-page">
-          <h2 className="font-display mb-10 text-[32px] sm:text-[44px]">
+          <h2 className="font-display mb-10 text-[28px] sm:text-[44px]">
             Open <em>roles</em>
           </h2>
 
@@ -80,16 +80,16 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="border-t py-20 sm:py-28">
+      <section className="border-t py-14 sm:py-28">
         <div className="container-page">
-          <h2 data-reveal className="font-display text-[32px] sm:text-[44px]">
+          <h2 data-reveal className="font-display text-[28px] sm:text-[44px]">
             Why <em>Aethyl</em>
           </h2>
           <ol className="mt-12 grid gap-3 sm:grid-cols-3">
             {perks.map((p, i) => (
               <li key={p.title} data-reveal data-reveal-delay={i * 100} className={i === 0 ? "rounded-xl bg-lime p-7 text-ink" : "rounded-xl border border-border p-7"}>
                 <span className="text-[13px] tabular-nums text-subtle">0{i + 1}</span>
-                <h3 className="mt-4 text-lg font-medium">{p.title}</h3>
+                <h3 className="mt-4 text-[16px] sm:text-lg font-medium">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
               </li>
             ))}
@@ -97,12 +97,12 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section data-cta-zone className="theme-dark satin-dark py-20 sm:py-28">
+      <section data-cta-zone className="theme-dark satin-dark py-14 sm:py-28">
         <div className="container-page">
-          <h2 data-reveal className="font-display max-w-3xl text-[34px] leading-[1.1] sm:text-[48px]">
+          <h2 data-reveal className="font-display max-w-3xl text-[28px] leading-[1.1] sm:text-[48px]">
             Don&apos;t see your <em>role?</em>
           </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-lg text-[16px] sm:text-lg leading-relaxed text-muted-foreground">
             We&apos;re always glad to hear from talented people. Email your CV and tell us
             what you&apos;d like to work on.
           </p>

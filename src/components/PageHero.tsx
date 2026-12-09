@@ -70,14 +70,14 @@ export default function PageHero({
           <div>
             <p className="rise label">{eyebrow}</p>
             <h1
-              className="rise font-display mt-4 max-w-[18ch] text-[38px] leading-[1.1] text-balance sm:text-[52px] lg:text-[58px]"
+              className="rise font-display mt-4 max-w-[18ch] text-[28px] leading-[1.1] text-balance sm:text-[52px] lg:text-[58px]"
               style={{ animationDelay: "80ms" }}
             >
               {title}
             </h1>
             {intro && (
               <div
-                className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground text-pretty"
+                className="rise mt-6 max-w-xl text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground text-pretty"
                 style={{ animationDelay: "160ms" }}
               >
                 {intro}

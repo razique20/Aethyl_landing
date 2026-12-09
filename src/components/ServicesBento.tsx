@@ -26,7 +26,7 @@ export default function ServicesBento({
   }));
 
   return (
-    <section id="software-services" className="border-t py-24 sm:py-32">
+    <section id="software-services" className="border-t py-16 sm:py-32">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading

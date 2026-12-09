@@ -25,7 +25,7 @@ export default function BlogPage() {
         title={<>Notes for <em>growing businesses</em></>}
         intro="Practical guides on dashboards, CRM, mobile apps, websites, automation, accounting and tax."
       />
-      <section className="satin-light py-16 sm:py-24">
+      <section className="satin-light py-12 sm:py-24">
         <div className="container-page">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((b, i) => (

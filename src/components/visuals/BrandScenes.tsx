@@ -134,7 +134,7 @@ export function OnePartnerMap({ className }: { className?: string }) {
               0{i + 1}
               {s.partner && " · With partners"}
             </span>
-            <span className="font-display text-lg uppercase leading-none">{s.name}</span>
+            <span className="font-display text-[16px] sm:text-lg uppercase leading-none">{s.name}</span>
           </li>
         ))}
       </ul>

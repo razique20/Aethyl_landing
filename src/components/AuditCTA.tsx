@@ -12,13 +12,13 @@ const links = [
 /** Closing call to action: an ink satin band with a row of outlined links. */
 export default function AuditCTA({ from = "closing-cta" }: { from?: string }) {
   return (
-    <section data-cta-zone className="theme-dark satin-dark py-20 sm:py-28">
+    <section data-cta-zone className="theme-dark satin-dark py-14 sm:py-28">
       <div className="container-page">
         <p className="label">Free 30-minute call</p>
-        <h2 data-split className="font-display mt-4 max-w-[20ch] text-[36px] leading-[1.1] text-balance sm:text-[48px] lg:text-[56px]">
+        <h2 data-split className="font-display mt-4 max-w-[20ch] text-[26px] leading-[1.1] text-balance sm:text-[48px] lg:text-[56px]">
           Ready to build what your business <em>needs next?</em>
         </h2>
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-xl text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground">
           One call covers software, marketing, accounting and tax. We look at how your business runs and tell you
           what to tackle first. No cost, no obligation.
         </p>

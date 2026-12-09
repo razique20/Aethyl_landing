@@ -13,7 +13,7 @@ import EmailWidget from "@/components/EmailWidget";
 import JsonLd from "@/components/JsonLd";
 import { AREA_SERVED, COMPANY_DESCRIPTION, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",

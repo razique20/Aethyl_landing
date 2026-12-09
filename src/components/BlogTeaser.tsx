@@ -91,7 +91,7 @@ export default function BlogTeaser({
   if (posts.length === 0) return null;
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-28">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading title={title} label="Journal" index={index} />

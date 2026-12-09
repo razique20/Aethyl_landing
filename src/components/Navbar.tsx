@@ -99,7 +99,7 @@ export default function Navbar() {
                       >
                         <span className="text-[11px] tabular-nums text-subtle">0{i + 1}</span>
                         <span>
-                          <span className="font-display block text-lg uppercase leading-tight">{p.name}</span>
+                          <span className="font-display block text-[16px] sm:text-lg uppercase leading-tight">{p.name}</span>
                           <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">
                             {p.items
                               .slice(0, 3)
@@ -193,7 +193,7 @@ export default function Navbar() {
                   }}
                   className="group flex items-center justify-between py-4 active:opacity-60"
                 >
-                  <span className="font-display text-[40px] uppercase leading-none">{l.label}</span>
+                  <span className="font-display text-[28px] uppercase leading-none">{l.label}</span>
                   <ArrowUpRight
                     className={cn(
                       "size-6 transition-colors",

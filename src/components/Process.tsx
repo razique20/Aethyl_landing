@@ -4,7 +4,7 @@ import RailProgress from "./RailProgress";
 
 export default function Process({ index = "04" }: { index?: string }) {
   return (
-    <section id="process" data-pin-steps className="border-t py-24 sm:py-32 lg:py-24">
+    <section id="process" data-pin-steps className="border-t py-16 sm:py-32 lg:py-24">
       <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading

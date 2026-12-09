@@ -11,10 +11,10 @@ export default function Hero() {
       <div className="container-page grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pb-24 lg:pt-20">
         <div>
           <p className="rise label">Global digital studio and business partner</p>
-          <h1 className="rise mt-5 max-w-[16ch] font-display text-[40px] leading-[1.08] text-balance sm:text-[56px] lg:text-[64px]" style={{ animationDelay: "80ms" }}>
+          <h1 className="rise mt-5 max-w-[16ch] font-display text-[28px] leading-[1.08] text-balance sm:text-[56px] lg:text-[64px]" style={{ animationDelay: "80ms" }}>
             Every service a growing business needs. <em>One partner.</em>
           </h1>
-          <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty" style={{ animationDelay: "180ms" }}>
+          <p className="rise mt-7 max-w-xl text-[16px] sm:text-lg leading-relaxed text-muted-foreground text-pretty" style={{ animationDelay: "180ms" }}>
             Software, marketing, accounting and tax, with one point of contact instead of four separate firms.
             We build the software ourselves and deliver accounting and tax with trusted partners.
           </p>

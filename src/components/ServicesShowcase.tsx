@@ -37,7 +37,7 @@ export default function ServicesShowcase({ index = "01" }: { index?: string }) {
               <SectionLabel index={index} className="mb-4">
                 Services
               </SectionLabel>
-              <h2 data-split className="font-display text-[30px] uppercase leading-[0.98] sm:text-5xl lg:text-[56px]">
+              <h2 data-split className="font-display text-[26px] uppercase leading-[0.98] sm:text-5xl lg:text-[56px]">
                 Four services. <em>One partner.</em>
               </h2>
             </div>
@@ -106,7 +106,7 @@ export default function ServicesShowcase({ index = "01" }: { index?: string }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display mt-6 text-[40px] uppercase leading-none sm:text-6xl lg:mt-auto lg:text-7xl">
+                    <h3 className="font-display mt-6 text-[28px] uppercase leading-none sm:text-6xl lg:mt-auto lg:text-7xl">
                       {p.name}
                     </h3>
                     <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
@@ -183,7 +183,7 @@ export default function ServicesShowcase({ index = "01" }: { index?: string }) {
               Not sure where to start?
             </span>
             <div>
-              <p className="font-display text-[34px] uppercase leading-[0.98] sm:text-5xl">
+              <p className="font-display text-[28px] uppercase leading-[0.98] sm:text-5xl">
                 One call covers <em>all four.</em>
               </p>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted-foreground">

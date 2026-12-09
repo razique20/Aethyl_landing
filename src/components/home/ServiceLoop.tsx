@@ -15,14 +15,14 @@ export default function ServiceLoop() {
   const p = pillars[active];
 
   return (
-    <section id="services" className="satin-light py-20 sm:py-28">
+    <section id="services" className="satin-light py-14 sm:py-28">
       <div className="container-page">
         <div className="mx-auto max-w-3xl text-center">
           <SectionLabel className="justify-center">What we do</SectionLabel>
-          <h2 data-split className="font-display mt-4 text-[32px] leading-[1.12] text-balance sm:text-[44px]">
+          <h2 data-split className="font-display mt-4 text-[28px] leading-[1.12] text-balance sm:text-[44px]">
             Four services. <em>One partner.</em>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-muted-foreground text-pretty">
+          <p className="mx-auto mt-5 max-w-xl text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground text-pretty">
             Not four firms to manage. One team that coordinates software, marketing, accounting and tax.
           </p>
         </div>

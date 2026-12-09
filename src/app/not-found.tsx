@@ -4,10 +4,10 @@ import { pillars } from "@/data/services";
 
 export default function NotFound() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-32">
       <div className="container-page max-w-xl text-center">
         <p className="label">Error 404</p>
-        <h1 className="font-display mt-4 text-[40px] leading-[1.1] sm:text-[52px]">Page <em>not found</em></h1>
+        <h1 className="font-display mt-4 text-[28px] leading-[1.1] sm:text-[52px]">Page <em>not found</em></h1>
         <p className="mt-4 text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist. Try one of these instead:
         </p>

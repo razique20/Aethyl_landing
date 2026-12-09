@@ -24,7 +24,7 @@ export default function Pillars() {
         <section
           key={p.id}
           id={p.id}
-          className={cn("scroll-mt-20 py-20 sm:py-24", i % 2 === 0 ? "satin-light" : "bg-background")}
+          className={cn("scroll-mt-20 py-14 sm:py-24", i % 2 === 0 ? "satin-light" : "bg-background")}
         >
           <div className="container-page">
             <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
@@ -36,7 +36,7 @@ export default function Pillars() {
                     <span className="rounded-xs bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">With partners</span>
                   )}
                 </p>
-                <h2 data-split className="font-display mt-4 text-[30px] leading-[1.12] text-balance sm:text-[40px]">
+                <h2 data-split className="font-display mt-4 text-[26px] leading-[1.12] text-balance sm:text-[40px]">
                   {titles[p.id] ?? p.name}
                 </h2>
               </div>

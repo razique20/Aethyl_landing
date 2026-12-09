@@ -51,12 +51,12 @@ const teamSizes = ["Just me", "2–10 people", "11–50 people", "50+ people"];
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 const STORAGE_KEY = "aethyl-finder";
 /** Seconds before the finder opens for a first-time visitor. */
-const OPEN_DELAY = 6000;
+const OPEN_DELAY = 4000;
 /** Pages where it never opens by itself. */
 const QUIET_PATHS = ["/contact", "/thank-you", "/careers"];
 
 const field =
-  "flex h-11 w-full border border-input bg-transparent px-3 text-[15px] placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "flex h-11 w-full rounded-sm border border-input bg-white/[0.04] px-3 text-[15px] placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /**
  * "What are you looking for?" — a three-step service finder.
@@ -232,7 +232,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
     <dialog
       ref={dialogRef}
       aria-labelledby="finder-title"
-      className="finder theme-dark m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto border-t-4 border-t-blue p-0 text-foreground sm:m-auto sm:max-h-[88vh] sm:max-w-[780px] sm:border"
+      className="finder theme-dark satin-dark m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto rounded-t-3xl border-t border-white/10 p-0 text-foreground sm:m-auto sm:max-h-[88vh] sm:max-w-[780px] sm:rounded-3xl sm:border"
     >
       <div ref={bodyRef} className="relative p-5 pb-7 sm:p-9">
         {/* Header: progress + close */}
@@ -242,7 +242,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
-                className="inline-flex size-9 items-center justify-center border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                 aria-label="Back"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
@@ -257,7 +257,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
           <button
             type="button"
             onClick={close}
-            className="inline-flex size-9 items-center justify-center border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-input text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
             aria-label="Close"
           >
             <X className="size-4" aria-hidden="true" />
@@ -267,7 +267,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className={cn("h-[3px] transition-colors duration-500", i <= step ? "bg-mark" : "bg-border")}
+              className={cn("h-[3px] rounded-full transition-colors duration-500", i <= step ? "bg-lime" : "bg-white/15")}
             />
           ))}
         </div>
@@ -275,12 +275,25 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
         {/* Step 1: what do you need? */}
         {step === 0 && (
           <div>
-            <h2 id="finder-title" data-finder-anim className="font-display mt-7 text-[28px] uppercase leading-[1] sm:text-[40px]">
+            <h2 id="finder-title" data-finder-anim className="font-display mt-7 text-[26px] leading-[1.15] sm:text-[38px]">
               What can we help <em>you with?</em>
             </h2>
             <p data-finder-anim className="mt-3 text-[15px] text-muted-foreground">
               Pick one and we&apos;ll show you how it works with us. Takes 20 seconds.
             </p>
+            <button
+              data-finder-anim
+              type="button"
+              onClick={() => {
+                const unsure = options.find((o) => o.id === "unsure");
+                if (unsure) setChoice(unsure);
+                setStep(2);
+              }}
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-[13px] font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            >
+              Just want to talk? Book a free 30-minute call
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </button>
             <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
               {options.map((o) => {
                 const OIcon = icons[o.icon] ?? Globe;
@@ -292,7 +305,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                       onClick={() => pick(o)}
                       aria-pressed={selected}
                       className={cn(
-                        "group flex h-full min-h-[104px] w-full flex-col justify-between gap-4 border p-3.5 text-left transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lime active:scale-[0.98] sm:min-h-[120px] sm:p-4",
+                        "group flex h-full min-h-[96px] w-full flex-col justify-between gap-3 rounded-xl border p-3.5 text-left transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lime active:scale-[0.98] sm:min-h-[120px] sm:p-4",
                         selected ? "border-lime bg-lime text-ink" : "bg-card",
                         o.id === "unsure" && !selected && "border-dashed"
                       )}
@@ -316,11 +329,11 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
         {/* Step 2: team size */}
         {step === 1 && choice && (
           <div>
-            <p data-finder-anim className="mt-7 inline-flex items-center gap-2 border border-input px-2.5 py-1 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
+            <p data-finder-anim className="mt-7 inline-flex items-center gap-2 rounded-sm bg-lime px-2.5 py-1 text-[12px] font-semibold text-ink">
               <Icon className="size-3.5" aria-hidden="true" />
               {choice.label}
             </p>
-            <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[28px] uppercase leading-[1] sm:text-[40px]">
+            <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[26px] leading-[1.15] sm:text-[38px]">
               How big is <em>your team?</em>
             </h2>
             <p data-finder-anim className="mt-3 text-[15px] text-muted-foreground">
@@ -334,7 +347,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                     onClick={() => pickTeam(t)}
                     aria-pressed={team === t}
                     className={cn(
-                      "flex h-14 w-full items-center justify-between border px-4 text-left text-[15px] font-medium transition-[background-color,border-color] duration-300 hover:border-lime active:scale-[0.99]",
+                      "flex h-14 w-full items-center justify-between rounded-xl border px-4 text-left text-[15px] font-medium transition-[background-color,border-color] duration-300 hover:border-lime active:scale-[0.99]",
                       team === t ? "border-lime bg-lime text-ink" : "bg-card"
                     )}
                   >
@@ -359,14 +372,14 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
         {step === 2 && choice && (
           <div className="mt-7 grid gap-8 sm:grid-cols-[1fr_1fr] sm:gap-10">
             <div>
-              <p data-finder-anim className="flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
-                <span className="inline-flex items-center gap-2 border border-input px-2.5 py-1">
+              <p data-finder-anim className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-muted-foreground">
+                <span className="inline-flex items-center gap-2 rounded-sm bg-lime px-2.5 py-1 text-ink">
                   <Icon className="size-3.5" aria-hidden="true" />
                   {choice.label}
                 </span>
-                {team && <span className="border border-input px-2.5 py-1 text-subtle">{team}</span>}
+                {team && <span className="rounded-sm border border-input px-2.5 py-1">{team}</span>}
               </p>
-              <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[26px] uppercase leading-[1] sm:text-[34px]">
+              <h2 id="finder-title" data-finder-anim className="font-display mt-4 text-[24px] leading-[1.15] sm:text-[32px]">
                 Good news. <em>We can help.</em>
               </h2>
               <p data-finder-anim className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
@@ -399,9 +412,9 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
               </Link>
             </div>
 
-            <form onSubmit={submit} data-finder-anim className="border bg-card p-5 sm:p-6">
+            <form onSubmit={submit} data-finder-anim className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
               <input type="hidden" name="_subject" value="Service finder enquiry — aethyl.com" />
-              <p className="font-display text-xl uppercase leading-tight">
+              <p className="font-display text-[20px] leading-tight">
                 Get your free <em>30-minute call</em>
               </p>
               <p className="mt-1.5 text-[13px] text-muted-foreground">We reply within one working day.</p>
@@ -421,8 +434,18 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                 placeholder="you@company.com"
                 className={field}
               />
+              <label htmlFor="finder-message" className="mt-4 mb-1.5 block text-sm font-medium">
+                Anything we should know? <span className="font-normal text-subtle">(optional)</span>
+              </label>
+              <textarea
+                id="finder-message"
+                name="message"
+                rows={2}
+                placeholder="e.g. We need a CRM for 8 salespeople"
+                className={cn(field, "h-auto resize-none py-2.5")}
+              />
               {error && (
-                <p role="alert" className="mt-4 border border-foreground/40 px-3 py-2 text-[13px]">
+                <p role="alert" className="mt-4 rounded-sm border border-foreground/40 px-3 py-2 text-[13px]">
                   {error}
                 </p>
               )}
