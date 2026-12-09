@@ -69,16 +69,16 @@ export default async function RolePage({ params }: Props) {
             All roles
           </Link>
 
-          <SectionLabel className="rise mt-12">Careers — {role.team}</SectionLabel>
+          <SectionLabel className="rise mt-10">Careers — {role.team}</SectionLabel>
           <h1
-            className="rise font-display mt-6 text-[40px] uppercase leading-[0.95] text-balance sm:text-6xl lg:text-[80px]"
+            className="rise font-display mt-4 text-[38px] leading-[1.1] text-balance sm:text-[52px] lg:text-[58px]"
             style={{ animationDelay: "100ms" }}
           >
             {role.title}
           </h1>
           <div className="rise mt-6 flex flex-wrap gap-2" style={{ animationDelay: "160ms" }}>
             {[role.team, role.type, role.location].map((t) => (
-              <span key={t} className="border px-2.5 py-1 text-[13px] text-muted-foreground">
+              <span key={t} className="rounded-sm bg-muted px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
                 {t}
               </span>
             ))}
@@ -100,7 +100,7 @@ export default async function RolePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="border-t bg-soft py-16 sm:py-24">
+      <section className="satin-light py-16 sm:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div className="space-y-14">
             {[
@@ -108,11 +108,11 @@ export default async function RolePage({ params }: Props) {
               { heading: "What you bring", items: role.requirements },
             ].map((col) => (
               <div key={col.heading} data-reveal>
-                <h2 className="font-display text-2xl uppercase sm:text-3xl">{col.heading}</h2>
+                <h2 className="font-display text-[26px] sm:text-[32px]">{col.heading}</h2>
                 <ul className="mt-6 border-t">
                   {col.items.map((item) => (
                     <li key={item} className="flex gap-4 border-b py-4 text-[16px] leading-relaxed">
-                      <span className="text-subtle" aria-hidden="true">✦</span>
+                      <span className="text-blue" aria-hidden="true">✦</span>
                       {item}
                     </li>
                   ))}
@@ -121,7 +121,7 @@ export default async function RolePage({ params }: Props) {
             ))}
 
             <div data-reveal>
-              <h2 className="font-display text-2xl uppercase sm:text-3xl">How to apply</h2>
+              <h2 className="font-display text-[26px] sm:text-[32px]">How to apply</h2>
               <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground">
                 Email your CV to{" "}
                 <a href={apply} className="link-draw text-foreground">
@@ -135,9 +135,9 @@ export default async function RolePage({ params }: Props) {
 
           {/* Apply card: sticky beside the details on desktop */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="border bg-card p-6 sm:p-8">
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] sm:p-8">
               <p className="label">Apply for this role</p>
-              <p className="font-display mt-4 text-2xl uppercase leading-tight">{role.title}</p>
+              <p className="font-display mt-3 text-[24px] leading-tight">{role.title}</p>
               <a href={apply} className={buttonVariants({ size: "lg", className: "mt-6 w-full" })}>
                 <Mail aria-hidden="true" />
                 Email your CV
@@ -166,16 +166,16 @@ export default async function RolePage({ params }: Props) {
 
       <section className="border-t py-16 sm:py-24">
         <div className="container-page">
-          <h2 className="label mb-5">Other open roles</h2>
+          <h2 className="font-display mb-8 text-[26px] sm:text-[32px]">Other open <em>roles</em></h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {others.map((r) => (
               <li key={r.slug}>
                 <Link
                   href={`/careers/${r.slug}`}
-                  className="group flex items-center justify-between border bg-card px-6 py-5 transition-[border-color,transform] hover:border-input active:scale-[0.98]"
+                  className="group flex items-center justify-between rounded-lg border border-border bg-white px-6 py-5 transition-[border-color,transform] hover:border-foreground active:scale-[0.98]"
                 >
                   <span>
-                    <span className="font-display block text-xl uppercase">{r.title}</span>
+                    <span className="block text-[18px] font-semibold">{r.title}</span>
                     <span className="mt-1 block text-[13px] text-muted-foreground">
                       {r.type} · {r.location}
                     </span>

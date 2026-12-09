@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { SectionLabel, buttonVariants } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { buttonVariants } from "@/components/ui";
 import { roles } from "@/data/careers";
 import { applyHref } from "@/lib/apply";
 import { CONTACT } from "@/lib/site";
@@ -28,28 +29,21 @@ const perks = [
 export default function CareersPage() {
   return (
     <>
-      <section className="pb-16 pt-16 sm:pb-24 sm:pt-24">
-        <div className="container-page">
-          <SectionLabel className="rise mb-8">Careers</SectionLabel>
-          <h1
-            className="rise font-display max-w-4xl text-[40px] uppercase leading-[0.95] text-balance sm:text-6xl lg:text-[80px]"
-            style={{ animationDelay: "100ms" }}
-          >
-            Build what&apos;s <em>next</em> with us
-          </h1>
-          <p
-            className="rise mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty"
-            style={{ animationDelay: "200ms" }}
-          >
-            We&apos;re a remote business services company helping growing businesses
-            with software, marketing, accounting and tax.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Careers"
+        title={<>Build what&apos;s <em>next</em> with us</>}
+        intro="We're a remote business services company helping growing businesses with software, marketing, accounting and tax."
+        actions={
+          <Link href="#roles" className={buttonVariants({ size: "lg" })}>
+            See open roles
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        }
+      />
 
-      <section id="roles" className="theme-light py-20 sm:py-28">
+      <section id="roles" className="satin-light scroll-mt-20 py-20 sm:py-28">
         <div className="container-page">
-          <h2 className="font-display mb-10 text-3xl uppercase sm:text-5xl">
+          <h2 className="font-display mb-10 text-[32px] sm:text-[44px]">
             Open <em>roles</em>
           </h2>
 
@@ -58,10 +52,10 @@ export default function CareersPage() {
               <li key={role.slug} data-reveal data-reveal-delay={i * 80}>
                 <Link
                   href={`/careers/${role.slug}`}
-                  className="group flex items-start gap-4 border bg-card p-6 transition-[border-color,transform] duration-300 hover:border-input active:scale-[0.98] sm:items-center sm:gap-6 sm:p-8"
+                  className="group flex items-start gap-4 rounded-xl border border-border bg-white p-6 transition-[border-color,transform,box-shadow] duration-300 hover:border-foreground hover:shadow-[0_20px_50px_-30px_rgba(10,10,11,0.4)] active:scale-[0.98] sm:items-center sm:gap-6 sm:p-8"
                 >
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[26px] uppercase leading-tight transition-colors group-hover:text-muted-foreground sm:text-3xl">
+                    <h3 className="text-[22px] font-semibold leading-tight tracking-tight sm:text-[26px]">
                       {role.title}
                     </h3>
                     <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
@@ -69,13 +63,13 @@ export default function CareersPage() {
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {[role.team, role.type, role.location].map((t) => (
-                        <span key={t} className="border px-2.5 py-1 text-xs text-muted-foreground">
+                        <span key={t} className="rounded-sm bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                           {t}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <span className="flex size-11 shrink-0 items-center justify-center border transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
                     <ArrowUpRight className="size-5" aria-hidden="true" />
                     <span className="sr-only">View role</span>
                   </span>
@@ -88,12 +82,12 @@ export default function CareersPage() {
 
       <section className="border-t py-20 sm:py-28">
         <div className="container-page">
-          <h2 data-reveal className="font-display text-3xl uppercase sm:text-5xl">
+          <h2 data-reveal className="font-display text-[32px] sm:text-[44px]">
             Why <em>Aethyl</em>
           </h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
+          <ol className="mt-12 grid gap-3 sm:grid-cols-3">
             {perks.map((p, i) => (
-              <li key={p.title} data-reveal data-reveal-delay={i * 100}>
+              <li key={p.title} data-reveal data-reveal-delay={i * 100} className={i === 0 ? "rounded-xl bg-lime p-7 text-ink" : "rounded-xl border border-border p-7"}>
                 <span className="text-[13px] tabular-nums text-subtle">0{i + 1}</span>
                 <h3 className="mt-4 text-lg font-medium">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
@@ -103,16 +97,16 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="theme-blue slant-top pb-20 pt-28 sm:pb-28 sm:pt-44">
+      <section data-cta-zone className="theme-dark satin-dark py-20 sm:py-28">
         <div className="container-page">
-          <h2 data-reveal className="font-display max-w-3xl text-4xl uppercase leading-[1] sm:text-6xl">
+          <h2 data-reveal className="font-display max-w-3xl text-[34px] leading-[1.1] sm:text-[48px]">
             Don&apos;t see your <em>role?</em>
           </h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
             We&apos;re always glad to hear from talented people. Email your CV and tell us
             what you&apos;d like to work on.
           </p>
-          <a href={applyHref()} className={buttonVariants({ size: "lg", className: "mt-10 w-full sm:w-auto" })}>
+          <a href={applyHref()} className={buttonVariants({ variant: "audit", size: "lg", className: "mt-10 w-full sm:w-auto" })}>
             <Mail aria-hidden="true" />
             Email your CV to {CONTACT.email}
           </a>

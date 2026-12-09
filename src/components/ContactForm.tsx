@@ -20,7 +20,7 @@ const needs = [
 ];
 
 const field =
-  "flex h-10 w-full border border-input bg-transparent px-3 py-2 text-sm placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "flex h-11 w-full rounded-sm border border-input bg-white px-3 py-2 text-sm placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const label = "mb-2 block text-sm font-medium";
 
 /**
@@ -77,13 +77,13 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
       action={FORM_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
-      className="border bg-card p-6 sm:p-8"
+      className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] sm:p-8"
     >
       <input type="hidden" name="_subject" value="Free 30-minute call request — aethyl.com" />
       <input type="hidden" name="source" defaultValue="" />
 
       <div className="mb-6">
-        <h2 className="font-display text-2xl uppercase">Book your free <em>call</em></h2>
+        <h2 className="font-display text-[24px]">Book your free <em>call</em></h2>
         <p className="mt-1 text-sm text-muted-foreground">
           We&apos;ll reply within one working day to schedule a time.
         </p>

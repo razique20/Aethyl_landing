@@ -1,117 +1,89 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import RailProgress from "./RailProgress";
-import { SectionHeading, cn } from "./ui";
+import { ArrowUpRight } from "lucide-react";
+import { buttonVariants, cn } from "./ui";
 import { pillars } from "@/data/services";
 
-/**
- * The four service pillars. Software is the royal blue block; the others are
- * flat dark panels. Phones get a swipe rail, desktop a 2 x 2 grid.
- */
-export default function Pillars({
-  headingAs = "h2",
-  index = "01",
-}: {
-  headingAs?: "h1" | "h2";
-  index?: string;
-}) {
-  return (
-    <section id="services" className="py-24 sm:py-32">
-      <div className="container-page">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            as={headingAs}
-            label="Services"
-            index={index}
-            title={
-              <>
-                Four services. <em>One partner.</em>
-              </>
-            }
-          />
-          <p data-reveal className="max-w-sm text-base leading-relaxed text-muted-foreground lg:pb-2">
-            Work with one team on the things a growing business needs, instead of
-            managing a developer, an agency and an accountant separately.
-          </p>
-        </div>
+const titles: Record<string, React.ReactNode> = {
+  software: <>Software built around <em>how you work</em></>,
+  marketing: <>Marketing that brings in <em>new enquiries</em></>,
+  accounting: <>Books that are <em>always ready</em></>,
+  tax: <>UAE tax, <em>handled on time</em></>,
+};
 
-        <ol
-          id="pillars-rail"
-          data-rail-focus
-          className="-mx-4 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] sm:mt-16 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-px lg:overflow-visible lg:border lg:bg-border lg:p-0 [&::-webkit-scrollbar]:hidden"
+const cols: Record<number, string> = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+
+/**
+ * The four pillars as stacked "loop" sections, after the reference's
+ * offering page: label, heading, description, then a row of service blocks
+ * that each link through. Bands alternate white and light satin.
+ */
+export default function Pillars() {
+  return (
+    <div id="services">
+      {pillars.map((p, i) => (
+        <section
+          key={p.id}
+          id={p.id}
+          className={cn("scroll-mt-20 py-20 sm:py-24", i % 2 === 0 ? "satin-light" : "bg-background")}
         >
-          {pillars.map((p, i) => {
-            const featured = p.id === "software";
-            return (
-              <li
-                key={p.id}
-                id={p.id}
-                data-reveal
-                data-reveal-delay={i * 80}
-                data-tilt
-                className={cn(
-                  "flex w-[86%] shrink-0 snap-start scroll-mt-28 flex-col border p-6 sm:w-[60%] sm:p-8 lg:w-auto lg:border-0 lg:p-10",
-                  featured ? "theme-blue cut-tr border-transparent" : "bg-card"
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[13px] tabular-nums text-muted-foreground">0{i + 1}</span>
-                  {p.partnerNote && (
-                    <span className="border border-input px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                      With partners
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-display mt-10 text-[40px] uppercase leading-none sm:text-5xl lg:mt-16 lg:text-6xl">
+          <div className="container-page">
+            <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
+              <div>
+                <p className="label flex items-center gap-3">
+                  <span className="tabular-nums text-subtle">0{i + 1}</span>
                   {p.name}
-                </h3>
-                <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                  {p.description}
+                  {p.partnerNote && (
+                    <span className="rounded-xs bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">With partners</span>
+                  )}
                 </p>
-                <ul className="mt-8 border-t">
-                  {p.items.map((item) => (
-                    <li key={item.label} className="border-b">
-                      {item.href ? (
-                        <Link
-                          href={item.href}
-                          className="group flex items-center justify-between gap-4 py-3 text-[15px] font-medium"
-                        >
-                          {item.label}
-                          <ArrowUpRight
-                            className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      ) : (
-                        <span className="block py-3 text-[15px]">{item.label}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                {p.href && (
-                  <Link
-                    href={p.href}
-                    className="group mt-6 inline-flex items-center gap-2 self-start text-[15px] font-medium text-foreground"
-                  >
-                    <span className="link-draw">Explore {p.name.toLowerCase()} services</span>
-                    <ArrowRight
-                      className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                )}
-                {p.partnerNote && (
-                  <p className="mt-auto flex items-center gap-2 pt-6 text-[13px] text-muted-foreground">
-                    <span className="mark !size-1.5" aria-hidden="true" />
-                    {p.partnerNote}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        <RailProgress railId="pillars-rail" count={pillars.length} className="mt-5 lg:hidden" />
-      </div>
-    </section>
+                <h2 data-split className="font-display mt-4 text-[30px] leading-[1.12] text-balance sm:text-[40px]">
+                  {titles[p.id] ?? p.name}
+                </h2>
+              </div>
+              <div>
+                <p className="text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]">{p.description}</p>
+                {p.partnerNote && <p className="mt-3 text-[14px] font-medium">{p.partnerNote}</p>}
+              </div>
+            </div>
+
+            <ul className={cn("mt-10 grid gap-3 sm:grid-cols-2", cols[p.items.length] ?? "lg:grid-cols-4")}>
+              {p.items.map((item, j) => {
+                const body = (
+                  <>
+                    <span className="text-[13px] tabular-nums text-subtle">0{j + 1}</span>
+                    <span className="mt-8 block text-[18px] font-semibold leading-snug">{item.label}</span>
+                    {item.href && (
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue">
+                        Explore
+                        <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    )}
+                  </>
+                );
+                const cls = "group flex h-full flex-col rounded-xl border border-border bg-white p-6 transition-[border-color,box-shadow] duration-300";
+                return (
+                  <li key={item.label} data-reveal data-reveal-delay={j * 60}>
+                    {item.href ? (
+                      <Link href={item.href} className={cn(cls, "hover:border-foreground hover:shadow-[0_20px_50px_-30px_rgba(10,10,11,0.4)]")}>
+                        {body}
+                      </Link>
+                    ) : (
+                      <div className={cls}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            {p.href && (
+              <Link href={p.href} className={buttonVariants({ variant: "default", className: "mt-8" })}>
+                Explore {p.name.toLowerCase()}
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }

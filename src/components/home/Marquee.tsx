@@ -5,16 +5,16 @@ export default function Marquee() {
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {words.map((w) => (
-        <li key={w} className="flex items-center whitespace-nowrap text-2xl font-semibold tracking-tight text-foreground/80 sm:text-4xl">
+        <li key={w} className="flex items-center whitespace-nowrap font-display text-xl text-foreground/75 sm:text-3xl">
           <span className="px-6 sm:px-10">{w}</span>
-          <span className="mark !size-2 rounded-full sm:!size-2.5" aria-hidden="true" />
+          <span className="text-[0.7em] text-blue" aria-hidden="true">✦</span>
         </li>
       ))}
     </ul>
   );
 
   return (
-    <section aria-label="What we do" className="overflow-hidden bg-soft py-6 sm:py-8">
+    <section aria-label="What we do" className="overflow-hidden border-y border-border bg-white py-5 sm:py-7">
       <div data-marquee className="marquee marquee-slow">
         {row(false)}
         {row(true)}

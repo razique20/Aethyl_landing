@@ -94,7 +94,7 @@ export default async function BlogPost({ params }: Props) {
 
         <header className="mb-10">
           <Badge>{blog.tag}</Badge>
-          <h1 className="font-display mt-6 text-[34px] leading-[1.04] text-balance sm:text-5xl">
+          <h1 className="font-display mt-5 text-[34px] leading-[1.12] text-balance sm:text-[48px]">
             {blog.title}
           </h1>
           <p className="mt-5 text-sm text-subtle">
@@ -108,7 +108,7 @@ export default async function BlogPost({ params }: Props) {
           alt={`Illustration for the article: ${blog.title}`}
           width={1200}
           height={630}
-          className="mb-12 h-auto w-full border"
+          className="mb-12 h-auto w-full rounded-2xl"
         />
 
         <div className="prose-article">
@@ -117,13 +117,13 @@ export default async function BlogPost({ params }: Props) {
           )}
         </div>
 
-        <aside className="theme-blue cut-tr mt-16 p-6 sm:p-8">
-          <h2 className="font-display text-2xl uppercase">Planning something <em>similar?</em></h2>
+        <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
+          <h2 className="font-display text-[26px] sm:text-[30px]">Planning something <em>similar?</em></h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
             Book a free 30-minute call with our team. We&apos;ll look at how you work
             today and tell you what&apos;s worth doing first.
           </p>
-          <Link href={AUDIT_CTA.href} className={buttonVariants({ className: "mt-5" })}>
+          <Link href={`${AUDIT_CTA.href}?from=blog-${blog.slug}`} className={buttonVariants({ variant: "audit", className: "mt-6" })}>
             {AUDIT_CTA.label}
             <ArrowRight aria-hidden="true" />
           </Link>
@@ -133,7 +133,7 @@ export default async function BlogPost({ params }: Props) {
       {related.length > 0 && (
         <section className="pb-20">
           <div className="container-page max-w-3xl">
-            <h2 className="label">Related articles</h2>
+            <h2 className="font-display text-[26px] sm:text-[32px]">Related <em>articles</em></h2>
             <ul className="mt-4 divide-y border-y">
               {related.map((b) => (
                 <li key={b.slug}>

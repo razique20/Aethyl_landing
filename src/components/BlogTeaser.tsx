@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { blogs, type Blog } from "@/data/blogs";
-import { SectionHeading } from "./ui";
+import { SectionHeading, cn } from "./ui";
 
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -29,6 +29,53 @@ export function BlogRow({ blog, headingLevel = "h3" }: { blog: Blog; headingLeve
   );
 }
 
+/**
+ * Image tile with the title laid over the cover, after the reference's
+ * insights mosaic. `large` makes the tile taller for the lead story.
+ */
+export function BlogCard({
+  blog,
+  large = false,
+  headingLevel = "h3",
+}: {
+  blog: Blog;
+  large?: boolean;
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
+  return (
+    <Link
+      href={`/blog/${blog.slug}`}
+      className={cn(
+        "group relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-ink text-white",
+        large ? "min-h-[380px] sm:min-h-[460px]" : "min-h-[300px]"
+      )}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={blog.image}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-ink from-25% via-ink/85 to-ink/35" aria-hidden="true" />
+      <span className="absolute left-5 top-5 rounded-sm bg-lime px-2.5 py-1 text-[12px] font-semibold text-ink">{blog.tag}</span>
+      <span className="absolute right-5 top-5 flex size-9 items-center justify-center rounded-sm border border-white/30 transition-colors group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </span>
+      <div className="relative p-6 sm:p-7">
+        <Heading className={cn("font-display leading-[1.15] text-balance", large ? "text-[26px] sm:text-[34px]" : "text-[21px] sm:text-[23px]")}>
+          {blog.title}
+        </Heading>
+        {large && <p className="mt-3 max-w-xl line-clamp-2 text-[15px] leading-relaxed text-white/70">{blog.excerpt}</p>}
+        <p className="mt-4 text-[13px] text-white/60">
+          <time dateTime={blog.date}>{formatDate(blog.date)}</time> · {blog.readTime}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
 export default function BlogTeaser({
   title = "Notes for growing businesses",
   slugs,
@@ -44,7 +91,7 @@ export default function BlogTeaser({
   if (posts.length === 0) return null;
 
   return (
-    <section className="border-t py-24 sm:py-32">
+    <section className="py-20 sm:py-28">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading title={title} label="Journal" index={index} />
@@ -52,10 +99,10 @@ export default function BlogTeaser({
             All articles <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-14 divide-y border-y">
-          {posts.map((b) => (
-            <li key={b.slug} data-reveal>
-              <BlogRow blog={b} />
+        <ul className="mt-12 grid gap-3 lg:grid-cols-[1.3fr_1fr] lg:grid-rows-2">
+          {posts.map((b, i) => (
+            <li key={b.slug} data-reveal data-reveal-delay={i * 80} className={i === 0 && posts.length > 1 ? "lg:row-span-2" : undefined}>
+              <BlogCard blog={b} large={i === 0 && posts.length > 1} />
             </li>
           ))}
         </ul>

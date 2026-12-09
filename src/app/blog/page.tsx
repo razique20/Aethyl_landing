@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { blogs } from "@/data/blogs";
-import { BlogRow } from "@/components/BlogTeaser";
-import { SectionHeading } from "@/components/ui";
+import { BlogCard } from "@/components/BlogTeaser";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Journal — Guides for Growing Businesses",
@@ -19,22 +19,23 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const posts = [...blogs].sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <section className="py-20 sm:py-28">
-      <div className="container-page">
-        <SectionHeading
-          as="h1"
-          label="Journal"
-          title={<>The <em>journal</em></>}
-          description="Practical notes for growing businesses, starting with dashboards, CRM, mobile apps, websites and automation."
-        />
-        <ul className="mt-12 divide-y border-y">
-          {posts.map((b) => (
-            <li key={b.slug}>
-              <BlogRow blog={b} headingLevel="h2" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <>
+      <PageHero
+        eyebrow="Journal"
+        title={<>Notes for <em>growing businesses</em></>}
+        intro="Practical guides on dashboards, CRM, mobile apps, websites, automation, accounting and tax."
+      />
+      <section className="satin-light py-16 sm:py-24">
+        <div className="container-page">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((b, i) => (
+              <li key={b.slug} data-reveal data-reveal-delay={(i % 3) * 80} className={i === 0 ? "sm:col-span-2" : undefined}>
+                <BlogCard blog={b} large={i === 0} headingLevel="h2" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

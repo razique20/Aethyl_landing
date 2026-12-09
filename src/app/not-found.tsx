@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="py-24 sm:py-32">
       <div className="container-page max-w-xl text-center">
         <p className="label">Error 404</p>
-        <h1 className="font-display mt-5 text-5xl uppercase leading-none">Page <em>not found</em></h1>
+        <h1 className="font-display mt-4 text-[40px] leading-[1.1] sm:text-[52px]">Page <em>not found</em></h1>
         <p className="mt-4 text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist. Try one of these instead:
         </p>

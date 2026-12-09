@@ -1,63 +1,59 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionLabel, buttonVariants } from "./ui";
+import { ArrowUpRight } from "lucide-react";
+import { buttonVariants } from "./ui";
 import { AUDIT_CTA, CONTACT } from "@/lib/site";
-import { CallCard } from "./visuals/BrandScenes";
 
-/** Closing call to action: a rounded royal blue block. */
-export default function AuditCTA() {
+const links = [
+  { label: "Explore our services", href: "/services" },
+  { label: "Get a free website audit", href: "https://audit.aethyl.com/?utm_source=aethyl.com&utm_medium=referral&utm_campaign=closing-cta", external: true },
+  { label: "Read the journal", href: "/blog" },
+];
+
+/** Closing call to action: an ink satin band with a row of outlined links. */
+export default function AuditCTA({ from = "closing-cta" }: { from?: string }) {
   return (
-    <section data-cta-zone className="px-3 pb-3 pt-8 sm:px-5 sm:pb-5"><div className="theme-blue relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[32px] py-20 sm:rounded-[44px] sm:py-28">
-      {/* Background photo: a video call (Unsplash, free licence), toned into
-          the brand blue so it reads as texture behind the type. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div data-parallax="-8" className="absolute inset-x-0 -inset-y-[12%] mix-blend-multiply">
-          <Image
-            src="/images/video-call.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            quality={65}
-            className="object-cover object-[65%_center] opacity-50 grayscale"
-          />
-        </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#1b34c0_0%,rgba(27,52,192,0.88)_45%,rgba(27,52,192,0.55)_100%)] max-lg:bg-[rgba(27,52,192,0.68)]" />
-      </div>
+    <section data-cta-zone className="theme-dark satin-dark py-20 sm:py-28">
       <div className="container-page">
-        <SectionLabel className="mb-10">Free 30-minute call</SectionLabel>
-        <h2 data-split className="font-display max-w-[16ch] text-[40px] font-bold leading-[1.02] text-balance sm:text-6xl lg:text-[80px]">
-          Tell us what your business needs.
+        <p className="label">Free 30-minute call</p>
+        <h2 data-split className="font-display mt-4 max-w-[20ch] text-[36px] leading-[1.1] text-balance sm:text-[48px] lg:text-[56px]">
+          Ready to build what your business <em>needs next?</em>
         </h2>
+        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+          One call covers software, marketing, accounting and tax. We look at how your business runs and tell you
+          what to tackle first. No cost, no obligation.
+        </p>
 
-        <div className="mt-14 grid gap-12 border-t pt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div data-reveal className="flex flex-col">
-            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
-              One call covers software, marketing, accounting and tax. We look at how
-              your business runs and tell you what to tackle first. No cost, no
-              obligation.
-            </p>
-            <Link
-              data-magnetic
-              href={AUDIT_CTA.href}
-              className={buttonVariants({ size: "lg", className: "mt-8 w-full sm:w-auto sm:self-start" })}
-            >
-              {AUDIT_CTA.label}
-              <ArrowRight aria-hidden="true" />
-            </Link>
-            <p className="label mt-10 lg:mt-auto">Prefer email?</p>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="link-draw mt-3 inline-block self-start break-all text-2xl font-medium sm:text-3xl"
-            >
-              {CONTACT.email}
-            </a>
-          </div>
-          <div data-reveal data-reveal-delay={120} className="lg:pl-4">
-            <CallCard className="mx-auto max-w-md lg:max-w-none" />
-          </div>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link
+            data-magnetic
+            href={`${AUDIT_CTA.href}?from=${from}`}
+            className={buttonVariants({ variant: "audit", size: "lg" })}
+          >
+            {AUDIT_CTA.label}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+          {links.map((l) =>
+            l.external ? (
+              <a key={l.href} href={l.href} className={buttonVariants({ variant: "outline", size: "lg" })}>
+                {l.label}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href} className={buttonVariants({ variant: "outline", size: "lg" })}>
+                {l.label}
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            )
+          )}
         </div>
+
+        <p className="mt-12 text-[15px] text-muted-foreground">
+          Prefer email?{" "}
+          <a href={`mailto:${CONTACT.email}`} className="font-semibold text-foreground underline-offset-4 hover:underline">
+            {CONTACT.email}
+          </a>
+        </p>
       </div>
-    </div></section>
+    </section>
   );
 }

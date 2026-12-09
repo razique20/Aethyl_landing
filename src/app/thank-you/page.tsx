@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 
 export default function ThankYou() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="satin-light py-24 sm:py-32">
       <div className="container-page max-w-lg text-center">
-        <h1 className="font-display text-5xl uppercase leading-none">Thanks. We&apos;ve <em>got it.</em></h1>
+        <div className="blob-3d mx-auto mb-10 w-40" aria-hidden="true" />
+        <h1 className="font-display text-[40px] leading-[1.1] text-balance sm:text-[52px]">Thanks. We&apos;ve <em>got it.</em></h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
           We&apos;ll reply within one working day to schedule your free 30-minute
           call. Need us sooner? Email{" "}

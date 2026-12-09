@@ -10,8 +10,8 @@ export default function Hero() {
       <div className="container-page grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pb-24 lg:pt-20">
         <div>
           <p className="rise label">Global digital studio and business partner</p>
-          <h1 className="rise mt-5 max-w-[16ch] text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[56px] lg:text-[64px]" style={{ animationDelay: "80ms" }}>
-            Every service a growing business needs. <span className="hl">One partner.</span>
+          <h1 className="rise mt-5 max-w-[16ch] font-display text-[40px] leading-[1.08] text-balance sm:text-[56px] lg:text-[64px]" style={{ animationDelay: "80ms" }}>
+            Every service a growing business needs. <em>One partner.</em>
           </h1>
           <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty" style={{ animationDelay: "180ms" }}>
             Software, marketing, accounting and tax, with one point of contact instead of four separate firms.
@@ -49,7 +49,7 @@ export default function Hero() {
             <li key={p.id}>
               <Link
                 href={p.href ?? `/services#${p.id}`}
-                className="group flex h-full flex-col justify-between gap-10 rounded-2xl bg-muted p-5 transition-colors hover:bg-foreground hover:text-background sm:p-6"
+                className="group flex h-full flex-col justify-between gap-10 rounded-lg bg-muted p-5 transition-colors hover:bg-foreground hover:text-background sm:p-6"
               >
                 <span className="text-[13px] tabular-nums text-subtle group-hover:text-background/60">0{i + 1}</span>
                 <span className="flex items-end justify-between gap-2">
