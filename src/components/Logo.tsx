@@ -1,16 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import mark from "../../public/logo-mark-transparent.png";
+import logoInk from "../../public/logo-aethyl-ink.png";
+import logoLight from "../../public/logo-aethyl-light.png";
 
-/** Text wordmark: light "Aeth", bold "yl", and the signature dot. */
-export default function Logo({ size = 28, className }: { size?: number; className?: string }) {
+/**
+ * The Aethyl wordmark (lowercase "aethyl" + lime block), from the brand PNG.
+ * `ink` is for light surfaces, `light` (cream text) for dark ones.
+ */
+export default function Logo({
+  height = 26,
+  variant = "ink",
+  className,
+}: {
+  height?: number;
+  variant?: "ink" | "light";
+  className?: string;
+}) {
+  const src = variant === "light" ? logoLight : logoInk;
   return (
     <Link
       href="/"
-      className={`inline-flex shrink-0 items-center text-foreground ${className ?? ""}`}
+      className={`inline-flex shrink-0 items-center ${className ?? ""}`}
       aria-label="Aethyl Global, home"
     >
-      <Wordmark size={size} />
+      <Image
+        src={src}
+        alt="Aethyl"
+        priority={variant === "ink"}
+        style={{ height, width: "auto" }}
+        sizes={`${Math.round(height * 4)}px`}
+      />
     </Link>
   );
 }

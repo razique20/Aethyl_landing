@@ -80,7 +80,7 @@ export default function Navbar() {
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-lime md:hidden"
       />
       <div className="container-page relative z-10 flex h-[72px] items-center gap-8">
-        <Logo />
+        <Logo variant={overHero ? "light" : "ink"} />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-7">

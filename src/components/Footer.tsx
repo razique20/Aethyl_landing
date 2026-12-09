@@ -48,7 +48,7 @@ export default function Footer() {
       <div className="container-page pt-16 sm:pt-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr_0.8fr]">
           <div>
-            <Logo />
+            <Logo variant="light" height={30} />
             <p className="font-display mt-6 max-w-sm text-[26px] uppercase leading-[1.05]">
               {TAGLINE}
             </p>
