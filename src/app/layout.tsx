@@ -37,10 +37,10 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   verification: {
     google: "fKp-8EqALDkxPwe7Ds1cgwg6BGEWOoUNfEtkpCrS0-I",
-    // Bing is verified with public/BingSiteAuth.xml; this adds the meta tag too when set.
-    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
-      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
-      : {}),
+    // Bing Webmaster Tools (aethylglobal@gmail.com). Same code as public/BingSiteAuth.xml.
+    other: {
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "5E53D67D250E5CE5FD58CC1D3DED0278",
+    },
   },
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,

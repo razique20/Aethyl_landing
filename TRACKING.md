@@ -8,7 +8,7 @@ Add to `.env.local` and to the hosting provider's environment variables (e.g. Ve
 
 ```
 NEXT_PUBLIC_GTM_ID=GTM-NBBK7PN3  # already the default in code
-# optional, Bing is already verified via public/BingSiteAuth.xml
+# optional override; Bing code 5E53D67D250E5CE5FD58CC1D3DED0278 is the default in layout.tsx
 NEXT_PUBLIC_BING_VERIFICATION=
 ```
 
