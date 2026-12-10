@@ -225,6 +225,102 @@ function DeadlinesVisual() {
   );
 }
 
+function WebsiteVisual() {
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-lg border bg-card">
+      <div className="flex items-center gap-1.5 border-b px-3 py-2">
+        <span className="size-2 rounded-full bg-input" />
+        <span className="size-2 rounded-full bg-input" />
+        <span className="ml-2 h-3 flex-1 rounded-full bg-muted" />
+      </div>
+      <div className="grid flex-1 grid-cols-[1.2fr_1fr] gap-3 p-3">
+        <div className="flex flex-col justify-center gap-2">
+          <span className="h-3 w-4/5 rounded-sm bg-foreground/80" />
+          <span className="h-3 w-3/5 rounded-sm bg-foreground/80" />
+          <span className="h-2 w-full rounded-sm bg-muted" />
+          <span className="h-2 w-5/6 rounded-sm bg-muted" />
+          <span className="mt-1 h-6 w-24 rounded-sm bg-blue" />
+        </div>
+        <div className="rounded-md bg-[linear-gradient(135deg,#1b34c0,#0b1450)] p-2">
+          <span className="block size-6 rounded-full bg-lime" />
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2 border-t p-3">
+        {["98", "1.2s", "A+"].map((v, i) => (
+          <div key={v}>
+            <div className="text-[10px] text-subtle">{["Speed", "Load", "SEO"][i]}</div>
+            <div className="text-[13px] font-semibold text-mark">{v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StoreVisual() {
+  return (
+    <div className="grid h-full grid-cols-[1.5fr_1fr] gap-3">
+      <div className="grid grid-cols-2 gap-2">
+        {["Linen shirt", "Desk lamp", "Coffee set", "Backpack"].map((n, i) => (
+          <div key={n} className="flex flex-col rounded-lg border bg-card p-2">
+            <span className={cn("h-10 rounded-md", i % 2 ? "bg-muted" : "bg-lime/70")} />
+            <span className="mt-1.5 truncate text-[10px]">{n}</span>
+            <span className="text-[11px] font-semibold">AED {[149, 220, 95, 310][i]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col rounded-lg border bg-card p-3">
+        <span className="text-[11px] text-subtle">Cart</span>
+        <span className="mt-1 text-[15px] font-semibold">3 items</span>
+        <span className="mt-auto text-[11px] text-subtle">Total</span>
+        <span className="text-[14px] font-semibold">AED 464</span>
+        <span className="mt-2 h-6 rounded-sm bg-blue" />
+      </div>
+    </div>
+  );
+}
+
+function SearchVisual() {
+  return (
+    <div className="flex h-full flex-col gap-2 rounded-lg border bg-card p-3">
+      <div className="flex h-7 items-center rounded-full border px-3 text-[11px] text-subtle">accounting services dubai</div>
+      {[
+        ["Your business", "#1", true],
+        ["Competitor A", "#2", false],
+        ["Competitor B", "#3", false],
+      ].map(([n, r, you]) => (
+        <div key={String(n)} className={cn("rounded-md border p-2", you ? "border-lime bg-lime/15" : "")}>
+          <div className="flex items-center justify-between">
+            <span className="text-[12px] font-semibold text-blue">{n}</span>
+            <span className={cn("text-[11px] font-semibold", you ? "text-mark" : "text-subtle")}>{r}</span>
+          </div>
+          <span className="mt-1 block h-1.5 w-4/5 rounded-full bg-muted" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BrandVisual() {
+  return (
+    <div className="grid h-full grid-cols-2 gap-3">
+      <div className="flex flex-col justify-between rounded-lg border bg-card p-3">
+        <span className="text-[11px] text-subtle">Logo</span>
+        <span className="text-[26px] font-semibold leading-none tracking-tight">Aa<span className="text-mark">.</span></span>
+        <span className="text-[10px] text-subtle">Montserrat · 600</span>
+      </div>
+      <div className="grid grid-rows-4 gap-1.5">
+        {["#0a0a0b", "#1b34c0", "#d4ff3f", "#f5f1ea"].map((c) => (
+          <div key={c} className="flex items-center gap-2 rounded-md border bg-card px-2">
+            <span className="size-4 rounded-sm border" style={{ background: c }} />
+            <span className="text-[10px] uppercase text-subtle">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ServiceVisual({ name }: { name: ServiceIconKey }) {
   const map = {
     dashboard: ChartVisual,
@@ -234,6 +330,10 @@ export default function ServiceVisual({ name }: { name: ServiceIconKey }) {
     marketing: CalendarVisual,
     accounting: ClosingVisual,
     tax: DeadlinesVisual,
+    website: WebsiteVisual,
+    ecommerce: StoreVisual,
+    seo: SearchVisual,
+    brand: BrandVisual,
   } as const;
   const V = map[name];
   return (

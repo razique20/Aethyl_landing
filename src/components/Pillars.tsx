@@ -10,7 +10,7 @@ const titles: Record<string, React.ReactNode> = {
   tax: <>UAE tax, <em>handled on time</em></>,
 };
 
-const cols: Record<number, string> = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+const cols: Record<number, string> = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5", 6: "lg:grid-cols-3" };
 
 /**
  * The four pillars as stacked "loop" sections, after the reference's

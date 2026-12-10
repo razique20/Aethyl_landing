@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { blogs } from "@/data/blogs";
 import { BlogCard } from "@/components/BlogTeaser";
 import PageHero from "@/components/PageHero";
+import Link from "next/link";
+import { blogTopics } from "@/data/blog-topics";
 
 export const metadata: Metadata = {
   title: "Journal — Guides for Growing Businesses",
@@ -25,6 +27,22 @@ export default function BlogPage() {
         title={<>Notes for <em>growing businesses</em></>}
         intro="Practical guides on dashboards, CRM, mobile apps, websites, automation, accounting and tax."
       />
+      <nav aria-label="Journal topics" className="border-y">
+        <ul className="container-page flex gap-2 overflow-x-auto py-4">
+          <li>
+            <span aria-current="page" className="inline-flex whitespace-nowrap rounded-full bg-foreground px-4 py-2 text-[14px] text-background">
+              All articles
+            </span>
+          </li>
+          {blogTopics.map((t) => (
+            <li key={t.id}>
+              <Link href={`/blog/topic/${t.id}`} className="inline-flex whitespace-nowrap rounded-full border px-4 py-2 text-[14px] hover:border-foreground">
+                {t.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <section className="satin-light py-12 sm:py-24">
         <div className="container-page">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

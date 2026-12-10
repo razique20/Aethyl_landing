@@ -16,8 +16,8 @@ const columns = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "/#about" },
-      { label: "Process", href: "/#process" },
+      { label: "About", href: "/about" },
+      { label: "Process", href: "/process" },
       { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },

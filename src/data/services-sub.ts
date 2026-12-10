@@ -1,0 +1,458 @@
+import type { Service } from "./services";
+
+/**
+ * Area overview (software) and sub-service pages. Each targets the search
+ * phrases buyers use (service + city/region) in its title, description, H1
+ * and opening copy. Accounting and tax work is delivered with partners;
+ * never claim in-house accountants or registered tax agents.
+ */
+export const subServices: Service[] = [
+  // ───────────────────────── Software ─────────────────────────
+  {
+    slug: "software",
+    icon: "dashboard",
+    pillar: "software",
+    name: "Software",
+    metaTitle: "Custom Software Development Company in Dubai, UAE & Worldwide",
+    metaDescription:
+      "Custom software development for growing businesses: websites, web apps, e-commerce, dashboards, CRM systems, mobile apps and AI automation, built in-house and supported after launch.",
+    h1: "Custom software development for growing businesses",
+    summary:
+      "Websites, web apps, dashboards, CRMs, mobile apps and AI automation, built around how your team works.",
+    highlights: ["Built in-house by our own team", "Connected to the tools you already use", "Supported after launch"],
+    intro: [
+      "Off-the-shelf tools get you started, then the workarounds pile up: spreadsheets between systems, copy-and-paste between apps, reports someone rebuilds every week. Custom software removes that friction.",
+      "We are a custom software development company working with businesses in Dubai, across the UAE and GCC, and worldwide. Our own team designs, builds and supports everything, from a fast company website to a full CRM or mobile app.",
+      "Every project starts with how your business actually runs, so what we build fits your process instead of forcing a new one on your team.",
+    ],
+    deliverables: [
+      { title: "Websites and web apps", text: "Fast, search-friendly company websites and web applications, built to turn visitors into enquiries." },
+      { title: "E-commerce stores", text: "Online stores with payments, stock and delivery connected, ready to sell in the UAE and beyond." },
+      { title: "Dashboards and CRMs", text: "Live reporting and sales systems that replace spreadsheets and give every team one source of truth." },
+      { title: "Mobile apps and AI automation", text: "iOS and Android apps for your customers or team, and automation that removes repetitive work." },
+    ],
+    goodFit: [
+      "Your team works around your software instead of with it",
+      "Data lives in five tools and nobody trusts the totals",
+      "You want one partner to build, launch and support it",
+    ],
+    stack: ["Next.js", "React", "React Native", "Node.js", "PostgreSQL", "OpenAI / Claude APIs"],
+    stackLabel: "Typical technology",
+    faqs: [
+      { q: "How much does custom software cost?", a: "It depends on scope. A focused website or dashboard is a much smaller project than a full CRM or mobile app. After a free 30-minute call we send a clear written scope with a fixed quote, so there are no surprises." },
+      { q: "Do you only work with businesses in Dubai?", a: "No. We work with clients across the UAE, the GCC, India, Europe and the Americas. Our team is remote and works in your time zone for calls and reviews." },
+      { q: "Who owns the code?", a: "You do. On completion you own the code and the accounts it runs on, and we document how everything fits together." },
+    ],
+    relatedPosts: ["signs-your-business-has-outgrown-excel", "custom-crm-development"],
+  },
+  {
+    slug: "website-development",
+    icon: "website",
+    pillar: "software",
+    parent: "software",
+    name: "Website development",
+    metaTitle: "Website Development Company in Dubai & UAE | Fast, SEO-Ready Websites",
+    metaDescription:
+      "Website design and development in Dubai and the UAE: fast, mobile-first, SEO-ready company websites and web apps that turn visitors into enquiries. Free 30-minute call.",
+    h1: "Website development that brings in enquiries",
+    summary: "Fast, mobile-first company websites and web apps, designed to rank on Google and turn visitors into leads.",
+    highlights: ["Mobile-first and fast to load", "Built for SEO from day one", "Easy for your team to update"],
+    intro: [
+      "Your website is often the first conversation a client has with your business. If it's slow, hard to use on a phone or vague about what you do, they leave before you ever hear from them.",
+      "We design and develop websites for businesses in Dubai, across the UAE and worldwide: clear messaging, fast pages, strong calls to action and the technical SEO that helps you get found on Google.",
+      "Each site comes with an easy way for your team to edit content, analytics to see what's working, and enquiry forms connected to your inbox or CRM.",
+    ],
+    deliverables: [
+      { title: "Company websites", text: "A professional site with service pages, case studies and contact flows, written and structured around what your clients search for." },
+      { title: "Landing pages", text: "Focused pages for campaigns and offers, built to convert paid and social traffic into leads." },
+      { title: "Web applications", text: "Client portals, booking systems and internal tools that run in the browser on any device." },
+      { title: "Technical SEO and speed", text: "Clean structure, fast load times, structured data and sitemaps, so search engines can read and rank your pages." },
+    ],
+    goodFit: [
+      "Your current site looks dated or breaks on mobile",
+      "You get traffic but very few enquiries",
+      "Changing a sentence means waiting on a developer",
+    ],
+    stack: ["Next.js", "React", "Headless CMS", "Vercel", "Google Analytics 4", "Search Console"],
+    stackLabel: "Typical technology",
+    faqs: [
+      { q: "How long does a website take?", a: "A typical company website takes three to six weeks from approved scope to launch, depending on the number of pages and how quickly content is ready." },
+      { q: "Will my website rank on Google?", a: "We build every site with technical SEO in place: fast pages, clean headings, metadata, structured data and a sitemap. Rankings also depend on content and competition, which our SEO service can help with." },
+      { q: "Can we update the website ourselves?", a: "Yes. We set up a simple editor so your team can change text, images and blog posts without touching code." },
+    ],
+    relatedPosts: ["website-not-generating-leads", "custom-websites-vs-templates"],
+  },
+  {
+    slug: "ecommerce-development",
+    icon: "ecommerce",
+    pillar: "software",
+    parent: "software",
+    name: "E-commerce development",
+    metaTitle: "E-commerce Website Development in Dubai & UAE | Online Store Builders",
+    metaDescription:
+      "E-commerce website development in Dubai and the UAE: online stores with payments, stock, delivery and marketing connected, built to sell on mobile. Free 30-minute call.",
+    h1: "E-commerce development that sells on every device",
+    summary: "Online stores with payments, stock and delivery connected, built to convert shoppers on mobile.",
+    highlights: ["Local and international payments", "Stock and orders in one place", "Fast, mobile-first checkout"],
+    intro: [
+      "Selling online should be simple for your customers and manageable for your team. Too often it's the opposite: slow product pages, a checkout that drops sales, and orders copied by hand into another system.",
+      "We build e-commerce websites for brands and retailers in Dubai, the UAE and the GCC, with payments, stock, delivery and marketing tools connected from the start.",
+      "Whether you're launching your first store or moving off a platform you've outgrown, we plan the catalogue, checkout and operations together so the store works for both shoppers and staff.",
+    ],
+    deliverables: [
+      { title: "Online store build", text: "Product pages, collections, search and a fast checkout designed for mobile shoppers." },
+      { title: "Payments and delivery", text: "Card, wallet and local payment options, shipping rules and courier integrations for the UAE and abroad." },
+      { title: "Stock and order sync", text: "Inventory, orders and customers connected to your POS, ERP or accounting software, with no double entry." },
+      { title: "Growth tools", text: "Abandoned-cart emails, discount codes, product feeds for ads and analytics that show what sells." },
+    ],
+    goodFit: [
+      "You're selling through Instagram DMs and want a real store",
+      "Your current store is slow or hard to manage",
+      "Orders are re-typed into another system by hand",
+    ],
+    stack: ["Shopify", "Next.js Commerce", "Stripe", "Tabby / Tamara", "Google Merchant Center"],
+    stackLabel: "Typical platforms",
+    faqs: [
+      { q: "Shopify or a custom store?", a: "Shopify is a great fit for most stores and is quick to launch. A custom build makes sense when you need unusual pricing, B2B ordering or deep integration with your own systems. We'll recommend the right option on the call." },
+      { q: "Can customers pay in instalments?", a: "Yes. We can add buy-now-pay-later options popular in the region alongside card and wallet payments." },
+      { q: "Can you move our existing store?", a: "Yes. We migrate products, customers and order history, and set up redirects so you keep your search rankings." },
+    ],
+    relatedPosts: ["website-not-generating-leads", "custom-websites-vs-templates"],
+  },
+
+  // ───────────────────────── Marketing ─────────────────────────
+  {
+    slug: "social-media-management",
+    icon: "marketing",
+    pillar: "marketing",
+    parent: "marketing",
+    name: "Social media management",
+    metaTitle: "Social Media Management Agency in Dubai & UAE | Content, Posting, Growth",
+    metaDescription:
+      "Social media management in Dubai and the UAE: content plans, design, posting and monthly reporting for Instagram, LinkedIn, TikTok and Facebook. Free 30-minute call.",
+    h1: "Social media management that keeps you visible",
+    summary: "Content plans, design, posting and reporting for the channels your customers actually use.",
+    highlights: ["Monthly content calendar", "Posts written and designed for you", "Clear monthly reporting"],
+    intro: [
+      "Most businesses know they should post consistently. The problem is time: social media is the first thing to slip when the team gets busy, and accounts that go quiet lose trust.",
+      "We manage social media for businesses in Dubai, across the UAE and the GCC: planning a monthly calendar, writing and designing posts, publishing on schedule and reporting on what worked.",
+      "Content is built around what you sell and who you sell to, in English and Arabic where it helps, so every post moves people closer to an enquiry.",
+    ],
+    deliverables: [
+      { title: "Content strategy and calendar", text: "A monthly plan of themes, formats and dates, approved by you before anything goes live." },
+      { title: "Posts, carousels and reels", text: "Copy and design for every post, in your brand style, sized for each channel." },
+      { title: "Publishing and community", text: "Scheduled posting and help replying to comments and messages so no lead is missed." },
+      { title: "Monthly reporting", text: "Reach, engagement and enquiries in plain language, with what we'll change next month." },
+    ],
+    goodFit: [
+      "Your accounts go quiet whenever the team is busy",
+      "Posts look different every time",
+      "You get likes but not enquiries",
+    ],
+    stack: ["Instagram", "LinkedIn", "TikTok", "Facebook", "X", "Meta Business Suite"],
+    stackLabel: "Channels",
+    faqs: [
+      { q: "How many posts do you publish?", a: "Most clients start with three to five posts a week across one or two channels. We agree frequency and channels on the first call based on your audience and budget." },
+      { q: "Do you create content in Arabic?", a: "Yes. We can produce bilingual content or Arabic captions for key posts where it helps you reach local decision-makers." },
+      { q: "Do we approve posts before they go live?", a: "Always. You see and approve the monthly calendar before anything is published." },
+    ],
+    relatedPosts: ["b2b-social-media-marketing-gcc", "website-not-generating-leads"],
+  },
+  {
+    slug: "seo-services",
+    icon: "seo",
+    pillar: "marketing",
+    parent: "marketing",
+    name: "SEO services",
+    metaTitle: "SEO Services in Dubai & UAE | SEO Company for Growing Businesses",
+    metaDescription:
+      "SEO services in Dubai and the UAE: technical SEO, keyword research, on-page optimisation, local SEO and content that ranks on Google and brings in qualified leads.",
+    h1: "SEO services that bring in qualified leads",
+    summary: "Technical fixes, keyword-led content and local SEO that help the right customers find you on Google.",
+    highlights: ["Keyword research for your market", "Technical and on-page SEO", "Local SEO and Google Business Profile"],
+    intro: [
+      "When someone in Dubai searches for the service you offer, the businesses on the first page of Google get the call. Everyone else is invisible.",
+      "Our SEO services cover the full picture: a technical audit, keyword research around what your customers actually type, optimised service pages, local SEO and content that earns rankings over time.",
+      "Because we also build websites, we can fix technical issues directly instead of sending you a list of problems, and we report results in leads, not just rankings.",
+    ],
+    deliverables: [
+      { title: "SEO audit", text: "A technical and content audit of your site with a prioritised list of what to fix first." },
+      { title: "Keyword research", text: "The search terms your customers use in the UAE and your other markets, mapped to the right pages." },
+      { title: "On-page and technical SEO", text: "Titles, headings, internal links, speed, structured data and indexing fixed and kept healthy." },
+      { title: "Local SEO and content", text: "Google Business Profile optimisation, location pages and helpful articles that build authority." },
+    ],
+    goodFit: [
+      "Competitors show up on Google and you don't",
+      "Your site gets traffic but from the wrong searches",
+      "You've never checked Search Console",
+    ],
+    stack: ["Google Search Console", "Google Analytics 4", "Google Business Profile", "Ahrefs / Semrush", "Bing Webmaster Tools"],
+    stackLabel: "Tools",
+    faqs: [
+      { q: "How long does SEO take to work?", a: "Technical fixes can show results within weeks. Ranking for competitive terms usually takes three to six months of consistent work. We report progress monthly so you can see the trend." },
+      { q: "Do you guarantee first-page rankings?", a: "No honest SEO provider can guarantee rankings, because Google decides. We focus on the work that reliably improves visibility and enquiries, and show you the results." },
+      { q: "What is local SEO?", a: "Local SEO helps you appear in map results and searches like 'near me' or 'in Dubai'. It covers your Google Business Profile, reviews, location pages and consistent business details online." },
+    ],
+    relatedPosts: ["website-not-generating-leads", "custom-websites-vs-templates"],
+  },
+  {
+    slug: "branding-and-design",
+    icon: "brand",
+    pillar: "marketing",
+    parent: "marketing",
+    name: "Branding and design",
+    metaTitle: "Branding Agency in Dubai & UAE | Logo, Brand Identity & Graphic Design",
+    metaDescription:
+      "Branding and graphic design in Dubai and the UAE: logo design, brand identity, guidelines, sales material and social templates for a consistent, professional brand.",
+    h1: "Branding and design that looks as good as your work",
+    summary: "Logo, brand identity and design assets that make your business look consistent and credible everywhere.",
+    highlights: ["Logo and visual identity", "Simple brand guidelines", "Templates your team can reuse"],
+    intro: [
+      "A strong brand makes a small business look established and a growing one look trustworthy. An inconsistent one makes good work look ordinary.",
+      "We create brand identities for businesses in Dubai, the UAE and beyond: logo design or refinement, colours, typography and tone of voice, brought together in clear guidelines.",
+      "Then we turn the brand into the assets you use every day: social templates, presentations, sales sheets and signage, so everything your customers see feels like one company.",
+    ],
+    deliverables: [
+      { title: "Logo and identity", text: "A new logo or a refresh of your existing one, with colour palette and typography." },
+      { title: "Brand guidelines", text: "A short, practical guide your team and suppliers can follow without a designer." },
+      { title: "Sales and pitch material", text: "Company profiles, proposals, presentations and brochures in your brand style." },
+      { title: "Social and ad templates", text: "Editable templates so new posts and ads stay on brand." },
+    ],
+    goodFit: [
+      "Your logo was made quickly years ago",
+      "Every document and post looks different",
+      "You're launching a new business or service",
+    ],
+    stack: ["Figma", "Adobe Illustrator", "Canva templates", "Brand guidelines PDF"],
+    stackLabel: "Deliverable formats",
+    faqs: [
+      { q: "Can you refresh our logo instead of replacing it?", a: "Yes. Many businesses need a refinement, not a new identity. We keep what your customers recognise and fix what holds it back." },
+      { q: "What files do we receive?", a: "Logo files for print and web, colour and font details, brand guidelines and editable templates for the assets we design." },
+      { q: "Do you design company profiles?", a: "Yes. Company profiles and capability decks are among the most requested items, especially for B2B businesses in the GCC." },
+    ],
+    relatedPosts: ["b2b-social-media-marketing-gcc", "website-not-generating-leads"],
+  },
+  {
+    slug: "lead-generation",
+    icon: "crm",
+    pillar: "marketing",
+    parent: "marketing",
+    name: "Lead generation",
+    metaTitle: "Lead Generation Services in Dubai & UAE | B2B & B2C Leads That Convert",
+    metaDescription:
+      "Lead generation in Dubai and the UAE: Google and Meta ads, landing pages, forms and CRM follow-up that turn ad spend into qualified enquiries you can track.",
+    h1: "Lead generation that fills your pipeline",
+    summary: "Ads, landing pages and follow-up systems that turn budget into qualified enquiries you can track.",
+    highlights: ["Google and Meta ad campaigns", "High-converting landing pages", "Leads straight into your CRM"],
+    intro: [
+      "Running ads is easy. Turning ad spend into qualified enquiries, and following them up before they go cold, is where most campaigns fall down.",
+      "We set up lead generation for B2B and B2C businesses in Dubai and across the UAE: targeted campaigns, landing pages built to convert, and forms that send every lead straight to your inbox, WhatsApp or CRM.",
+      "Because we build the software side too, you see exactly which campaign produced each enquiry and what it cost.",
+    ],
+    deliverables: [
+      { title: "Campaign setup", text: "Google Search, Meta and LinkedIn campaigns targeted at the customers you want." },
+      { title: "Landing pages", text: "Fast, focused pages for each offer, tested and improved over time." },
+      { title: "Lead capture and routing", text: "Forms and chat that deliver each lead instantly to the right person or CRM pipeline." },
+      { title: "Tracking and reporting", text: "Cost per lead and lead source tracked end to end, reported monthly in plain language." },
+    ],
+    goodFit: [
+      "Ads run but you can't tell which ones work",
+      "Leads arrive and get forgotten in an inbox",
+      "You want more enquiries without more admin",
+    ],
+    stack: ["Google Ads", "Meta Ads", "LinkedIn Ads", "Google Tag Manager", "GA4", "Your CRM"],
+    stackLabel: "Tools",
+    faqs: [
+      { q: "What budget do we need for ads?", a: "It depends on your market and goals. We recommend a starting budget on the call, test it, then scale what produces leads at a good cost." },
+      { q: "Can leads go to WhatsApp or our CRM?", a: "Yes. We route leads to email, WhatsApp or your CRM so the right person can reply quickly." },
+      { q: "How do we know it's working?", a: "Every lead is tracked back to its campaign. You get a monthly report showing leads, cost per lead and what we'll change next." },
+    ],
+    relatedPosts: ["website-not-generating-leads", "whatsapp-crm-integration-for-sales-teams"],
+  },
+
+  // ───────────────────────── Accounting ─────────────────────────
+  {
+    slug: "bookkeeping-services",
+    icon: "accounting",
+    pillar: "accounting",
+    parent: "accounting",
+    name: "Bookkeeping",
+    metaTitle: "Bookkeeping Services in Dubai & UAE | Outsourced Bookkeeping for SMEs",
+    metaDescription:
+      "Outsourced bookkeeping services in Dubai and the UAE for small and growing businesses: monthly transactions, bank reconciliations and clean, VAT-ready books.",
+    h1: "Bookkeeping services that keep your books ready",
+    summary: "Monthly transactions recorded, accounts reconciled and books kept ready for VAT, corporate tax and decisions.",
+    highlights: ["Monthly bookkeeping and reconciliations", "VAT and corporate tax ready", "Clear, simple routine"],
+    intro: [
+      "Bookkeeping is the foundation of everything else: VAT returns, corporate tax, payroll and the reports you use to make decisions. When it falls behind, all of those get harder and riskier.",
+      "Our outsourced bookkeeping for businesses in Dubai and across the UAE keeps your sales, expenses and bank transactions recorded and reconciled every month, delivered with trusted accounting partners.",
+      "You get a simple monthly routine: send receipts and statements, answer a few questions, and receive books you can rely on.",
+    ],
+    deliverables: [
+      { title: "Monthly bookkeeping", text: "Sales, purchases and expenses recorded accurately in your accounting software." },
+      { title: "Bank reconciliations", text: "Every bank and card account matched to your records each month." },
+      { title: "Receivables and payables", text: "Clear view of who owes you and who you owe, with ageing reports." },
+      { title: "Year-end ready", text: "Books prepared so VAT returns, corporate tax and audits are straightforward." },
+    ],
+    goodFit: [
+      "Your books are months behind",
+      "Receipts live in email, WhatsApp and drawers",
+      "VAT or tax deadlines cause a scramble",
+    ],
+    stack: ["Zoho Books", "Xero", "QuickBooks", "Tally"],
+    stackLabel: "Accounting software",
+    partnerNote: "Delivered with trusted accounting partners",
+    faqs: [
+      { q: "Which accounting software do you work with?", a: "Common options in the UAE including Zoho Books, Xero, QuickBooks and Tally. If you don't have software yet, we'll recommend one that suits your business." },
+      { q: "Can you catch up on months of backlog?", a: "Yes. We can bring overdue books up to date first, then move you onto a monthly routine." },
+      { q: "Who actually does the bookkeeping?", a: "The work is delivered with trusted accounting partners. Aethyl Global coordinates it and stays your single point of contact." },
+    ],
+    relatedPosts: ["outsourced-accounting-and-tax-for-small-business", "uae-corporate-tax-small-business-guide"],
+  },
+  {
+    slug: "financial-reporting",
+    icon: "dashboard",
+    pillar: "accounting",
+    parent: "accounting",
+    name: "Financial reporting",
+    metaTitle: "Monthly Financial Reporting Services in Dubai & UAE | P&L, Cash Flow",
+    metaDescription:
+      "Monthly financial reporting for UAE businesses: profit and loss, balance sheet, cash flow and management reports in plain language, with optional live dashboards.",
+    h1: "Monthly financial reporting you can actually read",
+    summary: "Profit and loss, balance sheet, cash flow and management reports in plain language, every month.",
+    highlights: ["Monthly P&L and balance sheet", "Cash flow you can plan with", "Optional live dashboards"],
+    intro: [
+      "Numbers only help when they arrive on time and make sense. Many owners get reports late, full of jargon, or not at all.",
+      "Our financial reporting service gives businesses in Dubai and the UAE a clear monthly pack: profit and loss, balance sheet, cash flow and the key figures that matter to you, delivered with trusted accounting partners.",
+      "Because we build dashboards too, we can turn those reports into a live view your managers can open any time.",
+    ],
+    deliverables: [
+      { title: "Monthly management pack", text: "P&L, balance sheet and cash flow with a short written summary of what changed." },
+      { title: "Budget vs actual", text: "Track spending and revenue against your plan and spot issues early." },
+      { title: "Cash flow forecast", text: "A simple forward view so you can plan payroll, purchases and growth." },
+      { title: "Live finance dashboard", text: "Optional dashboard connected to your accounting software, always up to date." },
+    ],
+    goodFit: [
+      "You only see your numbers at year end",
+      "Reports arrive but nobody reads them",
+      "You need figures for investors or the bank",
+    ],
+    partnerNote: "Delivered with trusted accounting partners",
+    faqs: [
+      { q: "When do we receive monthly reports?", a: "Usually within the first two weeks of the following month, once bookkeeping for the month is closed." },
+      { q: "Can reports be tailored to our business?", a: "Yes. We include the metrics you care about, such as margin by product, branch performance or project profitability." },
+      { q: "Can we get a live dashboard instead?", a: "Yes. Our team can connect your accounting software to a custom dashboard so key numbers update automatically." },
+    ],
+    relatedPosts: ["signs-your-business-has-outgrown-excel", "outsourced-accounting-and-tax-for-small-business"],
+  },
+  {
+    slug: "payroll-support",
+    icon: "accounting",
+    pillar: "accounting",
+    parent: "accounting",
+    name: "Payroll support",
+    metaTitle: "Payroll Services in Dubai & UAE | WPS Payroll Support for SMEs",
+    metaDescription:
+      "Payroll support for businesses in Dubai and the UAE: monthly salary calculations, allowances, deductions, end-of-service and WPS-ready payroll files.",
+    h1: "Payroll support that runs on time, every month",
+    summary: "Salary calculations, allowances, deductions and WPS-ready files prepared accurately every month.",
+    highlights: ["Monthly payroll calculations", "WPS-ready salary files", "End-of-service calculations"],
+    intro: [
+      "Payroll has no room for mistakes. Late or wrong salaries affect people directly, and errors in allowances or end-of-service add up quickly.",
+      "We support payroll for businesses in Dubai and across the UAE: monthly calculations, allowances and deductions, joiners and leavers, and salary files prepared for the Wage Protection System, delivered with trusted partners.",
+      "You stay in control of approvals and changes; the routine work is handled for you.",
+    ],
+    deliverables: [
+      { title: "Monthly payroll run", text: "Salaries, allowances, overtime and deductions calculated and checked each month." },
+      { title: "WPS salary files", text: "Files prepared in the format your bank or exchange house needs." },
+      { title: "Joiners, leavers and end of service", text: "Pro-rata salaries, final settlements and gratuity calculations." },
+      { title: "Payslips and records", text: "Clear payslips for staff and organised records for audits." },
+    ],
+    goodFit: [
+      "Payroll takes a full day every month",
+      "Your team has grown past a few people",
+      "You're unsure your gratuity calculations are right",
+    ],
+    partnerNote: "Delivered with trusted accounting partners",
+    faqs: [
+      { q: "Do you pay salaries on our behalf?", a: "We prepare and check payroll and the salary files; you approve and release payment through your bank or exchange house, so you stay in control." },
+      { q: "Can you calculate end-of-service gratuity?", a: "Yes. We calculate gratuity and final settlements in line with UAE labour rules for each leaver." },
+      { q: "Do you work with free zone companies?", a: "Yes. We support mainland and free zone businesses." },
+    ],
+    relatedPosts: ["outsourced-accounting-and-tax-for-small-business", "ai-automation-for-small-business"],
+  },
+
+  // ───────────────────────── Tax ─────────────────────────
+  {
+    slug: "corporate-tax-uae",
+    icon: "tax",
+    pillar: "tax",
+    parent: "tax",
+    name: "UAE corporate tax",
+    metaTitle: "UAE Corporate Tax Registration & Filing Services | Dubai SMEs",
+    metaDescription:
+      "UAE corporate tax registration, Small Business Relief, free zone assessment and annual return filing for SMEs in Dubai and across the UAE, delivered with trusted tax partners.",
+    h1: "UAE corporate tax registration and filing",
+    summary: "Registration, relief and free zone checks, and annual corporate tax returns, handled with trusted tax partners.",
+    highlights: ["Corporate tax registration", "Small Business Relief and free zone checks", "Annual return preparation and filing"],
+    intro: [
+      "UAE corporate tax applies to almost every business, including those that make a loss or qualify for relief. Missing registration or filing deadlines brings penalties.",
+      "We help SMEs in Dubai and across the UAE register for corporate tax, check whether Small Business Relief or free zone rules apply, and prepare and file annual returns, delivered with trusted tax partners.",
+      "Because clean books make tax simple, we can also bring your bookkeeping up to date before the return is due.",
+    ],
+    deliverables: [
+      { title: "Registration", text: "Corporate tax registration with the Federal Tax Authority and your tax period confirmed." },
+      { title: "Relief and free zone review", text: "Assessment of Small Business Relief and qualifying free zone status for your business." },
+      { title: "Return preparation and filing", text: "Taxable income calculated from your accounts and the return filed on time." },
+      { title: "Ongoing compliance", text: "Deadline reminders, record-keeping guidance and support with FTA queries." },
+    ],
+    goodFit: [
+      "You're not sure if you've registered correctly",
+      "You think a free zone licence means no tax",
+      "Your books aren't ready for a return",
+    ],
+    partnerNote: "Delivered with trusted tax partners",
+    faqs: [
+      { q: "What is the UAE corporate tax rate?", a: "9% on taxable income above AED 375,000, and 0% up to that amount. Qualifying free zone income can be taxed at 0% if specific conditions are met. Confirm your position with your tax adviser." },
+      { q: "Do I need to register if I made a loss?", a: "Generally yes. Registration and filing apply to taxable persons whether or not tax is payable." },
+      { q: "What is Small Business Relief?", a: "Resident businesses with revenue of AED 3 million or less in a tax period can elect to be treated as having no taxable income, subject to conditions and the periods it applies to. We check whether it applies to you." },
+    ],
+    relatedPosts: ["uae-corporate-tax-small-business-guide", "outsourced-accounting-and-tax-for-small-business"],
+  },
+  {
+    slug: "vat-services-uae",
+    icon: "tax",
+    pillar: "tax",
+    parent: "tax",
+    name: "UAE VAT",
+    metaTitle: "VAT Registration & VAT Return Filing in UAE | Dubai VAT Services",
+    metaDescription:
+      "VAT registration, quarterly VAT return filing and VAT compliance for businesses in Dubai and the UAE, delivered with trusted tax partners. Free 30-minute call.",
+    h1: "VAT registration and return filing in the UAE",
+    summary: "VAT registration, quarterly returns and day-to-day VAT compliance, handled with trusted tax partners.",
+    highlights: ["VAT registration and deregistration", "Quarterly VAT returns", "VAT-compliant invoicing"],
+    intro: [
+      "VAT is a routine part of doing business in the UAE, but the details matter: when to register, how to invoice, what you can reclaim and when returns are due.",
+      "We provide VAT services for businesses in Dubai and across the UAE: registration, quarterly return preparation and filing, and practical guidance on invoicing and records, delivered with trusted tax partners.",
+      "With bookkeeping and VAT handled together, returns are faster to prepare and easier to check.",
+    ],
+    deliverables: [
+      { title: "VAT registration", text: "Threshold check, registration with the FTA and your VAT certificate." },
+      { title: "VAT return filing", text: "Quarterly returns prepared from your books and filed before the deadline." },
+      { title: "Invoicing and records", text: "Tax invoice templates and record-keeping that meet UAE VAT requirements." },
+      { title: "VAT reviews", text: "Checks on input VAT recovery, past returns and voluntary disclosures where needed." },
+    ],
+    goodFit: [
+      "You're close to the VAT registration threshold",
+      "Returns are prepared in a rush every quarter",
+      "You're unsure what VAT you can reclaim",
+    ],
+    partnerNote: "Delivered with trusted tax partners",
+    faqs: [
+      { q: "When do I need to register for VAT?", a: "Registration is mandatory when taxable supplies exceed AED 375,000 over 12 months, and voluntary from AED 187,500. We check your position on the call." },
+      { q: "How often are VAT returns filed?", a: "Most businesses file quarterly, with some filing monthly. Returns and payment are due within 28 days after the end of each tax period." },
+      { q: "What is the VAT rate in the UAE?", a: "The standard rate is 5%, with some supplies zero-rated or exempt." },
+    ],
+    relatedPosts: ["uae-corporate-tax-small-business-guide", "outsourced-accounting-and-tax-for-small-business"],
+  },
+];

@@ -1,3 +1,5 @@
+import { subServices } from "./services-sub";
+
 export type ServiceIconKey =
   | "dashboard"
   | "crm"
@@ -5,7 +7,11 @@ export type ServiceIconKey =
   | "automation"
   | "marketing"
   | "accounting"
-  | "tax";
+  | "tax"
+  | "website"
+  | "ecommerce"
+  | "seo"
+  | "brand";
 
 export interface Service {
   slug: string;
@@ -30,6 +36,8 @@ export interface Service {
   stackLabel?: string;
   /** Shown under the intro when the work is delivered with partners. */
   partnerNote?: string;
+  /** Slug of the area page this sits under (e.g. "marketing"), for crumbs and menus. */
+  parent?: string;
   faqs: { q: string; a: string }[];
   relatedPosts: string[];
 }
@@ -462,7 +470,11 @@ export const pillarServices: Service[] = [
 ];
 
 /** Every page under /services/[slug]. */
-export const allServices: Service[] = [...services, ...pillarServices];
+export const allServices: Service[] = [
+  ...services.map((s) => ({ ...s, parent: s.parent ?? "software" })),
+  ...pillarServices,
+  ...subServices,
+];
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return allServices.find((s) => s.slug === slug);
@@ -489,13 +501,15 @@ export interface Pillar {
 export const pillars: Pillar[] = [
   {
     id: "software",
+    href: "/services/software",
     name: "Software",
     description:
       "Business software development built around how your team works: custom CRMs, dashboards, mobile apps and AI automation, supported after launch.",
     items: [
       { label: "Custom dashboards", href: "/services/custom-dashboards" },
       { label: "CRM systems", href: "/services/crm-development" },
-      { label: "Web development" },
+      { label: "Website development", href: "/services/website-development" },
+      { label: "E-commerce", href: "/services/ecommerce-development" },
       { label: "Mobile apps", href: "/services/mobile-app-development" },
       { label: "AI automation", href: "/services/business-automation" },
     ],
@@ -507,10 +521,10 @@ export const pillars: Pillar[] = [
     description:
       "Social media, content and brand work that keeps your business visible and brings in new enquiries.",
     items: [
-      { label: "Social media management" },
-      { label: "Content and design" },
-      { label: "Brand development" },
-      { label: "Lead generation" },
+      { label: "Social media management", href: "/services/social-media-management" },
+      { label: "SEO", href: "/services/seo-services" },
+      { label: "Branding and design", href: "/services/branding-and-design" },
+      { label: "Lead generation", href: "/services/lead-generation" },
     ],
   },
   {
@@ -520,9 +534,9 @@ export const pillars: Pillar[] = [
     description:
       "Bookkeeping, monthly financial reporting and payroll support, delivered with trusted accounting partners.",
     items: [
-      { label: "Bookkeeping" },
-      { label: "Monthly financial reporting" },
-      { label: "Payroll support" },
+      { label: "Bookkeeping", href: "/services/bookkeeping-services" },
+      { label: "Monthly financial reporting", href: "/services/financial-reporting" },
+      { label: "Payroll support", href: "/services/payroll-support" },
     ],
     partnerNote: "Delivered with trusted accounting partners",
   },
@@ -533,9 +547,8 @@ export const pillars: Pillar[] = [
     description:
       "UAE corporate tax and VAT registration, filing and compliance support, delivered with trusted tax partners.",
     items: [
-      { label: "Corporate tax registration and filing" },
-      { label: "VAT registration and filing" },
-      { label: "Compliance support" },
+      { label: "Corporate tax registration and filing", href: "/services/corporate-tax-uae" },
+      { label: "VAT registration and filing", href: "/services/vat-services-uae" },
     ],
     partnerNote: "Delivered with trusted tax partners",
   },
@@ -559,3 +572,8 @@ export const processSteps = [
     text: "One point of contact for everything, and we stay on as your business grows.",
   },
 ];
+
+/** Pages that sit under an area page (e.g. all marketing sub-services). */
+export function childrenOf(areaSlug: string): Service[] {
+  return allServices.filter((s) => s.parent === areaSlug);
+}

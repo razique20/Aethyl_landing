@@ -1,4 +1,4 @@
-import { Calculator, LayoutDashboard, Megaphone, ReceiptText, Smartphone, Users, Workflow } from "lucide-react";
+import { Calculator, Globe, LayoutDashboard, Megaphone, Palette, ReceiptText, Search, ShoppingBag, Smartphone, Users, Workflow } from "lucide-react";
 import type { ServiceIconKey } from "@/data/services";
 
 const icons = {
@@ -9,6 +9,10 @@ const icons = {
   marketing: Megaphone,
   accounting: Calculator,
   tax: ReceiptText,
+  website: Globe,
+  ecommerce: ShoppingBag,
+  seo: Search,
+  brand: Palette,
 } as const;
 
 export default function ServiceIcon({

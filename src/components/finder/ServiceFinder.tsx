@@ -26,7 +26,7 @@ const labels: Record<string, string> = {
 };
 
 export default function ServiceFinder() {
-  const fromServices: FinderOption[] = allServices.map((s) => ({
+  const fromServices: FinderOption[] = allServices.filter((s) => s.slug in labels).map((s) => ({
     id: s.slug,
     label: labels[s.slug] ?? s.name,
     name: s.name,
@@ -46,7 +46,7 @@ export default function ServiceFinder() {
       name: "Websites & web apps",
       icon: "website",
       need: "Website or web app",
-      href: "/services#software",
+      href: "/services/website-development",
       summary: "Business websites and web apps built around how your team works, and supported after launch.",
       highlights: ["Built around how your business works", "Connected to the tools you already use", "Supported after launch"],
     },

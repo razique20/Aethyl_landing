@@ -2,10 +2,13 @@ import type { MetadataRoute } from "next";
 import { blogs } from "@/data/blogs";
 import { roles } from "@/data/careers";
 import { allServices } from "@/data/services";
+import { serviceMarkets } from "@/data/markets";
+import { specialisms } from "@/data/specialisms";
+import { blogTopics } from "@/data/blog-topics";
 import { SITE_URL } from "@/lib/site";
 
 // Bump when page content meaningfully changes.
-const SITE_UPDATED = new Date("2026-11-27");
+const SITE_UPDATED = new Date("2026-12-10");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -16,6 +19,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...specialisms.map((s) => ({
+      url: `${SITE_URL}/services/${s.parent}/${s.slug}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...Object.entries(serviceMarkets).flatMap(([slug, cities]) =>
+      cities.map((city) => ({
+        url: `${SITE_URL}/services/${slug}/${city}`,
+        lastModified: SITE_UPDATED,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      }))
+    ),
+    { url: `${SITE_URL}/about`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/process`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.6 },
+    ...blogTopics.map((t) => ({
+      url: `${SITE_URL}/blog/topic/${t.id}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
     { url: `${SITE_URL}/contact`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/careers`, lastModified: new Date("2026-11-23"), changeFrequency: "weekly", priority: 0.6 },

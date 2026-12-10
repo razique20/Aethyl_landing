@@ -60,7 +60,7 @@ export function AutoEventTracking() {
       if (!f || f.tagName !== "FORM") return;
       const get = (n: string) => (f.elements.namedItem(n) as HTMLInputElement | null)?.value;
       track("form_submit_attempt", {
-        form_source: f.dataset.formSource || get("source") || f.id || f.getAttribute("name") || "unknown",
+        form_source: f.dataset.formSource || get("source") || f.id || f.getAttribute("name") || `page:${window.location.pathname}`,
         form_name: get("_subject")?.slice(0, 80),
       });
     };

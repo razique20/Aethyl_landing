@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { buildJournalMenu, buildServiceMenu } from "@/data/menu";
 import Footer from "@/components/Footer";
 import SoundToggle from "@/components/SoundToggle";
 import RevealObserver from "@/components/RevealObserver";
@@ -112,7 +113,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <div data-scroll-progress className="scroll-progress" aria-hidden="true" />
-        <Navbar />
+        <Navbar menu={buildServiceMenu()} journal={buildJournalMenu()} />
         <main id="main">{children}</main>
         <Footer />
         <SoundToggle className="fixed bottom-4 left-4 z-50 bg-background/85 backdrop-blur-md sm:bottom-6 sm:left-6" />
