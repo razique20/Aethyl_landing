@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Check, Mail, X } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
+import { trackLead, trackLeadError } from "@/lib/analytics";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
@@ -69,9 +70,11 @@ export default function EmailWidget() {
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("failed");
+      trackLead({ form_source: String(data.get("source") || "email-widget"), form_name: "email-widget" });
       setStatus("sent");
       setMessage("");
     } catch {
+      trackLeadError("email-widget", "send failed");
       setStatus("error");
     }
   }

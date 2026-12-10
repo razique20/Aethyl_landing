@@ -11,6 +11,10 @@ import MobileCTA from "@/components/MobileCTA";
 import SideRails from "@/components/SideRails";
 import EmailWidget from "@/components/EmailWidget";
 import JsonLd from "@/components/JsonLd";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
+import { RouteChangeTracker } from "@/components/analytics/RouteChangeTracker";
+import { AutoEventTracking } from "@/components/analytics/AutoEventTracking";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { AREA_SERVED, COMPANY_DESCRIPTION, CONTACT, SAME_AS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -33,6 +37,10 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   verification: {
     google: "fKp-8EqALDkxPwe7Ds1cgwg6BGEWOoUNfEtkpCrS0-I",
+    // Bing is verified with public/BingSiteAuth.xml; this adds the meta tag too when set.
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
+      : {}),
   },
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -93,8 +101,10 @@ export default function RootLayout({
       <head>
         {/* Marks JS as available so scroll-reveal can hide content until it animates in. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <GoogleTagManager />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <GoogleTagManagerNoScript />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -113,6 +123,9 @@ export default function RootLayout({
         <Motion />
         <ServiceFinder />
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
+        <RouteChangeTracker />
+        <AutoEventTracking />
+        <ConsentBanner />
       </body>
     </html>
   );

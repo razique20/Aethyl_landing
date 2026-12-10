@@ -21,6 +21,7 @@ import {
 import { buttonVariants, cn } from "@/components/ui";
 import { haptic } from "@/lib/haptics";
 import { CONTACT } from "@/lib/site";
+import { trackLead, trackLeadError } from "@/lib/analytics";
 
 export interface FinderOption {
   id: string;
@@ -212,6 +213,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("Request failed");
+      trackLead({ form_source: `finder-${choice.id}`, form_name: "service-finder", service: choice.need });
       try {
         localStorage.setItem(STORAGE_KEY, "done");
       } catch {
@@ -220,6 +222,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
       close();
       router.push("/thank-you");
     } catch {
+      trackLeadError(`finder-${choice.id}`, "send failed");
       setError(`Something went wrong. Please try again, or email ${CONTACT.email} or ${CONTACT.email2}.`);
     } finally {
       setSubmitting(false);

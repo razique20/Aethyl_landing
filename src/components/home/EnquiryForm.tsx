@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel, buttonVariants, cn } from "@/components/ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
+import { trackLead, trackLeadError } from "@/lib/analytics";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
@@ -35,6 +36,12 @@ export default function EnquiryForm() {
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("failed");
+      trackLead({
+        form_source: String(data.get("source") || "home-enquiry-form"),
+        form_name: "home-enquiry",
+        service: String(data.get("services") || ""),
+        budget: String(data.get("budget") || ""),
+      });
       if (sendEmail) {
         const body = [
           "Hi Aethyl team,",
@@ -53,6 +60,7 @@ export default function EnquiryForm() {
       form.reset();
       setPicked([]);
     } catch {
+      trackLeadError("home-enquiry-form", "send failed");
       setStatus("error");
     }
   }

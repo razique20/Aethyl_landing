@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
+import { trackLead, trackLeadError } from "@/lib/analytics";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
@@ -64,8 +65,15 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
         headers: { Accept: "application/json" },
       });
       if (!res.ok) throw new Error("Request failed");
+      trackLead({
+        form_source: String(data.get("source") || "contact-page"),
+        form_name: "contact-page",
+        service: String(data.get("needs") || ""),
+        budget: String(data.get("budget") || ""),
+      });
       router.push("/thank-you");
     } catch {
+      trackLeadError("contact-page", "send failed");
       setError(`Something went wrong. Please try again, or email ${CONTACT.email} or ${CONTACT.email2}.`);
       setSubmitting(false);
     }
