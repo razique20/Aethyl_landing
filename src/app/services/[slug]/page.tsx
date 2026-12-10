@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import HeroLeadForm from "@/components/HeroLeadForm";
 import ServiceVisual from "@/components/visuals/ServiceVisuals";
 import Process from "@/components/Process";
 import BlogTeaser from "@/components/BlogTeaser";
@@ -11,7 +12,7 @@ import ContactPanel from "@/components/ContactPanel";
 import JsonLd from "@/components/JsonLd";
 import { Badge, SectionHeading, buttonVariants } from "@/components/ui";
 import { allServices, getServiceBySlug, pillars } from "@/data/services";
-import { AREA_SERVED, AUDIT_CTA, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AREA_SERVED, SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,6 +40,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
   };
 }
+
+/** Pre-selects the matching option in the hero quote form. */
+const heroNeed: Record<string, string> = {
+  "custom-dashboards": "Dashboard / CRM",
+  "crm-development": "Dashboard / CRM",
+  "mobile-app-development": "Website or app",
+  "business-automation": "Automation / AI",
+  marketing: "Marketing",
+  accounting: "Accounting",
+  tax: "UAE tax",
+};
 
 /** Pre-selects the matching option in the contact form. */
 const formNeed: Record<string, string> = {
@@ -112,10 +124,6 @@ export default async function ServicePage({ params }: Props) {
         }
         actions={
           <>
-            <Link href="#contact" className={buttonVariants({ variant: "audit", size: "lg" })}>
-              {AUDIT_CTA.label}
-              <ArrowUpRight aria-hidden="true" />
-            </Link>
             <Link href="#deliverables" className={buttonVariants({ variant: "outline", size: "lg" })}>
               {isSoftware ? "What we build" : "What you get"}
               <ArrowUpRight aria-hidden="true" />
@@ -123,19 +131,11 @@ export default async function ServicePage({ params }: Props) {
           </>
         }
         visual={
-          <div className="satin-light rounded-3xl p-4 sm:p-6">
-            <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_80px_-50px_rgba(10,10,11,0.45)]">
-              <div className="flex h-10 items-center gap-2 border-b px-4">
-                <span className="size-2.5 rounded-full bg-input" />
-                <span className="size-2.5 rounded-full bg-input" />
-                <span className="size-2.5 rounded-full bg-lime" />
-                <span className="ml-auto text-[12px] text-subtle">Illustrative</span>
-              </div>
-              <div className={service.icon === "mobile" ? "h-72 overflow-hidden p-6 pb-0" : "h-72 p-6"}>
-                <ServiceVisual name={service.icon} />
-              </div>
-            </div>
-          </div>
+          <HeroLeadForm
+            title={isSoftware ? `Get a free ${service.name.toLowerCase()} quote` : `Talk to us about ${service.name.toLowerCase()}`}
+            defaultNeed={heroNeed[service.slug]}
+            source={`service-hero:${service.slug}`}
+          />
         }
       />
 
@@ -148,6 +148,21 @@ export default async function ServicePage({ params }: Props) {
               {service.intro.slice(1).map((p) => (
                 <p key={p} className="text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground">{p}</p>
               ))}
+            </div>
+            <div data-reveal className="mt-8 max-w-xl">
+            <div className="satin-light rounded-3xl p-4 sm:p-6">
+              <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_80px_-50px_rgba(10,10,11,0.45)]">
+                <div className="flex h-10 items-center gap-2 border-b px-4">
+                  <span className="size-2.5 rounded-full bg-input" />
+                  <span className="size-2.5 rounded-full bg-input" />
+                  <span className="size-2.5 rounded-full bg-lime" />
+                  <span className="ml-auto text-[12px] text-subtle">Illustrative</span>
+                </div>
+                <div className={service.icon === "mobile" ? "h-72 overflow-hidden p-6 pb-0" : "h-72 p-6"}>
+                  <ServiceVisual name={service.icon} />
+                </div>
+              </div>
+            </div>
             </div>
             {service.stack && (
               <ul className="mt-6 flex flex-wrap gap-2" aria-label={service.stackLabel ?? "Typical technology"}>
