@@ -61,7 +61,8 @@ export function ConsentBanner() {
       }}
     >
       <p style={{ margin: 0 }}>
-        We use cookies to understand how visitors use aethyl.com and to improve it.
+        We use cookies to understand how visitors use aethyl.com and to improve it.{" "}
+        <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>Privacy policy</a>
       </p>
       <div style={{ display: "flex", gap: 8, marginTop: 12, justifyContent: "flex-end" }}>
         <button
@@ -78,5 +79,21 @@ export function ConsentBanner() {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Lets a visitor change their cookie choice: clears it and shows the banner again. */
+export function CookieSettingsButton({ className }: { className?: string }) {
+  return (
+    <button
+      type="button"
+      className={className ?? "rounded-sm border border-border px-4 py-2 text-[14px] font-medium hover:bg-muted"}
+      onClick={() => {
+        try { localStorage.removeItem(KEY); } catch {}
+        window.dispatchEvent(new Event(CHANGE));
+      }}
+    >
+      Cookie settings
+    </button>
   );
 }

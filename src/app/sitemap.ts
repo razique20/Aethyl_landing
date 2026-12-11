@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     { url: `${SITE_URL}/contact`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.8 },
+    { url: `${SITE_URL}/privacy`, lastModified: new Date("2026-12-11"), changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/careers`, lastModified: new Date("2026-11-23"), changeFrequency: "weekly", priority: 0.6 },
     ...roles.map((r) => ({
       url: `${SITE_URL}/careers/${r.slug}`,

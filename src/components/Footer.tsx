@@ -89,7 +89,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-2 border-t pt-6 text-[13px] text-subtle sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Aethyl Global. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Aethyl Global. All rights reserved. ·{" "}
+            <a href="/privacy" className="underline-offset-4 hover:text-foreground hover:underline">Privacy &amp; cookies</a>
+          </p>
           <p>Remote team · {CONTACT.regions}</p>
         </div>
       </div>

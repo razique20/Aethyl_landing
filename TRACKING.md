@@ -37,3 +37,14 @@ The container GTM-NBBK7PN3 (account "Aethyl Global", aethylglobal@gmail.com) is 
 5. GA4 → Data streams → Enhanced measurement: turn OFF "page changes based on browser history events" and "form interactions" (handled in code).
 6. GA4 → Product links: link Search Console.
 7. Optional: Microsoft Clarity — set **Clarity Project ID** variable and unpause the tag.
+
+## Also set up (11 Dec 2026)
+
+| Tool | Status |
+|---|---|
+| GA4 key event | `generate_lead` marked as a key event |
+| Search Console | linked to GA4 (www.aethyl.com URL-prefix property); sitemap read 11 Dec, 192 pages |
+| Bing Webmaster Tools | verified (BingSiteAuth.xml + msvalidate.01 meta); sitemap read 10 Dec, 192 URLs |
+| IndexNow | key file `public/1d1480fdddee4f16ef65eeeadff81337.txt`; after a deploy with new or changed pages run `npm run indexnow` |
+| Microsoft Clarity | project `zr663s3qyf` (aethylglobal@gmail.com), loaded by GTM version 3, only after analytics consent |
+| Privacy | `/privacy` page with a Cookie settings button; linked from the consent banner and footer |
