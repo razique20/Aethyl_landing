@@ -5,8 +5,8 @@ import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel, buttonVariants, cn } from "@/components/ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-import Turnstile from "@/components/Turnstile";
-import { submitLead } from "@/lib/lead";
+
+const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const services = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 const budgets = ["Under $2k", "$2k–$10k", "$10k–$30k", "$30k+", "Not sure"];
@@ -34,7 +34,7 @@ export default function EnquiryForm() {
     const sendEmail = data.get("email_team") === "yes";
     setStatus("sending");
     try {
-      const res = await submitLead(form, data);
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("failed");
       trackLead({
         form_source: String(data.get("source") || "home-enquiry-form"),
@@ -196,8 +196,6 @@ export default function EnquiryForm() {
                   Something went wrong. Please try again, or email {EMAILS[0]}.
                 </p>
               )}
-
-              <Turnstile className="mt-4" />
 
               <button
                 type="submit"

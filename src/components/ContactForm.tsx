@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-import Turnstile from "@/components/Turnstile";
-import { LEAD_ENDPOINT, submitLead } from "@/lib/lead";
+
+const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const needs = [
   "Custom dashboard",
@@ -52,15 +52,18 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
     setSubmitting(true);
     setError(null);
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
     data.set("needs", data.getAll("need").join(", "));
     data.delete("need");
 
     try {
-      const res = await submitLead(form, data);
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
       if (!res.ok) throw new Error("Request failed");
       trackLead({
         form_source: String(data.get("source") || "contact-page"),
@@ -79,7 +82,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
   return (
     <form
       ref={formRef}
-      action={LEAD_ENDPOINT}
+      action={FORM_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] sm:p-8"
@@ -154,8 +157,6 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
           {error}
         </p>
       )}
-
-      <Turnstile className="mt-4" />
 
       <button
         type="submit"

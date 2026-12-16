@@ -6,8 +6,8 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-import Turnstile from "@/components/Turnstile";
-import { submitLead } from "@/lib/lead";
+
+const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const NEEDS = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 
@@ -33,12 +33,15 @@ export default function HeroLeadForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
     setSending(true);
     setError(false);
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
     try {
-      const res = await submitLead(form, data);
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
       if (!res.ok) throw new Error("failed");
       trackLead({ form_source: source, form_name: "hero-lead-form", service: String(data.get("needs") || defaultNeed || "") });
       router.push("/thank-you");
@@ -96,8 +99,6 @@ export default function HeroLeadForm({
           Something went wrong. Please try again, or email {EMAILS[0]}.
         </p>
       )}
-
-      <Turnstile className="mt-4" />
 
       <button type="submit" disabled={sending} className={buttonVariants({ variant: "audit", size: "lg", className: "mt-4 w-full disabled:opacity-60" })}>
         {sending ? "Sending…" : "Get my free quote"}
