@@ -22,6 +22,8 @@ import { buttonVariants, cn } from "@/components/ui";
 import { haptic } from "@/lib/haptics";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import Turnstile from "@/components/Turnstile";
+import { submitLead } from "@/lib/lead";
 
 export interface FinderOption {
   id: string;
@@ -49,7 +51,6 @@ const icons: Record<string, typeof Globe> = {
 
 const teamSizes = ["Just me", "2–10 people", "11–50 people", "50+ people"];
 
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 const STORAGE_KEY = "aethyl-finder";
 /** Seconds before the finder opens for a first-time visitor. */
 const OPEN_DELAY = 4000;
@@ -203,15 +204,16 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!choice) return;
+    const form = e.currentTarget;
     setSubmitting(true);
     setError(null);
-    const data = new FormData(e.currentTarget);
+    const data = new FormData(form);
     data.set("needs", choice.need);
     if (team) data.set("team", team);
     data.set("source", `finder-${choice.id}`);
     data.set("page", pathname);
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const res = await submitLead(form, data);
       if (!res.ok) throw new Error("Request failed");
       trackLead({ form_source: `finder-${choice.id}`, form_name: "service-finder", service: choice.need });
       try {
@@ -452,6 +454,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                   {error}
                 </p>
               )}
+              <Turnstile theme="dark" className="mt-4" />
               <button
                 type="submit"
                 disabled={submitting}

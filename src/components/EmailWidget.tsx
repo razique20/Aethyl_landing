@@ -6,8 +6,8 @@ import { ArrowUpRight, Check, Mail, X } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
+import Turnstile from "@/components/Turnstile";
+import { submitLead } from "@/lib/lead";
 
 /** One tap fills the message box; visitors can edit it before sending. */
 const presets = [
@@ -65,10 +65,11 @@ export default function EmailWidget() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus("sending");
-    const data = new FormData(e.currentTarget);
+    const data = new FormData(form);
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const res = await submitLead(form, data);
       if (!res.ok) throw new Error("failed");
       trackLead({ form_source: String(data.get("source") || "email-widget"), form_name: "email-widget" });
       setStatus("sent");
@@ -179,6 +180,8 @@ export default function EmailWidget() {
                 Something went wrong. Please try again, or email us directly below.
               </p>
             )}
+
+            <Turnstile className="mt-4" />
 
             <button
               type="submit"
