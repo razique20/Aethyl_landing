@@ -117,6 +117,17 @@ export default async function BlogPost({ params }: Props) {
           )}
         </div>
 
+        {blog.sources && blog.sources.length > 0 && (
+          <section aria-labelledby="article-sources" className="mx-auto mt-10 max-w-2xl border-t pt-6">
+            <h2 id="article-sources" className="font-display text-xl">Official Zoho documentation</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+              {blog.sources.map((source) => (
+                <li key={source.url}><a href={source.url} className="text-foreground underline underline-offset-4 hover:text-mark">{source.label}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
           <h2 className="font-display text-[26px] sm:text-[30px]">Planning something <em>similar?</em></h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
