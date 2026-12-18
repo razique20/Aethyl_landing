@@ -1,12 +1,12 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
+
 import { useState } from "react";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel, buttonVariants, cn } from "@/components/ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const services = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 const budgets = ["Under $2k", "$2k–$10k", "$10k–$30k", "$30k+", "Not sure"];
@@ -21,6 +21,7 @@ const lbl = "mb-2 block text-[13px] font-semibold";
  * email app with the same details addressed to both team inboxes.
  */
 export default function EnquiryForm() {
+  const submitLead = useLeadIntake("home-enquiry");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [picked, setPicked] = useState<string[]>([]);
 
@@ -34,9 +35,8 @@ export default function EnquiryForm() {
     const sendEmail = data.get("email_team") === "yes";
     setStatus("sending");
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("failed");
-      trackLead({
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({
         form_source: String(data.get("source") || "home-enquiry-form"),
         form_name: "home-enquiry",
         service: String(data.get("services") || ""),
@@ -117,6 +117,7 @@ export default function EnquiryForm() {
             </div>
           ) : (
             <form onSubmit={onSubmit}>
+              {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
               <input type="hidden" name="_subject" value="New enquiry from the home page — aethyl.com" />
               <input type="hidden" name="source" value="home-enquiry-form" />
 
