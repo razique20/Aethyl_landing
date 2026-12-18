@@ -62,6 +62,7 @@ const formNeedByPillar: Record<string, string | undefined> = {
 const heroNeed: Record<string, string> = {
   "custom-dashboards": "Dashboard / CRM",
   "crm-development": "Dashboard / CRM",
+  "zoho-crm-development-integration": "Dashboard / CRM",
   "mobile-app-development": "Website or app",
   "business-automation": "Automation / AI",
   marketing: "Marketing",
@@ -73,6 +74,7 @@ const heroNeed: Record<string, string> = {
 const formNeed: Record<string, string> = {
   "custom-dashboards": "Custom dashboard",
   "crm-development": "CRM",
+  "zoho-crm-development-integration": "CRM",
   "mobile-app-development": "Mobile app",
   "business-automation": "Automation / AI agents",
   marketing: "Marketing",
@@ -156,7 +158,7 @@ export default async function ServicePage({ params }: Props) {
         }
         visual={
           <HeroLeadForm
-            title={isSoftware ? `Get a free ${service.name.toLowerCase()} quote` : `Talk to us about ${service.name.toLowerCase()}`}
+            title={service.slug === "zoho-crm-development-integration" ? "Discuss your Zoho CRM project" : isSoftware ? `Get a free ${service.name.toLowerCase()} quote` : `Talk to us about ${service.name.toLowerCase()}`}
             defaultNeed={heroNeed[service.slug] ?? heroNeedByPillar[service.pillar]}
             source={`service-hero:${service.slug}`}
           />
