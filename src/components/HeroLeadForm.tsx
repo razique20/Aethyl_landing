@@ -1,13 +1,13 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const NEEDS = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 
@@ -27,6 +27,7 @@ export default function HeroLeadForm({
   defaultNeed?: string;
   source: string;
 }) {
+  const submitLead = useLeadIntake("service-hero");
   const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -37,13 +38,8 @@ export default function HeroLeadForm({
     setError(false);
     const data = new FormData(e.currentTarget);
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("failed");
-      trackLead({ form_source: source, form_name: "hero-lead-form", service: String(data.get("needs") || defaultNeed || "") });
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({ form_source: source, form_name: "hero-lead-form", service: String(data.get("needs") || defaultNeed || "") });
       router.push("/thank-you");
     } catch {
       trackLeadError(source, "send failed");
@@ -59,6 +55,7 @@ export default function HeroLeadForm({
       onSubmit={onSubmit}
       className="relative rounded-2xl border border-border bg-white p-5 shadow-[0_30px_80px_-40px_rgba(10,10,11,0.45)] sm:p-7"
     >
+      {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
       <input type="hidden" name="_subject" value={`${title} — aethyl.com`} />
       <input type="hidden" name="source" value={source} />
 
