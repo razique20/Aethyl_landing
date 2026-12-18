@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CONTACT, SITE_NAME } from "@/lib/site";
+import { CUSTOM_LEAD_INTAKE } from "@/lib/lead-intake-config";
 import { CookieSettingsButton } from "@/components/analytics/ConsentBanner";
 
 // Review with your legal adviser before relying on it. Keep it in step with the
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: { url: "/privacy", title: "Privacy and Cookie Policy | Aethyl Global" },
 };
 
-const UPDATED = "11 December 2026";
+const publishedDate = process.env.NEXT_PUBLIC_AETHYL_LEAD_PRIVACY_DATE?.trim();
+const UPDATED = CUSTOM_LEAD_INTAKE ? publishedDate : "11 December 2026";
 
 const h2 = "font-display mt-12 text-[22px] leading-tight sm:text-[26px]";
 const p = "mt-4 text-[16px] leading-relaxed text-muted-foreground";
@@ -23,7 +25,7 @@ export default function Privacy() {
     <section className="py-16 sm:py-24">
       <div className="container-page max-w-3xl">
         <h1 className="font-display text-[32px] leading-[1.1] sm:text-[48px]">Privacy and Cookie Policy</h1>
-        <p className="mt-4 text-[14px] text-subtle">Last updated {UPDATED}</p>
+        {UPDATED && <p className="mt-4 text-[14px] text-subtle">Last updated {UPDATED}</p>}
 
         <p className={p}>
           This policy explains how {SITE_NAME} (&ldquo;we&rdquo;) handles personal data when you visit www.aethyl.com
@@ -32,7 +34,7 @@ export default function Privacy() {
 
         <h2 className={h2}>What we collect</h2>
         <ul className="mt-4 list-disc pl-5">
-          <li className={li}><strong>What you send us.</strong> When you use a form or email us: your name, email, company and message, plus the services and budget you pick. Forms are delivered to our inbox by Formspree.</li>
+          <li className={li}><strong>What you send us.</strong> When you use a form or email us: your name, email, company and message, plus the services and budget you pick. {CUSTOM_LEAD_INTAKE ? "We store website form submissions in our private enquiry system. Some forms can still be submitted through Formspree when JavaScript is off." : "Forms are delivered to our inbox by Formspree."}</li>
           <li className={li}><strong>How the site is used.</strong> Pages viewed, buttons and links clicked, scroll depth, approximate location (country/city), device and browser, and where you came from. This is collected with cookies, only as described below.</li>
         </ul>
 
@@ -60,7 +62,7 @@ export default function Privacy() {
 
         <h2 className={h2}>Who receives data</h2>
         <p className={p}>
-          Google (Analytics, Tag Manager), Microsoft (Clarity), Formspree (form delivery) and our email provider, acting on our
+          Google (Analytics, Tag Manager), Microsoft (Clarity), {CUSTOM_LEAD_INTAKE ? "Cloudflare (hosting and storing website enquiries), Formspree (fallback form delivery)" : "Formspree (form delivery)"} and our email provider, acting on our
           behalf. Some of them process data outside your country, including in the United States, under their standard
           contractual safeguards. Accounting and tax work is delivered with trusted partners; we share enquiry details with them
           only when needed to answer you.
@@ -68,7 +70,9 @@ export default function Privacy() {
 
         <h2 className={h2}>How long we keep it</h2>
         <p className={p}>
-          Enquiries: as long as needed to deal with them and for up to 3 years afterwards, unless you become a client. Analytics
+          {CUSTOM_LEAD_INTAKE ? <>
+            We retain submissions in our website enquiry system for 180 days from receipt and remove expired records during a daily cleanup. Deleted records may remain in disaster-recovery backups for up to a further seven days. This cleanup does not remove Formspree entries (including legacy entries and fallback submissions), emails in our company mailbox or any separate business records we make to deal with enquiries.
+          </> : "Enquiries: as long as needed to deal with them and for up to 3 years afterwards, unless you become a client."} Analytics
           data: 14 months in Google Analytics, up to 13 months in Clarity.
         </p>
 
