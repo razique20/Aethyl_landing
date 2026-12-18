@@ -1,13 +1,13 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Check, Mail, X } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 /** One tap fills the message box; visitors can edit it before sending. */
 const presets = [
@@ -28,6 +28,7 @@ const field =
  */
 export default function EmailWidget() {
   const pathname = usePathname();
+  const submitLead = useLeadIntake("email-widget");
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -68,9 +69,8 @@ export default function EmailWidget() {
     setStatus("sending");
     const data = new FormData(e.currentTarget);
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("failed");
-      trackLead({ form_source: String(data.get("source") || "email-widget"), form_name: "email-widget" });
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({ form_source: String(data.get("source") || "email-widget"), form_name: "email-widget" });
       setStatus("sent");
       setMessage("");
     } catch {
@@ -128,6 +128,7 @@ export default function EmailWidget() {
           </div>
         ) : (
           <form onSubmit={onSubmit} className="max-h-[min(560px,calc(100dvh-220px))] overflow-y-auto px-5 py-4">
+            {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
             <input type="hidden" name="_subject" value="Email us widget — aethyl.com" />
             <input type="hidden" name="source" value={`email-widget:${pathname}`} />
 
