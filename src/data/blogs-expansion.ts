@@ -75,7 +75,7 @@ export const expansionBlogs: Blog[] = [
       },
       {
         "type": "paragraph",
-        "text": "Write down three outcomes the person should own. For a project coordinator, those might be keeping a shared schedule current, following up on missing client inputs and making sure handovers have a named owner. Describe a good first month in observable terms. “Be proactive” is hard to test; “flag a missing approval in time to reschedule the work” gives everyone a useful standard."
+        "text": "Write down three outcomes the person should own. For a project coordinator, those might be keeping a shared schedule current, following up on missing client inputs and making sure handovers have a named owner. Describe a good first month in observable terms. \"Be proactive\" is hard to test; \"flag a missing approval in time to reschedule the work\" gives everyone a useful standard."
       },
       {
         "type": "paragraph",
@@ -125,7 +125,7 @@ export const expansionBlogs: Blog[] = [
     "content": [
       {
         "type": "paragraph",
-        "text": "“Let's work together” is a promising start, but it doesn't tell you who introduces clients, who does the work or who answers if it goes wrong. Before announcing a partnership, describe it using a real task. A useful first conversation leaves each side knowing what it is offering, what it needs, and what is still undecided."
+        "text": "\"Let's work together\" is a promising start, but it doesn't tell you who introduces clients, who does the work or who answers if it goes wrong. Before announcing a partnership, describe it using a real task. A useful first conversation leaves each side knowing what it is offering, what it needs, and what is still undecided."
       },
       {
         "type": "heading",
