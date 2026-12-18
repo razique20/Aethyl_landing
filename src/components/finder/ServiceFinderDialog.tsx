@@ -51,10 +51,12 @@ const teamSizes = ["Just me", "2–10 people", "11–50 people", "50+ people"];
 
 const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 const STORAGE_KEY = "aethyl-finder";
-/** Seconds before the finder opens for a first-time visitor. */
-const OPEN_DELAY = 4000;
-/** Pages where it never opens by itself. */
-const QUIET_PATHS = ["/contact", "/thank-you", "/careers"];
+const POPUP_KEY = "aethyl-service-enquiry-v1";
+const OPEN_DELAY = 5500;
+const COOLDOWN = 7 * 24 * 60 * 60 * 1000;
+const SERVICE_PATH = /^\/services\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+
+type ServiceEnquiry = { name: string; path: string };
 
 const field =
   "flex h-11 w-full rounded-sm border border-input bg-white/[0.04] px-3 text-[15px] placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -62,12 +64,11 @@ const field =
 /**
  * "What are you looking for?" — a three-step service finder.
  *
- * Opens once for first-time visitors (a few seconds in, or after a little
- * scrolling), and any time from an element with [data-open-finder]. Step 1
+ * The full finder opens only from an element with [data-open-finder]. Step 1
  * picks a service, step 2 the team size, step 3 shows how we help with a
  * two-field enquiry form and a link to the full service page (which carries
- * the choice through to its own contact form). Dismissing remembers the
- * visitor, so it never nags.
+ * the choice through to its own contact form). The nonmodal enquiry popup
+ * offers a shorter, service-specific form on service detail pages.
  */
 export default function ServiceFinderDialog({ options }: { options: FinderOption[] }) {
   const router = useRouter();
@@ -75,6 +76,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const [enquiry, setEnquiry] = useState<ServiceEnquiry | null>(null);
   const [step, setStep] = useState(0);
   const [choice, setChoice] = useState<FinderOption | null>(null);
   const [team, setTeam] = useState<string | null>(null);
@@ -92,6 +94,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
   const show = useCallback(() => {
     const d = dialogRef.current;
     if (!d || d.open) return;
+    setEnquiry(null);
     d.showModal();
     document.documentElement.style.overflow = "hidden";
     setOpen(true);
@@ -101,40 +104,53 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
     dialogRef.current?.close();
   }, []);
 
-  // First visit: open after a delay or once the visitor starts scrolling.
+  // One impression per cooldown, including a dismissal or quick navigation.
+  // If local storage is blocked, skip the popup instead of nagging.
   useEffect(() => {
-    if (QUIET_PATHS.some((p) => pathname.startsWith(p))) return;
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      return;
-    }
-    if (stored) return;
-
-    let fired = false;
-    const fire = () => {
-      if (fired) return;
-      fired = true;
-      cleanup();
-      show();
+    if (!SERVICE_PATH.test(pathname)) return;
+    let timer: number;
+    const attempt = () => {
+      if (document.visibilityState !== "visible" || document.querySelector('dialog[open], [role="dialog"]:not([hidden])')) return;
+      if (document.querySelector('[aria-controls="mobile-menu"][aria-expanded="true"]')) return;
+      if (document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) return;
+      if (window.innerHeight < 420) return;
+      try {
+        const now = Date.now();
+        const last = Number(localStorage.getItem(POPUP_KEY));
+        if (last > 0 && now - last < COOLDOWN) return;
+        if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;
+        const heading = document.querySelector("main h1");
+        const name = heading?.textContent?.trim();
+        if (!name) return;
+        localStorage.setItem(POPUP_KEY, String(now));
+        setEnquiry({ name, path: pathname });
+      } catch {
+        // Storage is unavailable; navigation and the manual finder still work.
+      }
     };
-    const onScroll = () => {
-      if (window.scrollY > window.innerHeight * 0.6) fire();
-    };
-    const timer = window.setTimeout(fire, OPEN_DELAY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const cleanup = () => {
+    const schedule = () => {
       window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
+      timer = window.setTimeout(attempt, OPEN_DELAY);
     };
-    return cleanup;
-  }, [pathname, show]);
+    const consentChanged = () => {
+      setEnquiry(null);
+      schedule();
+    };
+    schedule();
+    window.addEventListener("aethyl-consent-change", consentChanged);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("aethyl-consent-change", consentChanged);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [pathname]);
 
   // Any [data-open-finder] element opens it, and can pre-pick a service.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const trigger = (e.target as Element | null)?.closest?.<HTMLElement>("[data-open-finder]");
+      if ((e.target as Element | null)?.closest?.('[aria-controls="email-widget"], [aria-controls="mobile-menu"]')) setEnquiry(null);
       if (!trigger) return;
       e.preventDefault();
       const preset = options.find((o) => o.id === trigger.dataset.openFinder);
@@ -232,6 +248,8 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
   const Icon = choice ? icons[choice.icon] ?? Globe : Globe;
 
   return (
+    <>
+    {enquiry?.path === pathname && !open && <ServiceEnquiryPopup enquiry={enquiry} onDismiss={() => setEnquiry(null)} />}
     <dialog
       ref={dialogRef}
       aria-labelledby="finder-title"
@@ -466,5 +484,85 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
         )}
       </div>
     </dialog>
+    </>
+  );
+}
+
+function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; onDismiss: () => void }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+  const isHere = useRef(true);
+  useEffect(() => {
+    isHere.current = true;
+    return () => { isHere.current = false; };
+  }, [pathname]);
+
+  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setError(false);
+    const data = new FormData(event.currentTarget);
+    const source = `service-page-popup-${enquiry.path.slice("/services/".length).replaceAll("/", "-")}`;
+    data.set("_subject", "Service page enquiry | Aethyl");
+    data.set("needs", enquiry.name);
+    data.set("source", source);
+    data.set("page", enquiry.path);
+    try {
+      const response = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("Request failed");
+      trackLead({ form_source: source, form_name: "service-page-popup", service: enquiry.name });
+      if (isHere.current) {
+        onDismiss();
+        router.push("/thank-you");
+      }
+    } catch {
+      trackLeadError(source, "send failed");
+      if (isHere.current) {
+        setError(true);
+        setSubmitting(false);
+      }
+    }
+  }
+
+  return (
+    <aside
+      aria-labelledby="service-enquiry-title"
+      className="theme-dark fixed inset-x-4 bottom-[132px] z-50 max-h-[calc(100svh-156px)] overflow-auto rounded-2xl border border-white/20 bg-ink p-4 text-white shadow-xl sm:p-5 md:right-auto md:bottom-[88px] md:left-6 md:w-80 xl:left-16"
+      onKeyDown={(event) => { if (event.key === "Escape" && !submitting) onDismiss(); }}
+    >
+      <p className="pr-10 text-xs font-semibold text-lime">{enquiry.name}</p>
+      <button
+        type="button"
+        aria-label="Dismiss service enquiry"
+        className="absolute right-1 top-1 inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-lime disabled:opacity-50"
+        onClick={onDismiss}
+        disabled={submitting}
+      >
+        <X className="size-5" aria-hidden="true" />
+      </button>
+      <h2 id="service-enquiry-title" className="mt-1 pr-10 text-lg font-semibold leading-snug">Ask about this service</h2>
+      <form onSubmit={submitEnquiry} className="mt-3 space-y-2" aria-busy={submitting}>
+        <div>
+          <label htmlFor="service-enquiry-name" className="mb-1 block text-sm font-medium">Name</label>
+          <input id="service-enquiry-name" name="name" required autoComplete="name" maxLength={120} className={field} />
+        </div>
+        <div>
+          <label htmlFor="service-enquiry-email" className="mb-1 block text-sm font-medium">Work email</label>
+          <input id="service-enquiry-email" name="email" type="email" required autoComplete="email" maxLength={254} className={field} />
+        </div>
+        {error && <p role="alert" className="text-sm text-white">Couldn’t send. Try again or email <a href={`mailto:${CONTACT.email}`} className="underline">{CONTACT.email}</a>.</p>}
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-lime px-3 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+        >
+          {submitting ? "Sending…" : "Send enquiry"} {!submitting && <ArrowRight className="size-4" aria-hidden="true" />}
+        </button>
+        <p className="text-xs leading-tight text-white/75">We’ll use your details to reply. <Link href="/privacy" className="underline">Privacy policy</Link></p>
+      </form>
+    </aside>
   );
 }
