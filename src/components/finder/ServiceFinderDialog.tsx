@@ -1,5 +1,7 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -49,7 +51,7 @@ const icons: Record<string, typeof Globe> = {
 
 const teamSizes = ["Just me", "2–10 people", "11–50 people", "50+ people"];
 
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
+
 const STORAGE_KEY = "aethyl-finder";
 const POPUP_KEY = "aethyl-service-enquiry-v1";
 const OPEN_DELAY = 5500;
@@ -71,6 +73,7 @@ const field =
  * offers a shorter, service-specific form on service detail pages.
  */
 export default function ServiceFinderDialog({ options }: { options: FinderOption[] }) {
+  const submitLead = useLeadIntake("service-finder");
   const router = useRouter();
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -227,9 +230,8 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
     data.set("source", `finder-${choice.id}`);
     data.set("page", pathname);
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("Request failed");
-      trackLead({ form_source: `finder-${choice.id}`, form_name: "service-finder", service: choice.need });
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({ form_source: `finder-${choice.id}`, form_name: "service-finder", service: choice.need });
       try {
         localStorage.setItem(STORAGE_KEY, "done");
       } catch {
@@ -434,6 +436,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
             </div>
 
             <form onSubmit={submit} data-finder-anim className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
               <input type="hidden" name="_subject" value="Service finder enquiry — aethyl.com" />
               <p className="font-display text-[20px] leading-tight">
                 Get your free <em>30-minute call</em>
@@ -489,6 +492,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
 }
 
 function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; onDismiss: () => void }) {
+  const submitLead = useLeadIntake("service-popup");
   const router = useRouter();
   const pathname = usePathname();
   const [submitting, setSubmitting] = useState(false);
@@ -511,9 +515,8 @@ function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; 
     data.set("source", source);
     data.set("page", enquiry.path);
     try {
-      const response = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error("Request failed");
-      trackLead({ form_source: source, form_name: "service-page-popup", service: enquiry.name });
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({ form_source: source, form_name: "service-page-popup", service: enquiry.name });
       if (isHere.current) {
         onDismiss();
         router.push("/thank-you");
@@ -545,6 +548,7 @@ function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; 
       </button>
       <h2 id="service-enquiry-title" className="mt-1 pr-10 text-lg font-semibold leading-snug">Ask about this service</h2>
       <form onSubmit={submitEnquiry} className="mt-3 space-y-2" aria-busy={submitting}>
+        {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
         <div>
           <label htmlFor="service-enquiry-name" className="mb-1 block text-sm font-medium">Name</label>
           <input id="service-enquiry-name" name="name" required autoComplete="name" maxLength={120} className={field} />
