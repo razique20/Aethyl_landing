@@ -13,6 +13,7 @@ const SITE_UPDATED = new Date("2026-12-10");
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/christmas`, lastModified: new Date("2026-12-19T00:00:00+04:00"), changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/services`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     ...allServices.map((s) => ({
       url: `${SITE_URL}/services/${s.slug}`,
@@ -59,4 +60,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
   ];
-}
+    }
