@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import ServiceLoop from "@/components/home/ServiceLoop";
+import StarterOffers from "@/components/home/StarterOffers";
 import Audience from "@/components/home/Audience";
 import OnePartner from "@/components/home/OnePartner";
 import Process from "@/components/Process";
@@ -101,6 +102,7 @@ export default function Home() {
       <Marquee />
       <BrandFilm />
       <ServiceLoop />
+      <StarterOffers />
       <OnePartner />
       <Audience />
       <Process />
