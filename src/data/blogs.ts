@@ -1,4 +1,5 @@
 import { growthBlogs } from "./blogs-growth";
+import { zohoBlogs } from "./blogs-zoho";
 
 export interface ContentBlock {
   type: "paragraph" | "heading";
@@ -17,6 +18,7 @@ export interface Blog {
   readTime: string;
   author: string;
   content: ContentBlock[];
+  sources?: { label: string; url: string }[];
 }
 
 const baseBlogs: Blog[] = [
@@ -269,7 +271,7 @@ const baseBlogs: Blog[] = [
   },
 ];
 
-export const blogs: Blog[] = [...growthBlogs, ...baseBlogs];
+export const blogs: Blog[] = [...zohoBlogs, ...growthBlogs, ...baseBlogs];
 
 export function getBlogBySlug(slug: string): Blog | undefined {
   return blogs.find((b) => b.slug === slug);
