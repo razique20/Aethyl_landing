@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     ),
     { url: `${SITE_URL}/about`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/expansion-partnerships`, lastModified: new Date("2026-12-19T12:00:00Z"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/process`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.6 },
     ...blogTopics.map((t) => ({
       url: `${SITE_URL}/blog/topic/${t.id}`,
