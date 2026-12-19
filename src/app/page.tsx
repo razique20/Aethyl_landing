@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import ServiceLoop from "@/components/home/ServiceLoop";
 import StarterOffers from "@/components/home/StarterOffers";
@@ -11,7 +13,7 @@ import FAQList, { faqJsonLd } from "@/components/FAQList";
 import AuditCTA from "@/components/AuditCTA";
 import EnquiryForm from "@/components/home/EnquiryForm";
 import BrandFilm from "@/components/home/BrandFilm";
-import { SectionHeading } from "@/components/ui";
+import { SectionHeading, buttonVariants } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { pillars, services } from "@/data/services";
 import { AREA_SERVED, CONTACT, SAME_AS, SITE_NAME, SITE_URL, mailtoTeam } from "@/lib/site";
@@ -105,6 +107,16 @@ export default function Home() {
       <StarterOffers />
       <OnePartner />
       <Audience />
+      <section aria-labelledby="expansion-partnerships" className="border-y border-border py-12 sm:py-20">
+        <div className="container-page flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div>
+            <p className="label">Expansion partnerships</p>
+            <h2 id="expansion-partnerships" className="mt-3 font-display text-[26px] font-semibold sm:text-4xl">Partner with Aethyl on its next stage.</h2>
+            <p className="mt-3 max-w-xl text-muted-foreground">We are open to conversations about office planning, hiring and building a stronger delivery team.</p>
+          </div>
+          <Link href="/expansion-partnerships" className={buttonVariants({ variant: "outline", size: "lg", className: "shrink-0" })}>Explore expansion partnerships <ArrowUpRight aria-hidden="true" /></Link>
+        </div>
+      </section>
       <Process />
       <section id="faq" className="py-16 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">

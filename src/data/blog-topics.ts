@@ -45,8 +45,8 @@ export const blogTopics: BlogTopic[] = [
   {
     id: "marketing-and-growth",
     label: "Marketing & growth",
-    blurb: "Leads, social and visibility",
-    tags: ["Marketing"],
+    blurb: "Leads, visibility and team growth",
+    tags: ["Marketing", "Growth"],
     metaTitle: "Marketing & Lead Generation Guides for B2B Businesses",
     metaDescription: "Guides on B2B social media in the GCC, fixing websites that do not generate leads, and building a steady flow of enquiries.",
     intro: "Practical marketing advice for businesses that want more qualified enquiries: social media, websites that convert and lead generation that lasts.",
