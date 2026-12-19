@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel, buttonVariants, cn } from "@/components/ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { recentServiceGroups } from "@/components/RecentServiceChoices";
 
 const services = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 const budgets = ["Under $2k", "$2k–$10k", "$10k–$30k", "$30k+", "Not sure"];
@@ -65,6 +66,27 @@ export default function EnquiryForm() {
       trackLeadError("home-enquiry-form", "send failed");
       setStatus("error");
     }
+  }
+
+  const recentSelected = picked.filter((service) => !services.includes(service)).length;
+
+  function serviceChip(s: string) {
+    const on = picked.includes(s);
+    return (
+      <button
+        key={s}
+        type="button"
+        aria-pressed={on}
+        onClick={() => toggle(s)}
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-[13px] font-medium transition-colors",
+          on ? "border-ink bg-ink text-white" : "border-input bg-white hover:border-foreground"
+        )}
+      >
+        {on && <Check className="size-3.5 text-lime" aria-hidden="true" />}
+        {s}
+      </button>
+    );
   }
 
   return (
@@ -140,26 +162,20 @@ export default function EnquiryForm() {
 
               <fieldset className="mt-6">
                 <legend className={lbl}>What can we help with?</legend>
-                <div className="flex flex-wrap gap-2">
-                  {services.map((s) => {
-                    const on = picked.includes(s);
-                    return (
-                      <button
-                        key={s}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => toggle(s)}
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-[13px] font-medium transition-colors",
-                          on ? "border-ink bg-ink text-white" : "border-input bg-white hover:border-foreground"
-                        )}
-                      >
-                        {on && <Check className="size-3.5 text-lime" aria-hidden="true" />}
-                        {s}
-                      </button>
-                    );
-                  })}
-                </div>
+                <div className="flex flex-wrap gap-2">{services.map(serviceChip)}</div>
+                <details className="mt-3 rounded-sm border border-input px-3">
+                  <summary className="cursor-pointer py-2.5 text-sm font-medium">
+                    UAE business, ELV &amp; fiber services{recentSelected > 0 && ` (${recentSelected} selected)`}
+                  </summary>
+                  <div className="space-y-3 pb-3">
+                    {recentServiceGroups.map(({ title, options }) => (
+                      <fieldset key={title}>
+                        <legend className="mb-1.5 text-xs font-semibold text-muted-foreground">{title}</legend>
+                        <div className="flex flex-wrap gap-2">{options.map(({ label }) => serviceChip(label))}</div>
+                      </fieldset>
+                    ))}
+                  </div>
+                </details>
               </fieldset>
 
               <div className="mt-6">
