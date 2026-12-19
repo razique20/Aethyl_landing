@@ -14,7 +14,7 @@ type Tile = readonly [string, LucideIcon];
 type Visual = { label: string; heading: string; tiles: readonly Tile[] };
 
 const visualByContext: Record<string, Visual> = {
-  about: { label: "Aethyl Global / How we help", heading: "Four teams. One point of contact.", tiles: [["Software", Code2], ["Marketing", Megaphone], ["Accounting", Calculator], ["Tax", ReceiptText]] },
+  about: { label: "Aethyl Global / How we help", heading: "Four areas. One point of contact.", tiles: [["Software", Code2], ["Marketing", Megaphone], ["Accounting", Calculator], ["Tax", ReceiptText]] },
   process: { label: "Aethyl Global / Project delivery", heading: "From a first call to launch.", tiles: [["Talk it through", MessageSquare], ["Agree the scope", ClipboardCheck], ["Review progress", FileCheck2], ["Launch and support", Rocket]] },
   careers: { label: "Aethyl Global / Careers", heading: "Build the work with us.", tiles: [["Engineering", Code2], ["Design", Layers3], ["Automation", Workflow], ["Marketing", Megaphone]] },
   journal: { label: "Aethyl Global / The Journal", heading: "Notes from the work.", tiles: [["Build systems", AppWindow], ["Improve operations", Workflow], ["Reach customers", Megaphone], ["Grow the team", Users]] },
