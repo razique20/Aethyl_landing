@@ -291,7 +291,7 @@ function ServicesMegaMenu({
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         )}
       >
-        <div className="mx-5 grid grid-cols-[250px_270px_1fr] overflow-hidden rounded-2xl border bg-popover shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:mx-8">
+        <div className="mx-5 grid grid-cols-[minmax(175px,250px)_minmax(190px,270px)_minmax(0,1fr)] max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border bg-popover shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:mx-8">
           {/* Level 1: areas */}
           <div className="bg-foreground p-3 text-background">
             <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-wide text-background/50">What we do</p>
@@ -326,7 +326,7 @@ function ServicesMegaMenu({
 
           {/* Level 2: services in the area */}
           <div className="border-r p-3">
-            <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-wide text-subtle">{area?.label} services</p>
+            <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-wide text-subtle">{area?.id === "uae-partner-services" ? "Partner service groups" : `${area?.label} services`}</p>
             <ul>
               {area?.services.map((s, i) => (
                 <li key={s.href}>
@@ -354,9 +354,11 @@ function ServicesMegaMenu({
           <div className="p-6">
             {svc && (
               <>
-                <p className="text-[11px] font-semibold tracking-wide text-subtle">
-                  Specialist {svc.label.toLowerCase()} services
-                </p>
+                {svc.items.length > 0 && (
+                  <p className="text-[11px] font-semibold tracking-wide text-subtle">
+                    {area.id === "uae-partner-services" ? "Explore the services" : `Specialist ${svc.label.toLowerCase()} services`}
+                  </p>
+                )}
                 <ul className="mt-3 grid grid-cols-2 gap-1">
                   {svc.items.map((c) => (
                     <li key={c.href}>
@@ -427,6 +429,11 @@ function MobileServicesTree({ menu, onNavigate }: { menu: MenuArea[]; onNavigate
                   <ul>
                     {a.services.map((s) => (
                       <li key={s.href} className="border-t border-border/60">
+                        {s.items.length === 0 ? (
+                          <Link href={s.href} onClick={go} className="flex items-center justify-between px-2 py-3 text-[15px]">
+                            {s.label}<ArrowUpRight className="size-3.5 text-blue" aria-hidden="true" />
+                          </Link>
+                        ) : (
                         <details className="group/v">
                           <summary className={cn(summaryReset, "flex items-center justify-between px-2 py-3 text-[15px]")}>
                             {s.label}
@@ -459,6 +466,7 @@ function MobileServicesTree({ menu, onNavigate }: { menu: MenuArea[]; onNavigate
                             </ul>
                           </div>
                         </details>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -532,7 +540,7 @@ function JournalMegaMenu({
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         )}
       >
-        <div className="mx-5 grid grid-cols-[230px_1fr_340px] overflow-hidden rounded-2xl border bg-popover shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:mx-8">
+        <div className="mx-5 grid grid-cols-[minmax(170px,230px)_minmax(0,1fr)_minmax(205px,340px)] max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border bg-popover shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:mx-8">
           {/* Level 1: topics */}
           <div className="bg-foreground p-3 text-background">
             <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-wide text-background/50">Topics</p>

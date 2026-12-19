@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { recentServiceContactHref } from "@/components/RecentServiceChoices";
 import { Activity, ArrowUpRight, Cable, Camera, KeyRound } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { BlogRow } from "@/components/BlogTeaser";
@@ -47,7 +48,7 @@ export default function ElvAndFiberServices() {
                 <h3 className="mt-4 font-display text-[24px] font-semibold">{title}</h3>
                 <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{detail}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-                  <Link href={`/contact?from=uae-elv-${id}`} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline underline-offset-4 hover:text-blue">Enquire about {title} <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+                  <Link href={recentServiceContactHref(id, `uae-elv-${id}`)} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline underline-offset-4 hover:text-blue">Enquire about {title} <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
                   <Link href={`/blog/${guide}`} className="text-foreground underline underline-offset-4 hover:text-blue">Read the {title} guide</Link>
                 </div>
               </article>

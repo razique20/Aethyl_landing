@@ -24,6 +24,7 @@ import { buttonVariants, cn } from "@/components/ui";
 import { haptic } from "@/lib/haptics";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { RecentServiceOptions } from "@/components/RecentServiceChoices";
 
 export interface FinderOption {
   id: string;
@@ -35,6 +36,7 @@ export interface FinderOption {
   summary: string;
   highlights: string[];
   partnerNote?: string;
+  group?: string;
 }
 
 const icons: Record<string, typeof Globe> = {
@@ -317,8 +319,20 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
               Just want to talk? Book a free 30-minute call
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </button>
+            <div className="mt-5 max-w-sm" data-finder-anim>
+              <label htmlFor="finder-recent-service" className="mb-1.5 block text-sm font-medium">UAE business, ELV &amp; fiber services</label>
+              <select id="finder-recent-service" className={cn(field, "[color-scheme:dark]")}
+                value={choice?.group ? choice.need : ""}
+                onChange={(event) => {
+                  const option = options.find((entry) => entry.group && entry.need === event.target.value);
+                  if (option) pick(option);
+                }}>
+                <option value="">Choose a service</option>
+                <RecentServiceOptions />
+              </select>
+            </div>
             <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-              {options.map((o) => {
+              {options.filter((o) => !o.group).map((o) => {
                 const OIcon = icons[o.icon] ?? Globe;
                 const selected = choice?.id === o.id;
                 return (
@@ -346,6 +360,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
                 );
               })}
             </ul>
+
           </div>
         )}
 
@@ -511,12 +526,13 @@ function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; 
     const data = new FormData(event.currentTarget);
     const source = `service-page-popup-${enquiry.path.slice("/services/".length).replaceAll("/", "-")}`;
     data.set("_subject", "Service page enquiry | Aethyl");
-    data.set("needs", enquiry.name);
+    const selectedService = String(data.get("needs") || enquiry.name);
+    data.set("needs", selectedService);
     data.set("source", source);
     data.set("page", enquiry.path);
     try {
       const { duplicate } = await submitLead(data);
-      if (!duplicate) trackLead({ form_source: source, form_name: "service-page-popup", service: enquiry.name });
+      if (!duplicate) trackLead({ form_source: source, form_name: "service-page-popup", service: selectedService });
       if (isHere.current) {
         onDismiss();
         router.push("/thank-you");
@@ -556,6 +572,13 @@ function ServiceEnquiryPopup({ enquiry, onDismiss }: { enquiry: ServiceEnquiry; 
         <div>
           <label htmlFor="service-enquiry-email" className="mb-1 block text-sm font-medium">Work email</label>
           <input id="service-enquiry-email" name="email" type="email" required autoComplete="email" maxLength={254} className={field} />
+        </div>
+        <div>
+          <label htmlFor="service-enquiry-need" className="mb-1 block text-sm font-medium">Service</label>
+          <select id="service-enquiry-need" name="needs" defaultValue={enquiry.name} className={cn(field, "[color-scheme:dark]")}>
+            <option value={enquiry.name}>{enquiry.name}</option>
+            <RecentServiceOptions exclude={enquiry.name} />
+          </select>
         </div>
         {error && <p role="alert" className="text-sm text-white">Couldn’t send. Try again or email <a href={`mailto:${CONTACT.email}`} className="underline">{CONTACT.email}</a>.</p>}
         <button

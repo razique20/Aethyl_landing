@@ -9,6 +9,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { RecentServiceOptions } from "@/components/RecentServiceChoices";
 
 const NEEDS = ["Website or app", "Dashboard / CRM", "Automation / AI", "Marketing", "Accounting", "UAE tax", "Not sure yet"];
 
@@ -87,6 +88,7 @@ export default function HeroLeadForm({
           {needs.map((n) => (
             <option key={n}>{n}</option>
           ))}
+          <RecentServiceOptions exclude={defaultNeed} />
         </select>
       </div>
       <div className="mt-3">

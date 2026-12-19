@@ -1,4 +1,5 @@
 import { allServices } from "@/data/services";
+import { recentServiceGroups } from "@/components/RecentServiceChoices";
 import ServiceFinderDialog, { type FinderOption } from "./ServiceFinderDialog";
 
 /**
@@ -51,6 +52,12 @@ export default function ServiceFinder() {
       highlights: ["Built around how your business works", "Connected to the tools you already use", "Supported after launch"],
     },
     ...fromServices.slice(4),
+    ...recentServiceGroups.flatMap(({ href, title, options }) => options.map(({ id, label, summary }) => ({
+      id, label, name: title, icon: "website", need: label, href: `${href}#${id}`, summary,
+      highlights: [],
+      partnerNote: "Introductions through trusted partners.",
+      group: title,
+    }))),
     {
       id: "unsure",
       label: "Not sure yet",
