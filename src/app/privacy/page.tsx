@@ -35,6 +35,7 @@ export default function Privacy() {
         <h2 className={h2}>What we collect</h2>
         <ul className="mt-4 list-disc pl-5">
           <li className={li}><strong>What you send us.</strong> When you use a form or email us: your name, email, company and message, plus the services and budget you pick. {CUSTOM_LEAD_INTAKE ? "We store website form submissions in our private enquiry system. Some forms can still be submitted through Formspree when JavaScript is off." : "Forms are delivered to our inbox by Formspree."}</li>
+          {CUSTOM_LEAD_INTAKE && <li className={li}><strong>Where a form was submitted.</strong> We save the website page and any campaign tags (such as UTM source, medium or campaign) present on that page when you submit. We do not save unrelated URL parameters or fragments. This information is kept with the enquiry so we can see which pages and campaigns led to it.</li>}
           <li className={li}><strong>How the site is used.</strong> Pages viewed, buttons and links clicked, scroll depth, approximate location (country/city), device and browser, and where you came from. This is collected with cookies, only as described below.</li>
         </ul>
 
