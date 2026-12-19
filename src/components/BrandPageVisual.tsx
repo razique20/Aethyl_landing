@@ -1,11 +1,11 @@
 import { Archivo_Black, Inter } from "next/font/google";
+import Image from "next/image";
 import {
   AppWindow, ArrowUpRight, BarChart3, BriefcaseBusiness, Calculator,
   Check, ClipboardCheck, Code2, FileCheck2, Handshake, Layers3, Megaphone,
   MessageSquare, NotebookPen, ReceiptText, Rocket, Users, Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { LogoMark } from "./Logo";
 
 const display = Archivo_Black({ subsets: ["latin"], weight: "400", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["500", "600"], display: "swap" });
@@ -36,7 +36,7 @@ export default function BrandPageVisual({ current, eyebrow }: { current?: string
     >
       <div className="flex items-center justify-between gap-2 border-b border-white/20 bg-[#1b34c0] px-4 py-3 sm:px-5">
         <span className="flex min-w-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.11em] sm:text-[11px]">
-          <LogoMark className="size-5" />{visual.label}
+          <Image src="/icon1.png" alt="" width={20} height={20} className="size-5 shrink-0" unoptimized />{visual.label}
         </span>
         <span className="size-2 shrink-0 bg-[#d4ff3f]" />
       </div>
@@ -65,7 +65,7 @@ export function BrandConfirmationMark() {
   return (
     <div data-aethyl-confirmation-art aria-hidden="true" className="mx-auto mb-8 grid size-24 grid-rows-[26px_1fr] border-2 border-[#0a0a0b] bg-[#0a0a0b] sm:size-28">
       <div className="flex items-center justify-between bg-[#1b34c0] px-2.5">
-        <LogoMark className="size-4" />
+        <Image src="/icon1.png" alt="" width={16} height={16} className="size-4" unoptimized />
         <span className="size-1.5 bg-[#d4ff3f]" />
       </div>
       <div className="grid place-items-center">
