@@ -3,6 +3,7 @@
 import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
 
 import { useState } from "react";
+import EnquiryFormFallback, { useEnquiryFormReady } from "./EnquiryFormFallback";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
@@ -27,6 +28,7 @@ export default function HeroLeadForm({
   defaultNeed?: string;
   source: string;
 }) {
+  const ready = useEnquiryFormReady();
   const submitLead = useLeadIntake("service-hero");
   const router = useRouter();
   const [sending, setSending] = useState(false);
@@ -50,8 +52,11 @@ export default function HeroLeadForm({
 
   const needs = defaultNeed && !NEEDS.includes(defaultNeed) ? [defaultNeed, ...NEEDS] : NEEDS;
 
+  if (!ready) return <EnquiryFormFallback title={title} />;
+
   return (
     <form
+      method="post"
       onSubmit={onSubmit}
       className="relative rounded-2xl border border-border bg-white p-5 shadow-[0_30px_80px_-40px_rgba(10,10,11,0.45)] sm:p-7"
     >
