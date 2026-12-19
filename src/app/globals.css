@@ -493,30 +493,6 @@ body {
     repeating-radial-gradient(150% 100% at -20% -30%, rgba(10, 10, 11, 0) 0 52px, rgba(10, 10, 11, 0.025) 78px, rgba(10, 10, 11, 0) 104px);
 }
 
-/* Abstract 3D blob for page headers: lime and royal blue light. */
-.blob-3d {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 30%),
-    radial-gradient(circle at 70% 72%, #1b34c0 0%, rgba(27, 52, 192, 0) 58%),
-    radial-gradient(circle at 45% 50%, #d4ff3f 0%, #b9e62a 45%, #7fa61a 100%);
-  box-shadow:
-    inset -30px -40px 80px rgba(11, 20, 80, 0.35),
-    0 40px 90px -40px rgba(27, 52, 192, 0.5);
-  animation: blob-morph 16s ease-in-out infinite alternate;
-}
-@keyframes blob-morph {
-  to {
-    border-radius: 56% 44% 42% 58% / 44% 58% 42% 56%;
-    transform: rotate(8deg) translateY(-10px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blob-3d { animation: none; }
-}
-
 /* Hero globe: a rotating Earth texture on a lit sphere, with a blue atmosphere. */
 .orb {
   position: relative;

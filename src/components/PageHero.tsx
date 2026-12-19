@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "./ui";
+import BrandPageVisual from "./BrandPageVisual";
 
 type Crumb = { name: string; href: string };
 
@@ -25,21 +26,16 @@ export default function PageHero({
   title: React.ReactNode;
   intro?: React.ReactNode;
   actions?: React.ReactNode;
-  /** Right-hand visual. Defaults to the lime and blue blob. Pass null for none. */
+  /** Right-hand visual. Defaults to a branded panel. Pass null for none. */
   visual?: React.ReactNode | null;
   crumbs?: Crumb[];
   current?: string;
   children?: React.ReactNode;
   className?: string;
 }) {
-  const art =
-    visual === undefined ? (
-      <div aria-hidden="true" className="relative mx-auto flex w-full max-w-[380px] items-center justify-center lg:max-w-[420px]">
-        <div className="blob-3d w-[56%] sm:w-[78%]" />
-      </div>
-    ) : (
-      visual
-    );
+  const art = visual === undefined
+    ? <BrandPageVisual current={current} eyebrow={typeof eyebrow === "string" ? eyebrow : undefined} />
+    : visual;
 
   return (
     <section className={cn("relative overflow-hidden", className)}>

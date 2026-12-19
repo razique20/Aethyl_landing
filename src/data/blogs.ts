@@ -1,6 +1,7 @@
 import { growthBlogs } from "./blogs-growth";
 import { zohoBlogs } from "./blogs-zoho";
 import { expansionBlogs } from "./blogs-expansion";
+import { uaeBusinessBlogs } from "./blogs-uae-business";
 
 export interface ContentBlock {
   type: "paragraph" | "heading";
@@ -272,7 +273,7 @@ const baseBlogs: Blog[] = [
   },
 ];
 
-export const blogs: Blog[] = [...zohoBlogs, ...expansionBlogs, ...growthBlogs, ...baseBlogs];
+export const blogs: Blog[] = [...uaeBusinessBlogs, ...zohoBlogs, ...expansionBlogs, ...growthBlogs, ...baseBlogs];
 
 export function getBlogBySlug(slug: string): Blog | undefined {
   return blogs.find((b) => b.slug === slug);
