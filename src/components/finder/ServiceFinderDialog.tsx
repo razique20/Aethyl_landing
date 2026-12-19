@@ -223,7 +223,7 @@ export default function ServiceFinderDialog({ options }: { options: FinderOption
       router.push("/thank-you");
     } catch {
       trackLeadError(`finder-${choice.id}`, "send failed");
-      setError(`Something went wrong. Please try again, or email ${CONTACT.email} or ${CONTACT.email2}.`);
+      setError(`Something went wrong. Please try again, or email ${CONTACT.email}.`);
     } finally {
       setSubmitting(false);
     }

@@ -21,10 +21,6 @@ export default function ThankYou() {
           call. Need us sooner? Email{" "}
           <a href={`mailto:${CONTACT.email}`} className="break-all text-foreground underline underline-offset-4">
             {CONTACT.email}
-          </a>{" "}
-          or{" "}
-          <a href={`mailto:${CONTACT.email2}`} className="break-all text-foreground underline underline-offset-4">
-            {CONTACT.email2}
           </a>
           .
         </p>

@@ -192,10 +192,6 @@ export default function EmailWidget() {
               Prefer your own email app?{" "}
               <a href={mailto} className="font-medium text-foreground underline underline-offset-2">
                 {EMAILS[0]}
-              </a>{" "}
-              or{" "}
-              <a href={`mailto:${EMAILS[1]}`} className="font-medium text-foreground underline underline-offset-2">
-                {EMAILS[1]}
               </a>
             </p>
           </form>
