@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { blogs, getBlogBySlug } from "@/data/blogs";
+import { elvFiberTag } from "@/data/blogs-elv-fiber";
 import { BlogRow } from "@/components/BlogTeaser";
 import { Badge, buttonVariants } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
@@ -35,11 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: blog.date,
       authors: [blog.author],
+      ...(blog.tag === elvFiberTag ? { images: [blog.image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: blog.title,
       description: blog.excerpt,
+      ...(blog.tag === elvFiberTag ? { images: [blog.image] } : {}),
     },
   };
 }
@@ -128,7 +131,13 @@ export default async function BlogPost({ params }: Props) {
           </section>
         )}
 
-        {blog.tag === "UAE Business" ? (
+        {blog.tag === elvFiberTag ? (
+          <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
+            <h2 className="font-display text-[26px] sm:text-[30px]">Discuss your <em>ELV or fiber project.</em></h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">Aethyl can discuss an introduction to a trusted partner. The provider confirms the project requirements, quote and scope with you.</p>
+            <Link href="/elv-and-fiber-services" className={buttonVariants({ variant: "audit", className: "mt-6" })}>See ELV and fiber services <ArrowRight aria-hidden="true" /></Link>
+          </aside>
+        ) : blog.tag === "UAE Business" ? (
           <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
             <h2 className="font-display text-[26px] sm:text-[30px]">Ask for a <em>partner introduction.</em></h2>
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">See which services Aethyl helps you access through trusted partners. An introduction is not a regulatory approval or professional advice from Aethyl.</p>
