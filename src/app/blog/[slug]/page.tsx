@@ -128,6 +128,13 @@ export default async function BlogPost({ params }: Props) {
           </section>
         )}
 
+        {blog.tag === "UAE Business" ? (
+          <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
+            <h2 className="font-display text-[26px] sm:text-[30px]">Ask for a <em>partner introduction.</em></h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">See which services Aethyl helps you access through trusted partners. An introduction is not a regulatory approval or professional advice from Aethyl.</p>
+            <Link href="/uae-business-services" className={buttonVariants({ variant: "audit", className: "mt-6" })}>See UAE business services <ArrowRight aria-hidden="true" /></Link>
+          </aside>
+        ) : (
         <aside className="theme-dark satin-dark mt-16 overflow-hidden rounded-2xl p-6 sm:p-10">
           <h2 className="font-display text-[26px] sm:text-[30px]">Planning something <em>similar?</em></h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
@@ -139,6 +146,7 @@ export default async function BlogPost({ params }: Props) {
             <ArrowRight aria-hidden="true" />
           </Link>
         </aside>
+        )}
       </article>
 
       {related.length > 0 && (
