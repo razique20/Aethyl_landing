@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/christmas`, lastModified: new Date("2026-12-19T00:00:00+04:00"), changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/services`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/uae-business-services`, lastModified: new Date("2026-12-19T13:00:00+04:00"), changeFrequency: "monthly", priority: 0.7 },
     ...allServices.map((s) => ({
       url: `${SITE_URL}/services/${s.slug}`,
       lastModified: SITE_UPDATED,
