@@ -41,6 +41,16 @@ export default function ServicesPage() {
       />
       <Pillars />
       <ServicesBento index="02" />
+      <section className="satin-light py-12 sm:py-16" aria-labelledby="partner-services-heading">
+        <div className="container-page flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="label">Through trusted partners</p>
+            <h2 id="partner-services-heading" className="mt-3 font-display text-2xl font-semibold sm:text-4xl">UAE business services</h2>
+            <p className="mt-3 max-w-xl text-muted-foreground">Explore business space, company setup, Golden Visa support and investment-plan referrals through trusted partners.</p>
+          </div>
+          <Link href="/uae-business-services" className={buttonVariants({ variant: "outline", size: "lg", className: "self-start md:self-end" })}>Explore UAE business services <ArrowUpRight aria-hidden="true" /></Link>
+        </div>
+      </section>
       <Process index="03" />
       <AuditCTA />
     </>
