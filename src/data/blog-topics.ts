@@ -1,4 +1,5 @@
 import { blogs, type Blog } from "./blogs";
+import { elvFiberTag } from "./blogs-elv-fiber";
 
 /** Journal topics: used for the Journal menu and /blog/topic/[topic] pages. */
 export interface BlogTopic {
@@ -14,6 +15,29 @@ export interface BlogTopic {
 }
 
 export const blogTopics: BlogTopic[] = [
+  {
+    id: "uae-business-and-setup",
+    label: "UAE business & setup",
+    blurb: "Workspace, company setup and partner introductions",
+    tags: ["UAE Business"],
+    metaTitle: "UAE Business Setup, Workspace & Partner Introduction Guides",
+    metaDescription: "Practical checklists for comparing UAE workspace and setup options, preparing for a Golden Visa discussion and checking investment provider permissions.",
+    intro: "What to check and what to ask before choosing UAE business space, exploring company setup or requesting a partner introduction.",
+    services: [
+      { label: "UAE business services", href: "/uae-business-services" },
+      { label: "Expansion partnerships", href: "/expansion-partnerships" },
+    ],
+  },
+  {
+    id: "elv-and-fiber",
+    label: "ELV & fiber",
+    blurb: "CCTV, access control and fiber links",
+    tags: [elvFiberTag],
+    metaTitle: "ELV & Fiber Guides: CCTV, Access Control, Splicing & OTDR",
+    metaDescription: "Buyer checklists for CCTV, access control, fiber splicing, OTDR testing and office fit-out handover for UAE businesses.",
+    intro: "Buyer guides for planning CCTV and access control, scoping fiber splicing and OTDR testing, and checking the handover before signing off.",
+    services: [{ label: "ELV & fiber services", href: "/elv-and-fiber-services" }],
+  },
   {
     id: "websites-and-apps",
     label: "Websites & apps",

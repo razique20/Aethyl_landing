@@ -1,6 +1,7 @@
 import { allServices, pillars } from "./services";
 import { blogTopics, postsForTopic } from "./blog-topics";
 import { specialismsFor } from "./specialisms";
+import { recentServiceGroups } from "@/components/RecentServiceChoices";
 
 /**
  * The services navigation tree: Area › Service › Specialist service. Built on the server
@@ -27,7 +28,7 @@ export interface MenuArea {
 }
 
 export function buildServiceMenu(): MenuArea[] {
-  return pillars.map((p) => ({
+  const core = pillars.map((p) => ({
     id: p.id,
     label: p.name,
     href: p.href ?? `/services#${p.id}`,
@@ -48,6 +49,22 @@ export function buildServiceMenu(): MenuArea[] {
         };
       }),
   }));
+  const partners: MenuArea = {
+    id: "uae-partner-services",
+    label: "UAE partner services",
+    href: "/services#uae-partner-services",
+    blurb: "Business, workplace and site services through partners",
+    partner: "Introductions through trusted partners.",
+    services: [
+      ...recentServiceGroups.map(({ title, href, options }) => ({
+        label: title,
+        href,
+        items: options.map(({ id, label, summary }) => ({ href: `${href}#${id}`, label, tagline: summary })),
+      })),
+      { label: "Expansion partnerships", href: "/expansion-partnerships", items: [] },
+    ],
+  };
+  return [...core, partners];
 }
 
 /* ---------------- Journal tree: Topic › Article › preview ---------------- */
@@ -84,7 +101,8 @@ export function buildJournalMenu(): MenuTopic[] {
           image: b.image,
           readTime: b.readTime,
           tag: b.tag,
-          service: svc ? { label: svc.name, href: `/services/${svc.slug}` } : undefined,
+          service: svc ? { label: svc.name, href: `/services/${svc.slug}` } :
+            t.id === "uae-business-and-setup" ? t.services[0] : t.id === "elv-and-fiber" ? t.services[0] : undefined,
         };
       }),
   }));
