@@ -3,6 +3,7 @@
 import { CUSTOM_LEAD_INTAKE, useLeadIntake } from "@/lib/lead-intake";
 
 import { useState } from "react";
+import EnquiryFormFallback, { useEnquiryFormReady } from "@/components/EnquiryFormFallback";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel, buttonVariants, cn } from "@/components/ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
@@ -21,6 +22,7 @@ const lbl = "mb-2 block text-[13px] font-semibold";
  * email app with the same details addressed to both team inboxes.
  */
 export default function EnquiryForm() {
+  const ready = useEnquiryFormReady();
   const submitLead = useLeadIntake("home-enquiry");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [picked, setPicked] = useState<string[]>([]);
@@ -102,7 +104,7 @@ export default function EnquiryForm() {
         </div>
 
         <div className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.45)] sm:p-9">
-          {status === "sent" ? (
+          {!ready ? <EnquiryFormFallback /> : status === "sent" ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
               <span className="flex size-14 items-center justify-center rounded-full bg-lime text-ink">
                 <Check className="size-7" aria-hidden="true" />
@@ -116,7 +118,7 @@ export default function EnquiryForm() {
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit}>
+            <form method="post" onSubmit={onSubmit}>
               {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
               <input type="hidden" name="_subject" value="New enquiry from the home page — aethyl.com" />
               <input type="hidden" name="source" value="home-enquiry-form" />
