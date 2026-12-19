@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, Mail, X } from "lucide-react";
 import { buttonVariants, cn } from "./ui";
 import { EMAILS, mailtoTeam } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { RecentServiceOptions } from "@/components/RecentServiceChoices";
 
 /** One tap fills the message box; visitors can edit it before sending. */
 const presets = [
@@ -31,6 +32,7 @@ export default function EmailWidget() {
   const submitLead = useLeadIntake("email-widget");
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [service, setService] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const panelRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -73,13 +75,14 @@ export default function EmailWidget() {
       if (!duplicate) trackLead({ form_source: String(data.get("source") || "email-widget"), form_name: "email-widget" });
       setStatus("sent");
       setMessage("");
+      setService("");
     } catch {
       trackLeadError("email-widget", "send failed");
       setStatus("error");
     }
   }
 
-  const mailto = mailtoTeam("Enquiry from aethyl.com", message || presets[0].text);
+  const mailto = mailtoTeam("Enquiry from aethyl.com", [service && `Service: ${service}`, message || (service ? `Hi Aethyl team, I would like to ask about ${service}.` : presets[0].text)].filter(Boolean).join("\n\n"));
 
   return (
     <>
@@ -150,6 +153,12 @@ export default function EmailWidget() {
                 </li>
               ))}
             </ul>
+
+            <label className="mt-4 block text-[13px] font-medium" htmlFor="ew-service">Service (optional)</label>
+            <select id="ew-service" name="needs" value={service} onChange={(e) => setService(e.target.value)} className={cn(field, "mt-1.5 h-10")}>
+              <option value="">Choose a recent service</option>
+              <RecentServiceOptions />
+            </select>
 
             <label className="mt-4 block text-[13px] font-medium" htmlFor="ew-message">Message</label>
             <textarea

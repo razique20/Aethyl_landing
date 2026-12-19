@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { recentServiceGroups } from "@/components/RecentServiceChoices";
 
 const needs = [
   "Custom dashboard",
@@ -44,7 +45,11 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
     const need = params.get("need");
     if (need) {
       const box = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="need"]')).find((b) => b.value === need);
-      if (box) box.checked = true;
+      if (box) {
+        box.checked = true;
+        const details = box.closest("details");
+        if (details) details.open = true;
+      }
     }
     const from = params.get("from");
     const source = form.querySelector<HTMLInputElement>('input[name="source"]');
@@ -73,6 +78,15 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
       setError(`Something went wrong. Please try again, or email ${CONTACT.email}.`);
       setSubmitting(false);
     }
+  }
+
+  function interestChip(need: string) {
+    return (
+      <label key={need} className="cursor-pointer border border-input px-3 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-accent has-checked:border-lime has-checked:bg-lime has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-ring">
+        <input type="checkbox" name="need" value={need} defaultChecked={need === defaultNeed} className="sr-only" />
+        {need}
+      </label>
+    );
   }
 
   return (
@@ -118,23 +132,18 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
 
         <fieldset className="sm:col-span-2">
           <legend className={label}>What do you need help with?</legend>
-          <div className="flex flex-wrap gap-2">
-            {needs.map((need) => (
-              <label
-                key={need}
-                className="cursor-pointer border border-input px-3 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-accent has-checked:border-lime has-checked:bg-lime has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-ring"
-              >
-                <input
-                  type="checkbox"
-                  name="need"
-                  value={need}
-                  defaultChecked={need === defaultNeed}
-                  className="sr-only"
-                />
-                {need}
-              </label>
-            ))}
-          </div>
+          <div className="flex flex-wrap gap-2">{needs.map(interestChip)}</div>
+          <details className="mt-3 rounded-sm border border-input px-3" open={defaultNeed && recentServiceGroups.some(({ options }) => options.some(({ label }) => label === defaultNeed)) ? true : undefined}>
+            <summary className="cursor-pointer py-2.5 text-sm font-medium">UAE business, ELV &amp; fiber services</summary>
+            <div className="space-y-3 pb-3">
+              {recentServiceGroups.map(({ title, options }) => (
+                <fieldset key={title}>
+                  <legend className="mb-1.5 text-xs font-semibold text-muted-foreground">{title}</legend>
+                  <div className="flex flex-wrap gap-2">{options.map(({ label }) => interestChip(label))}</div>
+                </fieldset>
+              ))}
+            </div>
+          </details>
         </fieldset>
 
         <div className="sm:col-span-2">

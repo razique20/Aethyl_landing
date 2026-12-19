@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
+import { RecentServiceOptions } from "@/components/RecentServiceChoices";
 
 const useCases = [
   "Scheduling & meetings",
@@ -147,6 +148,14 @@ export default function VoidEarlyAccessForm() {
             ))}
           </div>
         </fieldset>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="va-service" className={label}>Also interested in another Aethyl service? (optional)</label>
+          <select id="va-service" name="needs" defaultValue="" className={field}>
+            <option value="">No additional service</option>
+            <RecentServiceOptions />
+          </select>
+        </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="va-message" className={label}>Tell us about the workflow (optional)</label>
