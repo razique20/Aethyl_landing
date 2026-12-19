@@ -51,6 +51,16 @@ export default function ServicesPage() {
           <Link href="/uae-business-services" className={buttonVariants({ variant: "outline", size: "lg", className: "self-start md:self-end" })}>Explore UAE business services <ArrowUpRight aria-hidden="true" /></Link>
         </div>
       </section>
+      <section className="border-t border-border py-12 sm:py-16" aria-labelledby="elv-services-heading">
+        <div className="container-page flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="label">Through trusted partners</p>
+            <h2 id="elv-services-heading" className="mt-3 font-display text-2xl font-semibold sm:text-4xl">ELV &amp; fiber services</h2>
+            <p className="mt-3 max-w-xl text-muted-foreground">Ask about CCTV, physical access control, optical fiber splicing and OTDR testing for UAE sites.</p>
+          </div>
+          <Link href="/elv-and-fiber-services" className={buttonVariants({ variant: "outline", size: "lg", className: "self-start md:self-end" })}>Explore ELV &amp; fiber services <ArrowUpRight aria-hidden="true" /></Link>
+        </div>
+      </section>
       <Process index="03" />
       <AuditCTA />
     </>

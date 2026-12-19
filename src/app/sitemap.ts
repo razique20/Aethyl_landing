@@ -9,12 +9,14 @@ import { SITE_URL } from "@/lib/site";
 
 // Bump when page content meaningfully changes.
 const SITE_UPDATED = new Date("2026-12-10");
+const CATALOGUE_AND_JOURNAL_UPDATED = new Date("2026-12-19T18:55:00+04:00");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/christmas`, lastModified: new Date("2026-12-19T00:00:00+04:00"), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/services`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/services`, lastModified: CATALOGUE_AND_JOURNAL_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/elv-and-fiber-services`, lastModified: CATALOGUE_AND_JOURNAL_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/uae-business-services`, lastModified: new Date("2026-12-19T13:00:00+04:00"), changeFrequency: "monthly", priority: 0.7 },
     ...allServices.map((s) => ({
       url: `${SITE_URL}/services/${s.slug}`,
@@ -54,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.5,
     })),
-    { url: `${SITE_URL}/blog`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/blog`, lastModified: CATALOGUE_AND_JOURNAL_UPDATED, changeFrequency: "weekly", priority: 0.7 },
     ...blogs.map((b) => ({
       url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: new Date(b.date),
