@@ -1,11 +1,11 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, NATIVE_LEAD_ENDPOINT, useLeadIntake } from "@/lib/lead-intake";
+
 import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const useCases = [
   "Scheduling & meetings",
@@ -29,6 +29,7 @@ const chip =
  * With JavaScript it shows an inline confirmation; without it, the native POST still works.
  */
 export default function VoidEarlyAccessForm() {
+  const submitLead = useLeadIntake("void-early-access");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,13 +51,8 @@ export default function VoidEarlyAccessForm() {
     data.delete("use_case");
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("Request failed");
-      trackLead({
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({
         form_source: String(data.get("source") || "void-early-access"),
         form_name: "void-early-access",
         service: "Void AI early access",
@@ -87,11 +83,12 @@ export default function VoidEarlyAccessForm() {
   return (
     <form
       ref={formRef}
-      action={FORM_ENDPOINT}
+      action={NATIVE_LEAD_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] sm:p-8"
     >
+      {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
       <input type="hidden" name="_subject" value="Void AI early access request — aethyl.com" />
       <input type="hidden" name="form" value="void-early-access" />
       <input type="hidden" name="source" defaultValue="" />

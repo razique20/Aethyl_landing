@@ -1,12 +1,12 @@
 "use client";
 
+import { CUSTOM_LEAD_INTAKE, NATIVE_LEAD_ENDPOINT, useLeadIntake } from "@/lib/lead-intake";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonVariants } from "./ui";
 import { CONTACT } from "@/lib/site";
 import { trackLead, trackLeadError } from "@/lib/analytics";
-
-const FORM_ENDPOINT = "https://formspree.io/f/xqpklprd";
 
 const needs = [
   "Custom dashboard",
@@ -29,6 +29,7 @@ const label = "mb-2 block text-sm font-medium";
  * /thank-you; without it, the native form POST still works.
  */
 export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
+  const submitLead = useLeadIntake("contact");
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,13 +60,8 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
     data.delete("need");
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("Request failed");
-      trackLead({
+      const { duplicate } = await submitLead(data);
+      if (!duplicate) trackLead({
         form_source: String(data.get("source") || "contact-page"),
         form_name: "contact-page",
         service: String(data.get("needs") || ""),
@@ -82,11 +78,12 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: string }) {
   return (
     <form
       ref={formRef}
-      action={FORM_ENDPOINT}
+      action={NATIVE_LEAD_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] sm:p-8"
     >
+      {CUSTOM_LEAD_INTAKE && <input name="company_website" type="text" autoComplete="off" tabIndex={-1} hidden />}
       <input type="hidden" name="_subject" value="Free 30-minute call request — aethyl.com" />
       <input type="hidden" name="source" defaultValue="" />
 
