@@ -57,7 +57,7 @@ export default function ElvAndFiberServices() {
       </section>
       <section className="container-page py-14 sm:py-24" aria-labelledby="elv-partner-intro">
         <h2 id="elv-partner-intro" className="font-display text-2xl font-semibold sm:text-4xl">What to share in your first enquiry</h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">Tell us the emirate, site type, service and target date. The partner handles the site assessment, scope, quote and any required permissions or approvals with you. Aethyl coordinates the introduction. Confirm the provider's qualifications and requirements for your site before booking work.</p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">Tell us the emirate, site type, service and target date. The partner handles the site assessment, scope, quote and any required permissions or approvals with you. Aethyl coordinates the introduction. Confirm the provider&apos;s qualifications and requirements for your site before booking work.</p>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Please keep private floor plans, credentials, footage and access logs out of the first enquiry.</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link href="/contact?from=uae-elv-fiber-services" className={buttonVariants({ variant: "audit", size: "lg" })}>Discuss your project <ArrowUpRight aria-hidden="true" /></Link>
