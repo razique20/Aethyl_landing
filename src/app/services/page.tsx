@@ -41,7 +41,7 @@ export default function ServicesPage() {
       />
       <Pillars />
       <ServicesBento index="02" />
-      <section className="satin-light py-12 sm:py-16" aria-labelledby="partner-services-heading">
+      <section id="uae-partner-services" className="satin-light scroll-mt-24 py-12 sm:py-16" aria-labelledby="partner-services-heading">
         <div className="container-page flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="label">Through trusted partners</p>
