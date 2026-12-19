@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { recentServiceContactHref } from "@/components/RecentServiceChoices";
 import { ArrowUpRight, Building2, ClipboardCheck, IdCard, Scale } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import BlogTeaser from "@/components/BlogTeaser";
@@ -46,7 +47,7 @@ export default function UaeBusinessServices() {
                 <h3 className="mt-4 font-display text-[24px] font-semibold">{title}</h3>
                 <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{detail}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-                  <Link href={`/contact?from=uae-partner-${id}`} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline underline-offset-4 hover:text-blue">{action} <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+                  <Link href={recentServiceContactHref(id, `uae-partner-${id}`)} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline underline-offset-4 hover:text-blue">{action} <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
                   <Link href={`/blog/${guide}`} className="text-foreground underline underline-offset-4 hover:text-blue">Read the guide</Link>
                 </div>
               </article>
